@@ -1,0 +1,63 @@
+{%- assign items = 'new,catalog,mens,collaborations,journal,about' | split: ',' -%}
+{%- unless mobile -%}
+  <nav class="header__inline-menu" aria-label="{{ 'sections.header.menu' | t | escape }}">
+    <ul class="list-menu list-menu--inline" role="list">
+{%- endunless -%}
+{%- for item in items -%}
+  {%- assign label_key = 'featurium.navigation.' | append: item -%}
+  {%- assign label = label_key | t -%}
+  {%- if item == 'catalog' -%}
+    <li>
+      {%- if mobile -%}
+        <details id="Details-menu-drawer-catalog">
+          <summary class="menu-drawer__menu-item list-menu__item link link--text focus-inset">
+            {{ label | escape }}
+            <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+            <span class="svg-wrapper">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+          </summary>
+          <div id="MenuDrawer-Catalog" class="menu-drawer__submenu has-submenu gradient motion-reduce" tabindex="-1">
+            <div class="menu-drawer__inner-submenu">
+              <button class="menu-drawer__close-button link link--text focus-inset" aria-expanded="true">
+                <span class="svg-wrapper">{{ 'icon-arrow.svg' | inline_asset_content }}</span>
+                {{ label | escape }}
+              </button>
+              {% render 'featurium-catalog', mobile: true %}
+            </div>
+          </div>
+        </details>
+      {%- else -%}
+        <header-menu>
+          <details class="mega-menu" id="Details-HeaderMenu-Catalog">
+            <summary class="header__menu-item list-menu__item link focus-inset">
+              <span>{{ label | escape }}</span>
+              {{ 'icon-caret.svg' | inline_asset_content }}
+            </summary>
+            <div id="MegaMenu-Catalog" class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup" tabindex="-1">
+              {% render 'featurium-catalog' %}
+            </div>
+          </details>
+        </header-menu>
+      {%- endif -%}
+    </li>
+  {%- else -%}
+    {%- assign url_setting = item | append: '_url' -%}
+    {%- assign url = section.settings[url_setting] -%}
+    {%- if item == 'new' and url == blank -%}
+      {%- assign url = routes.all_products_collection_url | append: '?sort_by=created-descending' -%}
+    {%- endif -%}
+    {%- capture item_class -%}
+      {% if mobile %}menu-drawer__menu-item list-menu__item link link--text focus-inset{% else %}header__menu-item list-menu__item link link--text focus-inset{% endif %}
+    {%- endcapture -%}
+    {%- if url != blank -%}
+      <li>
+        <a href="{{ url | escape }}" class="{{ item_class }}"{% if request.path == url %} aria-current="page"{% endif %}>{{ label | escape }}</a>
+      </li>
+    {%- elsif request.design_mode -%}
+      <li><span class="{{ item_class }} featurium-navigation__placeholder">{{ label | escape }}</span></li>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- unless mobile -%}
+    </ul>
+  </nav>
+{%- endunless -%}

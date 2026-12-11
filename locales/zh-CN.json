@@ -531,5 +531,33 @@
       "expanded": "礼品卡收件人表单已展开",
       "collapsed": "礼品卡收件人表单已折叠"
     }
+  },
+  "featurium": {
+    "navigation": {
+      "new": "新品",
+      "catalog": "全部商品",
+      "mens": "男生款",
+      "collaborations": "联名",
+      "journal": "日志",
+      "about": "关于",
+      "categories": "品类",
+      "materials": "材料",
+      "series": "系列",
+      "view_all": "查看全部商品"
+    },
+    "footer": {
+      "size_fit": "尺码与版型指南",
+      "care": "材料与护理",
+      "discreet_shipping": "保密发货",
+      "shipping": "配送说明",
+      "returns": "退换政策",
+      "faq": "常见问题",
+      "contact": "联系我们",
+      "channels": "官方渠道",
+      "bilibili": "哔哩哔哩",
+      "weibo": "微博",
+      "x": "X",
+      "newsletter": "邮件订阅"
+    }
   }
 }

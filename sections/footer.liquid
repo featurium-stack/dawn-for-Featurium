@@ -34,6 +34,13 @@
       assign has_social_icons = false
     endif
 
+    assign support_links = 'size_fit,care,discreet_shipping,shipping,returns,faq,contact,channels' | split: ','
+    assign has_featurium_social = false
+    if section.settings.bilibili_url != blank or section.settings.weibo_url != blank or section.settings.x_url != blank
+      assign has_featurium_social = true
+      assign has_social_icons = true
+    endif
+
     if settings.brand_image == blank and settings.brand_headline == blank and settings.brand_description == blank
       assign brand_empty = true
     endif
@@ -67,8 +74,19 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
+              {%- if block.type == 'featurium_links' and request.design_mode == false -%}
+                {%- assign has_support_url = false -%}
+                {%- for item in support_links -%}
+                  {%- assign setting_id = item | append: '_url' -%}
+                  {%- if block.settings[setting_id] != blank -%}
+                    {%- assign has_support_url = true -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- unless has_support_url -%}{%- continue -%}{%- endunless -%}
+              {%- endif -%}
               <div
-                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="footer-block grid__item{% if block.type == 'link_list' or block.type == 'featurium_links' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
@@ -86,6 +104,26 @@
                     <div class="footer-block__details-content rte">
                       {{ block.settings.subtext }}
                     </div>
+                  {%- when 'featurium_links' -%}
+                    {%- capture support_items -%}
+                      {%- for item in support_links -%}
+                        {%- assign setting_id = item | append: '_url' -%}
+                        {%- assign url = block.settings[setting_id] -%}
+                        {%- assign label = 'featurium.footer.' | append: item -%}
+                        {%- if url != blank -%}
+                          <li>
+                            <a href="{{ url | escape }}" class="link link--text list-menu__item list-menu__item--link">
+                              {{- label | t -}}
+                            </a>
+                          </li>
+                        {%- elsif request.design_mode -%}
+                          <li><span class="list-menu__item featurium-navigation__placeholder">{{ label | t }}</span></li>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    {%- endcapture -%}
+                    {%- if support_items != blank -%}
+                      <ul class="footer-block__details-content list-unstyled" role="list">{{ support_items }}</ul>
+                    {%- endif -%}
                   {%- when 'link_list' -%}
                     {%- if block.settings.menu != blank -%}
                       <ul class="footer-block__details-content list-unstyled">
@@ -167,9 +205,13 @@
         >
           {%- if section.settings.newsletter_enable -%}
             <div class="footer-block__newsletter">
-              {%- if section.settings.newsletter_heading != blank -%}
-                <h2 class="footer-block__heading inline-richtext">{{ section.settings.newsletter_heading }}</h2>
-              {%- endif -%}
+              <h2 class="footer-block__heading inline-richtext">
+                {%- if section.settings.newsletter_heading != blank -%}
+                  {{- section.settings.newsletter_heading -}}
+                {%- else -%}
+                  {{- 'featurium.footer.newsletter' | t -}}
+                {%- endif -%}
+              </h2>
               {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
                 <div class="newsletter-form__field-wrapper">
@@ -243,7 +285,30 @@
           {%- endif -%}
 
           {%- if section.settings.show_social and has_social_icons -%}
-            {%- render 'social-icons', class: 'footer__list-social' -%}
+            {%- if has_featurium_social -%}
+              <ul class="list-unstyled list-social footer__list-social" role="list">
+                {%- assign platforms = 'bilibili,weibo,x' | split: ',' -%}
+                {%- for platform in platforms -%}
+                  {%- assign setting_id = platform | append: '_url' -%}
+                  {%- assign url = section.settings[setting_id] -%}
+                  {%- if url != blank -%}
+                    {%- assign label = 'featurium.footer.' | append: platform -%}
+                    {%- assign icon = 'icon-' | append: platform | append: '.svg' -%}
+                    {%- if platform == 'x' -%}
+                      {%- assign icon = 'icon-twitter.svg' -%}
+                    {%- endif -%}
+                    <li class="list-social__item">
+                      <a href="{{ url | escape }}" class="link list-social__link">
+                        <span class="svg-wrapper" aria-hidden="true">{{ icon | inline_asset_content }}</span>
+                        <span class="visually-hidden">{{ label | t }}</span>
+                      </a>
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              {%- render 'social-icons', class: 'footer__list-social' -%}
+            {%- endif -%}
           {%- endif -%}
         </div>
       </div>
@@ -325,6 +390,53 @@
 {
   "name": "t:sections.footer.name",
   "blocks": [
+    {
+      "type": "featurium_links",
+      "name": "t:featurium.footer.links_block.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "url",
+          "id": "size_fit_url",
+          "label": "t:featurium.footer.size_fit_url.label"
+        },
+        {
+          "type": "url",
+          "id": "care_url",
+          "label": "t:featurium.footer.care_url.label"
+        },
+        {
+          "type": "url",
+          "id": "discreet_shipping_url",
+          "label": "t:featurium.footer.discreet_shipping_url.label"
+        },
+        {
+          "type": "url",
+          "id": "shipping_url",
+          "label": "t:featurium.footer.shipping_url.label"
+        },
+        {
+          "type": "url",
+          "id": "returns_url",
+          "label": "t:featurium.footer.returns_url.label"
+        },
+        {
+          "type": "url",
+          "id": "faq_url",
+          "label": "t:featurium.footer.faq_url.label"
+        },
+        {
+          "type": "url",
+          "id": "contact_url",
+          "label": "t:featurium.footer.contact_url.label"
+        },
+        {
+          "type": "url",
+          "id": "channels_url",
+          "label": "t:featurium.footer.channels_url.label"
+        }
+      ]
+    },
     {
       "type": "@app"
     },
@@ -444,7 +556,6 @@
     {
       "type": "inline_richtext",
       "id": "newsletter_heading",
-      "default": "t:sections.footer.settings.newsletter_heading.default",
       "label": "t:sections.footer.settings.newsletter_heading.label"
     },
     {
@@ -464,6 +575,21 @@
       "default": true,
       "label": "t:sections.footer.settings.show_social.label",
       "info": "t:sections.footer.settings.show_social.info"
+    },
+    {
+      "type": "url",
+      "id": "bilibili_url",
+      "label": "t:featurium.footer.bilibili_url.label"
+    },
+    {
+      "type": "url",
+      "id": "weibo_url",
+      "label": "t:featurium.footer.weibo_url.label"
+    },
+    {
+      "type": "url",
+      "id": "x_url",
+      "label": "t:featurium.footer.x_url.label"
     },
     {
       "type": "checkbox",

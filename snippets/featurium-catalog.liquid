@@ -1,0 +1,39 @@
+{%- assign columns = 'categories,materials,series' | split: ',' -%}
+<div class="featurium-catalog{% unless mobile %} page-width{% endunless %}">
+  <a href="{{ routes.all_products_collection_url }}" class="featurium-catalog__all link link--text focus-inset">
+    {{- 'featurium.navigation.view_all' | t -}}
+  </a>
+  <ul class="featurium-catalog__columns list-unstyled" role="list">
+    {%- for column in columns -%}
+      {%- assign menu_setting = column | append: '_menu' -%}
+      {%- assign image_setting = column | append: '_image' -%}
+      {%- assign menu = section.settings[menu_setting] -%}
+      {%- assign image = section.settings[image_setting] -%}
+      {%- assign label = 'featurium.navigation.' | append: column -%}
+      {%- if menu.links == blank and image == blank and request.design_mode == false -%}
+        {%- continue -%}
+      {%- endif -%}
+      <li>
+        <h2 class="featurium-catalog__heading">{{ label | t }}</h2>
+        {%- if menu.links != blank -%}
+          <ul class="list-unstyled" role="list">
+            {%- for link in menu.links -%}
+              <li>
+                <a href="{{ link.url | escape }}" class="featurium-catalog__link link link--text focus-inset"{% if link.current %} aria-current="page"{% endif %}>
+                  {{- link.title | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if image != blank -%}
+          {{
+            image
+            | image_url: width: 760
+            | image_tag: widths: '240, 380, 540, 760', sizes: '(min-width: 990px) 30vw, 80vw', loading: 'lazy', class: 'featurium-catalog__image'
+          }}
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>

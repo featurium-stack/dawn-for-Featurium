@@ -3401,5 +3401,88 @@
         }
       }
     }
+  },
+  "featurium": {
+    "header": {
+      "featurium_navigation": {
+        "label": "Use FEATURIUM navigation",
+        "info": "Choose destinations for the five links below and assign the three catalog menus. Turn off to use a standard main menu."
+      },
+      "home_header_overlay": {
+        "label": "Transparent header on the home page",
+        "info": "The header overlays the first home page section and switches to its color scheme as you scroll. Preview the home page to check readability."
+      },
+      "new_url": {
+        "label": "New arrivals link"
+      },
+      "mens_url": {
+        "label": "Men’s fit link"
+      },
+      "collaborations_url": {
+        "label": "Collaborations link"
+      },
+      "journal_url": {
+        "label": "Journal link"
+      },
+      "about_url": {
+        "label": "About link"
+      },
+      "categories_menu": {
+        "label": "Categories menu"
+      },
+      "categories_image": {
+        "label": "Categories image"
+      },
+      "materials_menu": {
+        "label": "Materials menu"
+      },
+      "materials_image": {
+        "label": "Materials image"
+      },
+      "series_menu": {
+        "label": "Series menu"
+      },
+      "series_image": {
+        "label": "Series image"
+      }
+    },
+    "footer": {
+      "links_block": {
+        "name": "Customer service and official channels"
+      },
+      "size_fit_url": {
+        "label": "Size and fit guide link"
+      },
+      "care_url": {
+        "label": "Materials and care link"
+      },
+      "discreet_shipping_url": {
+        "label": "Discreet shipping link"
+      },
+      "shipping_url": {
+        "label": "Shipping information link"
+      },
+      "returns_url": {
+        "label": "Returns and exchanges link"
+      },
+      "faq_url": {
+        "label": "Frequently asked questions link"
+      },
+      "contact_url": {
+        "label": "Contact us link"
+      },
+      "channels_url": {
+        "label": "Official channels link"
+      },
+      "bilibili_url": {
+        "label": "Bilibili link"
+      },
+      "weibo_url": {
+        "label": "Weibo link"
+      },
+      "x_url": {
+        "label": "X link"
+      }
+    }
   }
 }

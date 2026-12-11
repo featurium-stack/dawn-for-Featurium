@@ -532,5 +532,33 @@
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "featurium": {
+    "navigation": {
+      "new": "New arrivals",
+      "catalog": "All products",
+      "mens": "Men’s fit",
+      "collaborations": "Collaborations",
+      "journal": "Journal",
+      "about": "About",
+      "categories": "Categories",
+      "materials": "Materials",
+      "series": "Series",
+      "view_all": "View all products"
+    },
+    "footer": {
+      "size_fit": "Size and fit guide",
+      "care": "Materials and care",
+      "discreet_shipping": "Discreet shipping",
+      "shipping": "Shipping information",
+      "returns": "Returns and exchanges",
+      "faq": "Frequently asked questions",
+      "contact": "Contact us",
+      "channels": "Official channels",
+      "bilibili": "Bilibili",
+      "weibo": "Weibo",
+      "x": "X",
+      "newsletter": "Email newsletter"
+    }
   }
 }

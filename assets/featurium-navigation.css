@@ -1,0 +1,112 @@
+.section-header:has(> [data-home-overlay]) {
+  margin-bottom: calc(-1 * var(--home-header-overlap, 0px));
+}
+
+.header-wrapper[data-home-overlay] {
+  transition: background-color 320ms ease, border-color 320ms ease;
+}
+
+.header-wrapper[data-home-overlay-top]:not(:has(:focus-visible, details[open])) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.header.header--featurium .header__icons > .header__search {
+  display: inline-flex;
+}
+
+.header--featurium .header__menu-item,
+.header--featurium .menu-drawer__menu-item,
+.featurium-catalog__link,
+.featurium-catalog__heading {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.header--featurium .header__menu-item span {
+  min-width: 0;
+}
+
+.header--featurium .header__menu-item[aria-current='page'],
+.featurium-catalog__link[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.featurium-navigation__placeholder {
+  opacity: 0.6;
+}
+
+.featurium-catalog {
+  padding: 1.5rem 2rem 2.5rem;
+}
+
+.featurium-catalog__all {
+  display: inline-block;
+  margin-bottom: 1.8rem;
+}
+
+.featurium-catalog__columns {
+  display: grid;
+  gap: 2rem;
+}
+
+.featurium-catalog__columns > li {
+  min-width: 0;
+  border-top: 1px solid rgba(var(--color-foreground), 0.16);
+  padding-top: 1.2rem;
+}
+
+.featurium-catalog__heading {
+  font-size: 1.6rem;
+  margin: 0 0 0.7rem;
+}
+
+.featurium-catalog__link {
+  display: block;
+  padding: 0.65rem 0;
+}
+
+.featurium-catalog__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.2rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 989px) {
+  .header.header--featurium {
+    grid-template-areas: 'left-icons heading icons';
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  .header--featurium .header__heading,
+  .header--featurium .header__heading-link {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .header--featurium .list-menu--inline {
+    flex-wrap: wrap;
+  }
+
+  .featurium-catalog__columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 5rem);
+  }
+
+  .featurium-catalog__image {
+    max-width: 24rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-wrapper[data-home-overlay] {
+    transition: none;
+  }
+}

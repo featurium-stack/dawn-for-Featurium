@@ -3401,5 +3401,88 @@
         }
       }
     }
+  },
+  "featurium": {
+    "header": {
+      "featurium_navigation": {
+        "label": "使用 FEATURIUM 导航",
+        "info": "在下方选择五个入口的目标链接，并为全部商品设置三个菜单。关闭后可选用常规主菜单。"
+      },
+      "home_header_overlay": {
+        "label": "首页首屏透明页头",
+        "info": "首页页头叠放在首个区块上，滚动后变为当前页头配色。请在首页预览确认文字清晰。"
+      },
+      "new_url": {
+        "label": "新品链接"
+      },
+      "mens_url": {
+        "label": "男生款链接"
+      },
+      "collaborations_url": {
+        "label": "联名链接"
+      },
+      "journal_url": {
+        "label": "日志链接"
+      },
+      "about_url": {
+        "label": "关于链接"
+      },
+      "categories_menu": {
+        "label": "品类菜单"
+      },
+      "categories_image": {
+        "label": "品类配图"
+      },
+      "materials_menu": {
+        "label": "材料菜单"
+      },
+      "materials_image": {
+        "label": "材料配图"
+      },
+      "series_menu": {
+        "label": "系列菜单"
+      },
+      "series_image": {
+        "label": "系列配图"
+      }
+    },
+    "footer": {
+      "links_block": {
+        "name": "顾客服务与官方渠道"
+      },
+      "size_fit_url": {
+        "label": "尺码与版型指南链接"
+      },
+      "care_url": {
+        "label": "材料与护理链接"
+      },
+      "discreet_shipping_url": {
+        "label": "保密发货链接"
+      },
+      "shipping_url": {
+        "label": "配送说明链接"
+      },
+      "returns_url": {
+        "label": "退换政策链接"
+      },
+      "faq_url": {
+        "label": "常见问题链接"
+      },
+      "contact_url": {
+        "label": "联系我们链接"
+      },
+      "channels_url": {
+        "label": "官方渠道链接"
+      },
+      "bilibili_url": {
+        "label": "哔哩哔哩链接"
+      },
+      "weibo_url": {
+        "label": "微博链接"
+      },
+      "x_url": {
+        "label": "X链接"
+      }
+    }
   }
 }

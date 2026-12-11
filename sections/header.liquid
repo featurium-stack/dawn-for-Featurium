@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
 
-{%- if section.settings.menu_type_desktop == 'mega' -%}
+{%- if section.settings.featurium_navigation or section.settings.menu_type_desktop == 'mega' -%}
   <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
+
+{{ 'featurium-navigation.css' | asset_url | stylesheet_tag }}
 
 <style>
   header-drawer {
@@ -135,16 +137,27 @@
 -%}
 
 {% liquid
+  assign has_header_menu = false
+  if section.settings.featurium_navigation or section.settings.menu != blank
+    assign has_header_menu = true
+  endif
+
+  assign overlay_header = false
+  if request.page_type == 'index' and section.settings.home_header_overlay
+    assign overlay_header = true
+  endif
+
   assign header_tag = 'div'
 
-  if section.settings.sticky_header_type != 'none'
+  if overlay_header or section.settings.sticky_header_type != 'none'
     assign header_tag = 'sticky-header'
   endif
 %}
 
 <{{ header_tag }}
   {% if header_tag == 'sticky-header' %}
-    data-sticky-type="{{ section.settings.sticky_header_type }}"
+    data-sticky-type="{% if overlay_header %}always{% else %}{{ section.settings.sticky_header_type }}{% endif %}"
+    {% if overlay_header %}data-home-overlay{% endif %}
   {% endif %}
   class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
 >
@@ -164,14 +177,16 @@
       assign language_selector = true
     endif
   -%}
-  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+  <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if has_header_menu %} header--has-menu{% endif %}{% if section.settings.featurium_navigation %} header--featurium{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
       assign render_search_left = false
-      if section.settings.logo_position == 'top-center' or section.settings.menu == blank or shop.customer_accounts_enabled
-        assign render_search_left = true
-      endif
+      unless section.settings.featurium_navigation
+        if section.settings.logo_position == 'top-center' or section.settings.menu == blank or shop.customer_accounts_enabled
+          assign render_search_left = true
+        endif
+      endunless
 
-      if section.settings.menu != blank
+      if has_header_menu
         render 'header-drawer', show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links
       endif
 
@@ -214,7 +229,9 @@
     {%- endif -%}
 
     {%- liquid
-      if section.settings.menu != blank
+      if section.settings.featurium_navigation and section.settings.menu_type_desktop != 'drawer'
+        render 'featurium-navigation'
+      elsif section.settings.menu != blank
         if section.settings.menu_type_desktop == 'dropdown'
           render 'header-dropdown-menu'
         elsif section.settings.menu_type_desktop != 'drawer'
@@ -257,6 +274,23 @@
     {%- endif -%}
 
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
+      {%- if section.settings.featurium_navigation -%}
+        {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {%- endif -%}
+      {%- unless section.settings.featurium_navigation -%}
+        {% render 'header-search', input_id: 'Search-In-Modal' %}
+      {%- endunless -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <shopify-account
+          menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
+          class="header__icon header__icon--account link focus-inset"
+        >
+          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+          <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
+        </shopify-account>
+      {%- endif -%}
+
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
@@ -280,17 +314,6 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
-
-      {%- if shop.customer_accounts_enabled -%}
-        <shopify-account
-          menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
-          class="header__icon header__icon--account link focus-inset"
-        >
-          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
-        </shopify-account>
-      {%- endif -%}
 
       {%- for block in section.blocks -%}
         {%- case block.type -%}
@@ -334,7 +357,8 @@
     }
 
     connectedCallback() {
-      this.header = document.querySelector('.section-header');
+      this.header = this.closest('.section-header');
+      this.homeOverlay = this.hasAttribute('data-home-overlay');
       this.mobileMediaQuery = window.matchMedia('(max-width: 990px)');
       this.headerIsAlwaysSticky =
         this.getAttribute('data-sticky-type') === 'always' ||
@@ -342,6 +366,11 @@
       this.headerBounds = {};
 
       this.setHeaderHeight();
+      if (this.homeOverlay) {
+        this.updateOverlayState();
+        this.overlayResizeObserver = new ResizeObserver(this.setHeaderHeight);
+        this.overlayResizeObserver.observe(this);
+      }
 
       this.mobileMediaQuery.addEventListener('change', this.setHeaderHeight);
 
@@ -363,10 +392,18 @@
     }
 
     setHeaderHeight() {
-      document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+      const height = `${this.header.offsetHeight}px`;
+      document.documentElement.style.setProperty('--header-height', height);
+      if (this.homeOverlay) this.header.style.setProperty('--home-header-overlap', height);
+    }
+
+    updateOverlayState() {
+      this.toggleAttribute('data-home-overlay-top', window.scrollY < 8);
     }
 
     disconnectedCallback() {
+      this.overlayResizeObserver?.disconnect();
+      if (this.homeOverlay) this.header.style.removeProperty('--home-header-overlap');
       this.mobileMediaQuery.removeEventListener('change', this.setHeaderHeight);
       this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
       window.removeEventListener('scroll', this.onScrollHandler);
@@ -382,6 +419,7 @@
     }
 
     onScroll() {
+      if (this.homeOverlay) this.updateOverlayState();
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
 
       if ([...this.predictiveSearches].some((predictiveSearch) => predictiveSearch.isOpen)) return;
@@ -544,6 +582,75 @@
       ],
       "default": "center",
       "label": "t:sections.header.settings.mobile_logo_position.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "featurium_navigation",
+      "label": "t:featurium.header.featurium_navigation.label",
+      "default": true,
+      "info": "t:featurium.header.featurium_navigation.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "home_header_overlay",
+      "label": "t:featurium.header.home_header_overlay.label",
+      "default": true,
+      "info": "t:featurium.header.home_header_overlay.info"
+    },
+    {
+      "type": "url",
+      "id": "new_url",
+      "label": "t:featurium.header.new_url.label"
+    },
+    {
+      "type": "url",
+      "id": "mens_url",
+      "label": "t:featurium.header.mens_url.label"
+    },
+    {
+      "type": "url",
+      "id": "collaborations_url",
+      "label": "t:featurium.header.collaborations_url.label"
+    },
+    {
+      "type": "url",
+      "id": "journal_url",
+      "label": "t:featurium.header.journal_url.label"
+    },
+    {
+      "type": "url",
+      "id": "about_url",
+      "label": "t:featurium.header.about_url.label"
+    },
+    {
+      "type": "link_list",
+      "id": "categories_menu",
+      "label": "t:featurium.header.categories_menu.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "categories_image",
+      "label": "t:featurium.header.categories_image.label"
+    },
+    {
+      "type": "link_list",
+      "id": "materials_menu",
+      "label": "t:featurium.header.materials_menu.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "materials_image",
+      "label": "t:featurium.header.materials_image.label"
+    },
+    {
+      "type": "link_list",
+      "id": "series_menu",
+      "label": "t:featurium.header.series_menu.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "series_image",
+      "label": "t:featurium.header.series_image.label"
     },
     {
       "type": "link_list",
