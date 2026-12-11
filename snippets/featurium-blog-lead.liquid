@@ -2,6 +2,14 @@
   (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 100px), calc(100vw - 30px)
 {%- endcapture -%}
 
+{%- liquid
+  assign lead_loading = 'lazy'
+  assign lead_priority = 'auto'
+  if section.index == 1
+    assign lead_loading = 'eager'
+    assign lead_priority = 'high'
+  endif
+-%}
 <article class="featurium-blog-lead">
   <a class="featurium-blog-lead__link full-unstyled-link focus-inset" href="{{ article.url | escape }}">
     {%- if show_image and article.image != blank -%}
@@ -9,7 +17,7 @@
         {{
           article.image
           | image_url: width: 2200
-          | image_tag: widths: '480, 750, 1100, 1500, 1800, 2200', sizes: image_sizes, loading: 'eager', fetchpriority: 'high'
+          | image_tag: widths: '480, 750, 1100, 1500, 1800, 2200', sizes: image_sizes, loading: lead_loading, fetchpriority: lead_priority, alt: article.image.alt
         }}
       </div>
     {%- endif -%}

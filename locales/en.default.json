@@ -560,6 +560,8 @@
       "newsletter": "Email newsletter"
     },
     "home": {
+      "welcome": "Welcome to FEATURIUM",
+      "collections": "Collections",
       "slogan": "Cyber-aesthetic apparel",
       "shop": "Shop all products",
       "choose_media": "Select a hero image or video.",
@@ -586,6 +588,7 @@
       "add_content": "Add this text in the theme editor."
     },
     "product": {
+      "gallery_image": "{{ title }}, image {{ position }}",
       "series_code": "Series code",
       "material": "Material version",
       "fit": "Fit",

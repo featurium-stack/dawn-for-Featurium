@@ -29,8 +29,11 @@ function initializeScrollAnimationTrigger(rootEl = document, isDesignModeEvent =
         return;
       }
 
-      target.classList.remove(SCROLL_ANIMATION_OFFSCREEN_CLASSNAME);
-      target.classList.add('scroll-trigger--visible');
+      // Reveal content that entered the viewport after the initial paint.
+      if (target.classList.contains(SCROLL_ANIMATION_OFFSCREEN_CLASSNAME)) {
+        target.classList.remove(SCROLL_ANIMATION_OFFSCREEN_CLASSNAME);
+        target.classList.add('scroll-trigger--visible');
+      }
       observer.unobserve(target);
     });
   }, { rootMargin: '0px 0px -24px 0px' });

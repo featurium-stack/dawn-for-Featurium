@@ -3540,6 +3540,9 @@
         "journal": "Latest news"
       },
       "settings": {
+        "show_default_welcome": {
+          "label": "Show the translated welcome message when text is blank"
+        },
         "hero_image": {
           "label": "Hero image"
         },

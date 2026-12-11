@@ -28,6 +28,12 @@
 
 {%- liquid
   assign show_background = section.settings.show_background_image
+  assign banner_loading = 'lazy'
+  assign banner_priority = 'auto'
+  if section.index == 1
+    assign banner_loading = 'eager'
+    assign banner_priority = 'high'
+  endif
   if request.page_type == 'password' and section.settings.image == blank
     assign show_background = false
   endif
@@ -53,7 +59,8 @@
           "
           sizes="100vw"
           src="{{ section.settings.image | image_url: width: 1500 }}"
-          loading="lazy"
+          loading="{{ banner_loading }}"
+          fetchpriority="{{ banner_priority }}"
           alt="{{ section.settings.image.alt | escape }}"
           width="{{ section.settings.image.width }}"
           height="{{ section.settings.image.width | divided_by: section.settings.image.aspect_ratio }}"
