@@ -9,6 +9,14 @@
         </div>
       {%- when 'featured_image' -%}
         {%- if article.image -%}
+          {%- liquid
+            assign article_image_loading = 'lazy'
+            assign article_image_priority = 'auto'
+            if section.index == 1 and forloop.first
+              assign article_image_loading = 'eager'
+              assign article_image_priority = 'high'
+            endif
+          -%}
           <div
             class="article-template__hero-container{% if block.settings.image_height == 'wide' %} article-template__hero-container--wide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
             {{ block.shopify_attributes }}
@@ -31,11 +39,11 @@
                 "
                 sizes="{% if block.settings.image_height == 'wide' %}(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 80 }}px, calc(100vw - 8vw){% else %}(min-width: 1300px) 1300px, 100vw{% endif %}"
                 src="{{ article.image | image_url: width: 1100 }}"
-                loading="eager"
-                fetchpriority="high"
+                loading="{{ article_image_loading }}"
+                fetchpriority="{{ article_image_priority }}"
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"
-                alt="{{ article.image.alt | escape }}"
+                alt="{{ article.image.alt | strip | default: article.title | escape }}"
               >
             </div>
           </div>

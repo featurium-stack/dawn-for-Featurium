@@ -114,7 +114,7 @@
                   "
                   src="{{ card_product.featured_media | image_url: width: 533 }}"
                   sizes="{{ image_sizes | strip | escape }}"
-                  alt="{{ card_product.featured_media.alt | escape }}"
+                  alt="{{ card_product.featured_media.alt | strip | default: card_product.title | escape }}"
                   class="motion-reduce"
                   {% unless lazy_load == false %}
                     loading="lazy"
@@ -137,7 +137,7 @@
                     "
                     src="{{ secondary_image | image_url: width: 533 }}"
                     sizes="{{ image_sizes | strip | escape }}"
-                    alt=""
+                    alt="{{ secondary_image.alt | escape }}"
                     class="motion-reduce"
                     loading="lazy"
                     width="{{ secondary_image.width }}"
@@ -547,7 +547,7 @@
                                   "
                                   src="{{ card_product.featured_media | image_url: width: 533 }}"
                                   sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                                  alt="{{ card_product.featured_media.alt | escape }}"
+                                  alt="{{ card_product.featured_media.alt | strip | default: card_product.title | escape }}"
                                   class="motion-reduce"
                                   {% unless lazy_load == false %}
                                     loading="lazy"
