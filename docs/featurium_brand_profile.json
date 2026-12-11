@@ -1,0 +1,5084 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "featurium_public_brand_knowledge",
+  "language": "zh-CN",
+  "last_updated": "2026-10-17",
+  "time_zone": "Asia/Shanghai",
+  "research_scope": {
+    "type": "公开互联网品牌研究；不含本次未提供的内部经营表",
+    "research_date": "2026-10-17",
+    "recent_activity_window": {
+      "start": "2025-10-18",
+      "end": "2026-10-17"
+    },
+    "historical_evidence_note": "含2023年转载线索与2024–2025年官方发布；未声称穷尽全部历史。",
+    "public_video_pages_read": 36,
+    "product_aggregator_pages_read": 35,
+    "visual_samples_inspected": 22,
+    "verified_purchase_reviews_obtained": 0,
+    "sampling_method": "名称变体与中英日查询、站点限定、官方内容追索、商品页与镜像交叉；目的性样本，不具统计代表性",
+    "source_independence": "同一微博的新浪索引/桃子圈备份、同一X帖的不同镜像、同一卖家的多平台商品均为同源，不重复计算。",
+    "limitations": [
+      "未完整播放视频或读取完整评论/弹幕",
+      "淘宝原店/原始评价未读到",
+      "X原站受限，海外表达主要依赖镜像",
+      "图片可见外观不等于成分/品质/穿着性能"
+    ]
+  },
+  "evidence_policy": {
+    "A": "较高可信：已核实官方资料或相互独立可靠证据；只对具体陈述有效。",
+    "B": "中等可信：单一明确来源、转载、搜索索引或存在访问/交叉验证缺口。",
+    "C": "暂待验证：研究者的推断、建议、工作假设。",
+    "unknown_encoding": "null或明确未知；不能用0、false或低分代替缺失数据。",
+    "publication_vs_performance": "官方声称某性能的事实，可以较可信；该性能本身未经验证，不能继承同样等级。",
+    "not_found_policy": "未检索到不表示不存在；保留平台、查询方向与访问限制。"
+  },
+  "brand_identity": {
+    "english_name": {
+      "value": "FEATURIUM / Featurium",
+      "confidence": "A",
+      "evidence_type": "official_profile",
+      "source_ids": [
+        "O01",
+        "O04"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "chinese_name": {
+      "value": "绯卡霖",
+      "confidence": "A",
+      "evidence_type": "official_profile",
+      "source_ids": [
+        "O01",
+        "O04"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "traditional_chinese_rendering": {
+      "value": "緋卡霖",
+      "confidence": "B",
+      "evidence_type": "reseller_rendering",
+      "source_ids": [
+        "D01"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "official_self_description": {
+      "value": "赛博风美学服装品牌",
+      "confidence": "A",
+      "evidence_type": "official_self_description",
+      "source_ids": [
+        "O01",
+        "O04"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "founding_date": null,
+    "rename_date": null,
+    "legal_entity": null,
+    "founder": null,
+    "location_association": {
+      "value": "广东广州",
+      "confidence": "B",
+      "evidence_type": "profile_location_and_seller_metadata",
+      "source_ids": [
+        "O01",
+        "R02"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "不能推出注册地址、工厂或创始人籍贯。"
+    },
+    "weibo_join_month": {
+      "value": "2020-02",
+      "confidence": "A",
+      "evidence_type": "official_profile",
+      "source_ids": [
+        "O01"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "账号加入月份；不作品牌创立年月。"
+    },
+    "markets": {
+      "value": [
+        "有中文内容与淘宝销售线索",
+        "有日英内容及日本/海外销售线索"
+      ],
+      "confidence": "B",
+      "evidence_type": "observed_language_and_channels",
+      "source_ids": [
+        "O01",
+        "M01",
+        "M02",
+        "D01",
+        "D03"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "销售地区份额、出口额及当前各站库存未知。"
+    }
+  },
+  "historical_names": [
+    {
+      "value": "Feat绯卡霖",
+      "confidence": "A",
+      "evidence_type": "official_profile_explicit_previous_name",
+      "source_ids": [
+        "O01"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    }
+  ],
+  "name_aliases": [
+    "FEATURIUM",
+    "Featurium",
+    "绯卡霖",
+    "緋卡霖",
+    "Feat绯卡霖",
+    "绯卡霖FEATURIUM_原Feat"
+  ],
+  "official_channels": [
+    {
+      "platform": "哔哩哔哩",
+      "name": "Featurium绯卡霖",
+      "url": "https://space.bilibili.com/1599726687",
+      "identifier": "1599726687",
+      "confidence": "A",
+      "verification": "多条官方公开视频元数据核对UID",
+      "source_ids": [
+        "O04",
+        "O15",
+        "O24"
+      ],
+      "last_checked": "2026-10-17"
+    },
+    {
+      "platform": "微博",
+      "name": "绯卡霖FEATURIUM_原Feat",
+      "url": "https://weibo.com/u/7397241781",
+      "identifier": "7397241781",
+      "confidence": "A",
+      "verification": "新浪公开资料；微博原站正文访问受限",
+      "source_ids": [
+        "O01"
+      ],
+      "last_checked": "2026-10-17"
+    },
+    {
+      "platform": "抖音",
+      "name": "绯卡霖FEATURIUM",
+      "url": "https://www.douyin.com/video/7528376524861394228",
+      "identifier": null,
+      "confidence": "B",
+      "verification": "品牌内容页面；链接为视频，未获取固定主页ID",
+      "source_ids": [
+        "U03",
+        "U05"
+      ],
+      "last_checked": "2026-10-17"
+    },
+    {
+      "platform": "淘宝",
+      "name": "绯卡霖FEATURIUM",
+      "url": null,
+      "identifier": null,
+      "confidence": "B",
+      "verification": "设计师账号导购与多商品转载同店名；固定店铺URL和主体待核",
+      "source_ids": [
+        "M02",
+        "R02",
+        "R16"
+      ],
+      "last_checked": "2026-10-17"
+    },
+    {
+      "platform": "X",
+      "name": "FEATURIUM",
+      "url": "https://x.com/FEATURIUM",
+      "identifier": "FEATURIUM",
+      "confidence": "B",
+      "verification": "自称官方的账号镜像与同款联名/导购对应；原站403",
+      "source_ids": [
+        "M01",
+        "M02"
+      ],
+      "last_checked": "2026-10-17"
+    },
+    {
+      "platform": "Amazon.co.jp",
+      "name": "账号导购入口",
+      "url": "https://www.amazon.co.jp/s?language=jp&marketplaceID=A1VC38T7YXB528&me=A2FUJWG1QP50CL",
+      "identifier": "A2FUJWG1QP50CL",
+      "confidence": "B",
+      "verification": "从账号镜像外链解析；原站503/不可访问，经营主体未知",
+      "source_ids": [
+        "M01"
+      ],
+      "last_checked": "2026-10-17"
+    },
+    {
+      "platform": "AliExpress",
+      "name": "NAKA兔女郎导购商品",
+      "url": "https://www.aliexpress.com/item/1005012469635756.html",
+      "identifier": "1005012469635756",
+      "confidence": "B",
+      "verification": "从账号镜像t.co链接解析；未打开商品正文",
+      "source_ids": [
+        "M01"
+      ],
+      "last_checked": "2026-10-17"
+    }
+  ],
+  "other_sales_presence": [
+    {
+      "value": "特物魔屋、Sexymaker存在品牌商品转载/销售页",
+      "confidence": "B",
+      "evidence_type": "reseller_presence",
+      "source_ids": [
+        "D01",
+        "D03",
+        "D04",
+        "D05"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "授权、经销协议、当前供货和销量未知。"
+    },
+    {
+      "value": "東京エルベース销售/试穿合作有转载线索",
+      "confidence": "B",
+      "evidence_type": "reposted_announcement",
+      "source_ids": [
+        "M06"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "年份、原帖日期及合作现状待核。"
+    }
+  ],
+  "positioning": {
+    "official": {
+      "value": "赛博风美学服装品牌",
+      "confidence": "A",
+      "evidence_type": "official_self_description",
+      "source_ids": [
+        "O01"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "researcher_synthesis": {
+      "value": "以特殊材料、二次元角色化造型、男性体型适配和画师联名相交的原创亚文化服装品牌。",
+      "confidence": "C",
+      "evidence_type": "researcher_synthesis",
+      "source_ids": [
+        "O03",
+        "O04",
+        "O09",
+        "O10",
+        "O11",
+        "O13",
+        "O26"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "不是已取得的正式品牌宣言，也不表明全部商品或买家只属于这些方向。"
+    },
+    "proposed_consumer_value": {
+      "value": [
+        "可辨识的整体造型与变身体验",
+        "与明确体型需求匹配的穿着效果",
+        "材料视觉与触感体验",
+        "具名设计与系列搭配"
+      ],
+      "confidence": "C",
+      "evidence_type": "researcher_synthesis",
+      "source_ids": [
+        "O09",
+        "O11",
+        "O25",
+        "O26",
+        "U01"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "需要已购访谈验证重要性和排序。"
+    },
+    "not_established": [
+      "奢侈品牌定位",
+      "专业游泳品牌资质",
+      "成人服装全品牌分类",
+      "男娘用户占多数或只服务单一性别",
+      "所有SKU原创/同一材料/统一尺码规则"
+    ]
+  },
+  "main_consumption_scenarios": [
+    {
+      "value": "KIG/人偶搭配与拍摄",
+      "confidence": "B",
+      "evidence_type": "public_wearer_feedback",
+      "source_ids": [
+        "U01",
+        "U02"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    {
+      "value": "漫展、主题活动与造型拍摄",
+      "confidence": "B",
+      "evidence_type": "official_content_and_promotion",
+      "source_ids": [
+        "O23",
+        "O24",
+        "O25",
+        "U04"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    {
+      "value": "光泽服装与胶衣打底的搭配",
+      "confidence": "B",
+      "evidence_type": "official_content_and_mirror",
+      "source_ids": [
+        "O22",
+        "M04"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    {
+      "value": "日常风格表达/宽松搭配",
+      "confidence": "C",
+      "evidence_type": "researcher_inference",
+      "source_ids": [
+        "O29",
+        "R29"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "存在日常款宣传；实际长时穿着舒适性未知。"
+    }
+  ],
+  "consumer_personas": [
+    {
+      "id": "CP01",
+      "name": "需要男性体型适配的女装/角色化服装穿着者",
+      "evidence_status": "明确服务方向；实际买家占比未知",
+      "core_need": "在肩胸、躯干长、腰臀差与胸前贴合方面得到适配，完成期待的造型。",
+      "preferred_styles": [
+        "学校泳装造型",
+        "兔女郎",
+        "改良旗袍",
+        "连体服"
+      ],
+      "purchase_factors": [
+        "明确裸身尺寸与成衣尺寸",
+        "胸形与躯干长的试穿证据",
+        "材料/光泽版本",
+        "穿脱便利"
+      ],
+      "source_ids": [
+        "O04",
+        "O09",
+        "O10",
+        "O28"
+      ],
+      "confidence": "B",
+      "age": null,
+      "income": null,
+      "region_distribution": null,
+      "gender_identity": null,
+      "sexual_orientation": null,
+      "willingness_to_pay": null,
+      "price_sensitivity": "未知；商品标价不能替代支付意愿",
+      "possible_channels": [
+        "淘宝公开店名线索",
+        "B站/微博/抖音内容",
+        "海外导购线索，随人群再验证"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "CP02",
+      "name": "KIG与人偶造型穿着者",
+      "evidence_status": "存在公开穿着返图；是否自购未知",
+      "core_need": "服装与头壳、打底衣及整体角色形象协调，并适合拍摄与活动。",
+      "preferred_styles": [
+        "水手服",
+        "连体衣",
+        "水色搭配",
+        "女仆/修女造型"
+      ],
+      "purchase_factors": [
+        "完整上身比例",
+        "与打底层的摩擦及色彩关系",
+        "拍摄效果",
+        "配件完整度"
+      ],
+      "source_ids": [
+        "U01",
+        "U02",
+        "O23"
+      ],
+      "confidence": "B",
+      "age": null,
+      "income": null,
+      "region_distribution": null,
+      "gender_identity": null,
+      "sexual_orientation": null,
+      "willingness_to_pay": null,
+      "price_sensitivity": "未知；商品标价不能替代支付意愿",
+      "possible_channels": [
+        "淘宝公开店名线索",
+        "B站/微博/抖音内容",
+        "海外导购线索，随人群再验证"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "CP03",
+      "name": "光泽与特殊材料体验需求者",
+      "evidence_status": "产品与官方内容支持需求方向；人群规模为推断",
+      "core_need": "获得有辨识度的光泽、贴身包覆或不同材料的触感体验。",
+      "preferred_styles": [
+        "漆皮",
+        "乳胶标注服装",
+        "湿光",
+        "幻彩运动造型"
+      ],
+      "purchase_factors": [
+        "真实材料说明",
+        "近景与动态效果",
+        "弹性与护理",
+        "手感与耐久"
+      ],
+      "source_ids": [
+        "O03",
+        "O06",
+        "O26",
+        "O27",
+        "M04"
+      ],
+      "confidence": "C",
+      "age": null,
+      "income": null,
+      "region_distribution": null,
+      "gender_identity": null,
+      "sexual_orientation": null,
+      "willingness_to_pay": null,
+      "price_sensitivity": "未知；商品标价不能替代支付意愿",
+      "possible_channels": [
+        "淘宝公开店名线索",
+        "B站/微博/抖音内容",
+        "海外导购线索，随人群再验证"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "CP04",
+      "name": "主题拍摄、活动及联名设计关注者",
+      "evidence_status": "已有产品和官方场景；购买动机未被大样本证实",
+      "core_need": "用一套可辨识的角色造型完成拍摄、社交活动或联名设计体验。",
+      "preferred_styles": [
+        "幽灵娘",
+        "具名画师联名",
+        "制服",
+        "日系蕾服"
+      ],
+      "purchase_factors": [
+        "角色辨识",
+        "设计来源",
+        "全套效果",
+        "交付期与配套组件"
+      ],
+      "source_ids": [
+        "O11",
+        "O12",
+        "O24",
+        "O25",
+        "U04"
+      ],
+      "confidence": "C",
+      "age": null,
+      "income": null,
+      "region_distribution": null,
+      "gender_identity": null,
+      "sexual_orientation": null,
+      "willingness_to_pay": null,
+      "price_sensitivity": "未知；商品标价不能替代支付意愿",
+      "possible_channels": [
+        "淘宝公开店名线索",
+        "B站/微博/抖音内容",
+        "海外导购线索，随人群再验证"
+      ],
+      "last_updated": "2026-10-17"
+    }
+  ],
+  "representative_styles": [
+    {
+      "name": "光泽材料造型",
+      "importance": "核心可见",
+      "definition": "镜面/湿光表面构成大面积视觉效果，横跨制服、泳装及角色服。",
+      "confidence": "B",
+      "source_ids": [
+        "O03",
+        "O13",
+        "O16",
+        "O26"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "日系学校与运动制服",
+      "importance": "核心可见",
+      "definition": "水手领、领巾、学校泳装、体操服等既有服装符号的材料改造。",
+      "confidence": "A",
+      "source_ids": [
+        "O04",
+        "O06",
+        "O16",
+        "R16"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "男性体型适配服装",
+      "importance": "核心明确产品方向",
+      "definition": "男性向学校泳装、瘦长体型版本、男生款兔女郎和旗袍。",
+      "confidence": "A",
+      "source_ids": [
+        "O04",
+        "O09",
+        "O10",
+        "O28"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "角色化女仆/兔女郎/女警/幽灵",
+      "importance": "持续可见",
+      "definition": "用整体服装与配件建立造型，既有原创角色感，也有具名联名。",
+      "confidence": "A",
+      "source_ids": [
+        "O10",
+        "O11",
+        "O24",
+        "O25"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "日系蕾系/量产型甜感",
+      "importance": "已成公开系列",
+      "definition": "漆皮蕾服/蕾蕾的黑粉水手服、露肩裙、卫衣及ETO短套装。",
+      "confidence": "A",
+      "source_ids": [
+        "O12",
+        "O13",
+        "O14",
+        "O15",
+        "O16"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "赛博/未来感",
+      "importance": "官方自述及部分商品明确",
+      "definition": "镭射、撞色、网格、义体式命名；并非所有服装都采用机甲语言。",
+      "confidence": "B",
+      "source_ids": [
+        "O01",
+        "O06",
+        "R19",
+        "R22"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "改良旗袍与中华角色感",
+      "importance": "已见产品方向",
+      "definition": "立领、胸部几何开口、长短裙身和光泽材料；有男性友好表达。",
+      "confidence": "A",
+      "source_ids": [
+        "O19",
+        "O28",
+        "R07",
+        "R08"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "暗黑/哥特氛围",
+      "importance": "部分造型存在",
+      "definition": "黑色、修女服、幽夜雅宴和黑色短套装支持局部氛围，未证明是全品牌主轴。",
+      "confidence": "B",
+      "source_ids": [
+        "O14",
+        "R18",
+        "R30"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "宽松/日常搭配单品",
+      "importance": "已有补充品类",
+      "definition": "漆皮卫衣、T恤/罩衫、简约长裙等可降低搭配复杂度，日常舒适性未测试。",
+      "confidence": "B",
+      "source_ids": [
+        "O29",
+        "R15",
+        "R29"
+      ],
+      "last_updated": "2026-10-17"
+    }
+  ],
+  "core_materials": [
+    {
+      "name": "漆皮/镜面皮",
+      "observed_claim": "官方与商品使用的商业材料名称；视觉高光不等于天然皮革。",
+      "unknowns": "多数款涂层化学成分、基布和含量未知。",
+      "confidence": "B",
+      "evidence_type": "commercial_name_or_visual_observation",
+      "source_ids": [
+        "O13",
+        "O16",
+        "R16"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "乳胶标注材料",
+      "observed_claim": "Gumi联名乳胶泳衣、乳胶JK水手服均有公开线索。",
+      "unknowns": "天然/合成比例、胶片品牌、厚度与全批次工艺未核验。",
+      "confidence": "B",
+      "evidence_type": "commercial_name_or_visual_observation",
+      "source_ids": [
+        "M05",
+        "R21",
+        "O27",
+        "R20"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "速干/普通泳装布",
+      "observed_claim": "男性向学校泳装确有与漆皮区分的材料版本。",
+      "unknowns": "纤维比例、氯水/海水耐受、速干测试与游泳性能未知。",
+      "confidence": "B",
+      "evidence_type": "commercial_name_or_visual_observation",
+      "source_ids": [
+        "O08",
+        "O17",
+        "O18",
+        "U03"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "WET-LOOK/湿光",
+      "observed_claim": "水色波边泳衣和幽灵娘以湿润表面效果宣传。",
+      "unknowns": "这是外观/商品名称，不能推出特定化学材料或真实含水。",
+      "confidence": "B",
+      "evidence_type": "commercial_name_or_visual_observation",
+      "source_ids": [
+        "O25",
+        "O26",
+        "O31",
+        "O32"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "镭射/幻彩",
+      "observed_claim": "体操服及透明外套等有变色反光的视觉与商品描述。",
+      "unknowns": "真实反光等级、薄膜成分与防护用途未知。",
+      "confidence": "B",
+      "evidence_type": "commercial_name_or_visual_observation",
+      "source_ids": [
+        "O06",
+        "R22",
+        "R24"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "网纱/蕾丝视觉材料",
+      "observed_claim": "Tamakko与ETO造型可见网眼、透明对比；有相关官方搭配内容。",
+      "unknowns": "具体纤维、网孔尺寸和拉伸性能未知。",
+      "confidence": "B",
+      "evidence_type": "commercial_name_or_visual_observation",
+      "source_ids": [
+        "O11",
+        "O14",
+        "O22"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "name": "可涂油的哑光漆皮版本",
+      "observed_claim": "历史公开说明称特定学校泳装涂亮后有镜面效果。",
+      "unknowns": "只限该材料版本的品牌主张；可用护理产品及耐久性待核。",
+      "confidence": "B",
+      "evidence_type": "commercial_name_or_visual_observation",
+      "source_ids": [
+        "M04"
+      ],
+      "last_updated": "2026-10-17"
+    }
+  ],
+  "typical_colors": {
+    "sampling_note": "22张封面/商品图的定性观察，非全SKU或销售加权统计；光线与后期会改变观感。",
+    "base_colors": {
+      "value": [
+        "黑色",
+        "海军蓝/绀色",
+        "白色"
+      ],
+      "confidence": "B",
+      "evidence_type": "visual_observation",
+      "source_ids": [
+        "O03",
+        "O13",
+        "O16",
+        "O25",
+        "O27",
+        "R16"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "accent_colors": {
+      "value": [
+        "粉色",
+        "水蓝/浅蓝",
+        "红色",
+        "青绿",
+        "银色/幻彩"
+      ],
+      "confidence": "B",
+      "evidence_type": "visual_observation",
+      "source_ids": [
+        "O03",
+        "O06",
+        "O16",
+        "O26",
+        "R16",
+        "D04"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "relationship": {
+      "value": "大面积深色光泽主体搭配领口/边饰/分割撞色；也存在白色湿光和水色整套。",
+      "confidence": "B",
+      "evidence_type": "visual_observation",
+      "source_ids": [
+        "O16",
+        "O25",
+        "O26",
+        "R16"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": null
+    },
+    "official_brand_color_codes": null
+  },
+  "product_categories": [
+    {
+      "name": "学校/竞泳造型连体衣",
+      "product_ids": [
+        "P01",
+        "P03",
+        "P10",
+        "P26"
+      ],
+      "source_ids": [
+        "O03",
+        "O04",
+        "O26"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "男性向连体衣",
+      "product_ids": [
+        "P04",
+        "P05",
+        "P06"
+      ],
+      "source_ids": [
+        "O30",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "制服造型套装与连衣裙",
+      "product_ids": [
+        "P14",
+        "P18",
+        "P19",
+        "P22"
+      ],
+      "source_ids": [
+        "O16",
+        "O27",
+        "R16",
+        "R17"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "兔女郎/女仆/修女/节日角色服",
+      "product_ids": [
+        "P02",
+        "P11",
+        "P12",
+        "P13",
+        "P20"
+      ],
+      "source_ids": [
+        "O10",
+        "O11",
+        "O25",
+        "R13",
+        "R18"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "改良旗袍",
+      "product_ids": [
+        "P07",
+        "P08"
+      ],
+      "source_ids": [
+        "O19",
+        "O28",
+        "R07",
+        "R08"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "上衣/外套与短裙/短裤套装",
+      "product_ids": [
+        "P09",
+        "P15",
+        "P17",
+        "P23",
+        "P27"
+      ],
+      "source_ids": [
+        "O06",
+        "O13",
+        "O14",
+        "R22",
+        "R26"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "分体泳装造型",
+      "product_ids": [
+        "P28"
+      ],
+      "source_ids": [
+        "R27"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "简约/夜宴连衣裙",
+      "product_ids": [
+        "P16",
+        "P31",
+        "P32"
+      ],
+      "source_ids": [
+        "O15",
+        "R29",
+        "R30"
+      ],
+      "sales_share": null
+    },
+    {
+      "name": "配饰与搭配组件",
+      "product_ids": [
+        "P29",
+        "P30",
+        "P11"
+      ],
+      "source_ids": [
+        "R19",
+        "R28",
+        "O25"
+      ],
+      "sales_share": null
+    }
+  ],
+  "representative_products": [
+    {
+      "id": "P01",
+      "id_namespace": "research_internal",
+      "name": "NAKA(なか)联名基础款男性向学校泳装",
+      "series": "NAKA联名",
+      "category": "学校泳装造型连体衣",
+      "design_features": {
+        "value": "男性向适配；有漆皮与速干版本；2026年新增瘦版。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O04",
+          "O08",
+          "O09",
+          "O17",
+          "O18",
+          "R01",
+          "D01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮/速干布分版本",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O04",
+          "O08",
+          "O09",
+          "O17",
+          "O18",
+          "R01",
+          "D01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 148,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R01",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "搜索索引曾显示125元优惠，促销期2026-05-06至05-20；当前结算价未知。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O04",
+          "O08",
+          "O09",
+          "O17",
+          "O18",
+          "R01",
+          "D01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "按体型分组核验躯干长度、胸形、裆部及肩带，不能只做围度放码。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O04",
+          "O08",
+          "O09",
+          "O17",
+          "O18",
+          "R01",
+          "D01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O04",
+        "O08",
+        "O09",
+        "O17",
+        "O18",
+        "R01",
+        "D01"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P02",
+      "id_namespace": "research_internal",
+      "name": "NAKA男生款兔女郎漆皮套装",
+      "series": "NAKA联名",
+      "category": "兔女郎造型",
+      "design_features": {
+        "value": "男性向兔女郎；抹胸式连体主体、兔耳和领结的整体搭配。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O10",
+          "R02"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O10",
+          "R02"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 198,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R02",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O10",
+          "R02"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "抹胸固定、胸口贴合、纵向张力及不同体型的防滑需要试穿。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O10",
+          "R02"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O10",
+        "R02"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P03",
+      "id_namespace": "research_internal",
+      "name": "[FEM-GUM01] Gumi11号联名竞速泳衣",
+      "series": "FEM-GUM01 / Gumi11号",
+      "category": "竞泳造型连体衣",
+      "design_features": {
+        "value": "撞色曲线、明线、运动型连体轮廓；2024年官方已发布。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O03",
+          "R03"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "皮衣/漆皮商业名称",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O03",
+          "R03"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 248,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R03",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O03",
+          "R03"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "多片拼接、曲线缝合与各颜色材料伸长一致性。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O03",
+          "R03"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O03",
+        "R03"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P04",
+      "id_namespace": "research_internal",
+      "name": "男生款高领无袖漆皮拼接泳衣",
+      "series": null,
+      "category": "男性向连体衣",
+      "design_features": {
+        "value": "高领、无袖、高叉与大码宣传。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 98,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R04",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R04"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P05",
+      "id_namespace": "research_internal",
+      "name": "男生款高领长袖高叉露背连体泳衣",
+      "series": null,
+      "category": "男性向连体衣",
+      "design_features": {
+        "value": "高领、长袖、高叉露背，商品名含特摄/机娘。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R05",
+          "O30"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "标题未给出可核验成分",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R05",
+          "O30"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 198,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R05",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "官方O30仅支持男性向连体衣方向，不据此确认与本SKU一一对应。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R05",
+          "O30"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R05",
+          "O30"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R05",
+        "O30"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P06",
+      "id_namespace": "research_internal",
+      "name": "男生款水手服造型湿光连体泳衣",
+      "series": null,
+      "category": "制服造型连体衣",
+      "design_features": {
+        "value": "水手服元素、男性适配与湿光效果；防凸起为卖方主张。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R06"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "湿光面料标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R06"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 268,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R06",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R06"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "对比试穿验证前片外观、活动量及纵向张力；不能从商品名确认防凸起效果。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R06"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R06"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P07",
+      "id_namespace": "research_internal",
+      "name": "男生款长款改良漆皮旗袍",
+      "series": null,
+      "category": "改良旗袍",
+      "design_features": {
+        "value": "立领、胸前几何开口、长裙身与男性友好表达。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R07",
+          "O19",
+          "O28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮/镜面皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R07",
+          "O19",
+          "O28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 268,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R07",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R07",
+          "O19",
+          "O28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R07",
+          "O19",
+          "O28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R07",
+        "O19",
+        "O28"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P08",
+      "id_namespace": "research_internal",
+      "name": "男生款不规则褶皱纹理旗袍",
+      "series": null,
+      "category": "改良旗袍",
+      "design_features": {
+        "value": "纹理/肌理光泽与男性款标题。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R08"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "纹理面料，实际成分未知",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R08"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 248,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R08",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R08"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R08"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R08"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P09",
+      "id_namespace": "research_internal",
+      "name": "[fe.驾驶训练服] 反光体操服",
+      "series": "fe.驾驶训练服",
+      "category": "运动制服造型套装",
+      "design_features": {
+        "value": "圆领短袖、短裤/布鲁马、幻彩表面及对比滚边。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O06",
+          "R09"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "镭射/反光材料商业名称",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O06",
+          "R09"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 248,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R09",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O06",
+          "R09"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "裤裆活动量、腰口回弹与反光表层在拉伸后的耐久性。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O06",
+          "R09"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O06",
+        "R09"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P10",
+      "id_namespace": "research_internal",
+      "name": "水色湿光波边绑带泳衣",
+      "series": null,
+      "category": "泳装造型连体衣",
+      "design_features": {
+        "value": "浅色主体、水蓝色包边/荷叶边与前侧系带，表面湿润感。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O26",
+          "R10"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "湿光面料标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O26",
+          "R10"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 268,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R10",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O26",
+          "R10"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "浅色遮透、系带承力、边缘卷曲与贴身舒适性。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O26",
+          "R10"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O26",
+        "R10"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P11",
+      "id_namespace": "research_internal",
+      "name": "湿光面料幽灵娘连衣裙及配件",
+      "series": null,
+      "category": "节日角色造型",
+      "design_features": {
+        "value": "白色贴身裙、幽灵脸图形/开口、波浪下摆；后增加发饰、手袖和腿套。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O25",
+          "O31",
+          "O32",
+          "R11"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "湿光面料标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O25",
+          "O31",
+          "O32",
+          "R11"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 48,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R11",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "页面同时列198元原价；48元可能对应最低规格或配件，不能据此断言完整服装/全套价格。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O25",
+          "O31",
+          "O32",
+          "R11"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "脸部开口边缘与大面积浅色面料稳定性；按套装组件分开核成本。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O25",
+          "O31",
+          "O32",
+          "R11"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O25",
+        "O31",
+        "O32",
+        "R11"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P12",
+      "id_namespace": "research_internal",
+      "name": "Tamakko联名高叉漆皮连体女仆装",
+      "series": "Tamakko联名",
+      "category": "女仆造型连体衣",
+      "design_features": {
+        "value": "高领网纱视觉、白色花边、黑色光泽主体及配套长手套。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O11",
+          "R12"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注；网纱视觉拼接",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O11",
+          "R12"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 428,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R12",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "官方发布含乳胶主题日字样，这不证明本款使用乳胶。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O11",
+          "R12"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "网纱与主体的弹性差、拼接处受力及手套长度适配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O11",
+          "R12"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O11",
+        "R12"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P13",
+      "id_namespace": "research_internal",
+      "name": "gliko联名长袖镂空漆皮兔女郎",
+      "series": "商品转载写gliko；海外署名见M01",
+      "category": "兔女郎造型",
+      "design_features": {
+        "value": "长袖、胸部开口、白色领口/花边、对比色分割与装饰扣。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R13",
+          "D03",
+          "M01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮/エナメル标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R13",
+          "D03",
+          "M01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 468,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R13",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "gliko/Glico/ぐりこ拼写映射仅中等可信；不能与NAKA兔女郎合并。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R13",
+          "D03",
+          "M01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R13",
+          "D03",
+          "M01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R13",
+        "D03",
+        "M01"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P14",
+      "id_namespace": "research_internal",
+      "name": "漆皮蕾服系列黑粉JK水手服",
+      "series": "漆皮蕾服/蕾蕾",
+      "category": "水手服套装",
+      "design_features": {
+        "value": "黑粉对比、短上衣、泡泡短袖、水手领、短裙与粉色边。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O16",
+          "R14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O16",
+          "R14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 348,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R14",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O16",
+          "R14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O16",
+          "R14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O16",
+        "R14"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P15",
+      "id_namespace": "research_internal",
+      "name": "漆皮蕾服系列卫衣短裙套装",
+      "series": "漆皮蕾服/蕾蕾",
+      "category": "宽松上装及裙装",
+      "design_features": {
+        "value": "连帽宽松上装、短裙、局部链条；官方有男女可穿表达。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O13",
+          "O29",
+          "R15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O13",
+          "O29",
+          "R15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 198,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R15",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "页面同时列248元原价；促销/规格与当前结算价待核。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O13",
+          "O29",
+          "R15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O13",
+          "O29",
+          "R15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O13",
+        "O29",
+        "R15"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P16",
+      "id_namespace": "research_internal",
+      "name": "漆皮蕾蕾量产型露肩连衣裙套装",
+      "series": "漆皮蕾服/蕾蕾",
+      "category": "连衣裙",
+      "design_features": {
+        "value": "露肩短袖/袖套感、前中拉链、胸腰褶饰及外扩短裙。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "抬臂活动量、露肩固定及前中拉链受力；不能仅凭光泽判断高级感。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O15"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O15"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P17",
+      "id_namespace": "research_internal",
+      "name": "ETO联名日系漆皮短套装",
+      "series": "ETO联名 / 漆皮蕾蕾",
+      "category": "短上衣及短裤套装",
+      "design_features": {
+        "value": "黑色短上衣、前拉链、袖部体积和网格镂空短裤。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注；网眼视觉拼接",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "网格镂空边缘承力、内搭需求与肩袖活动量。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O14"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O14"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P18",
+      "id_namespace": "research_internal",
+      "name": "[CW.都卫学士官] 战术风水手服连体衣",
+      "series": "CW.都卫学士官",
+      "category": "制服造型连体衣",
+      "design_features": {
+        "value": "水手领/领巾、前中拉链、宽袖、袖袋、红色线条与高叉。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R16"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮与哑光拼接视觉，成分未知",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R16"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 498,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R16",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R16"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "前中拉链、高叉开口和宽袖与紧身主体之间的活动平衡。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R16"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R16"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P19",
+      "id_namespace": "research_internal",
+      "name": "[CW月影模造] 水手领短连衣裙",
+      "series": "CW月影模造",
+      "category": "制服造型连衣裙",
+      "design_features": {
+        "value": "水手领、短裙、学院/偶像造型商品命名。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R17"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R17"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 248,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R17",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R17"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R17"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R17"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P20",
+      "id_namespace": "research_internal",
+      "name": "[CW.教会祷装] 修女服套装",
+      "series": "CW.教会祷装",
+      "category": "修女造型",
+      "design_features": {
+        "value": "高开叉、金属装饰与修女视觉符号。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R18"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R18"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 248,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R18",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R18"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R18"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R18"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P21",
+      "id_namespace": "research_internal",
+      "name": "Gumi11号联名乳胶连体泳衣",
+      "series": "Gumi11号联名乳胶版本",
+      "category": "乳胶标注服装",
+      "design_features": {
+        "value": "标题为手工制作、无缝线、紧身连体，与FEM-GUM01皮衣版本分开记录。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R21",
+          "M05"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "乳胶；详细胶片成分未核验",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R21",
+          "M05"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 698,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R21",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R21",
+          "M05"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "胶片供给、胶接强度、拼色污染与修补方案；无缝线不等于整体无接缝。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R21",
+          "M05"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R21",
+        "M05"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P22",
+      "id_namespace": "research_internal",
+      "name": "乳胶JK学院风连衣裙",
+      "series": "乳胶JK",
+      "category": "乳胶标注服装",
+      "design_features": {
+        "value": "水手领与学院裙造型；官方2026年展示黑蓝水手服穿法。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "O27",
+          "R20"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "乳胶标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "O27",
+          "R20"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 898,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R20",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "官方视频未公开该商品编号；与转载商品具体版本关系仍需SKU核验。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "O27",
+          "R20"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "胶片厚度、裙摆下垂、粘接边与领口支撑。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "O27",
+          "R20"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "O27",
+        "R20"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P23",
+      "id_namespace": "research_internal",
+      "name": "[CW装着AT棱镜] 透明镭射网格外套",
+      "series": "CW装着AT棱镜",
+      "category": "外套",
+      "design_features": {
+        "value": "连帽长袖、透明/镭射网格造型。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R22"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "透明镭射材料标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R22"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 348,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R22",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R22"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "透明材料接缝整洁度、折痕与表层耐摩擦。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R22"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R22"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P24",
+      "id_namespace": "research_internal",
+      "name": "[YD初音] 透明外套与高叉连体造型",
+      "series": "YD初音 / YD联名",
+      "category": "具名角色造型",
+      "design_features": {
+        "value": "透明外套、高叉露背；保留原商品名。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R23",
+          "O07"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "商品标题未完整说明各组件材料",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R23",
+          "O07"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 298,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R23",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "页面同时列548元原价；画师联名发布与指定角色完整权利链分别待核。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R23",
+          "O07"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R23",
+          "O07"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R23",
+        "O07"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P25",
+      "id_namespace": "research_internal",
+      "name": "猫猫镂空幻彩连体泳衣",
+      "series": null,
+      "category": "角色化连体衣",
+      "design_features": {
+        "value": "猫主题、镂空及幻彩；商品名注明男女兼用。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R24"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "幻彩材料标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R24"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 148,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R24",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R24"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R24"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R24"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P26",
+      "id_namespace": "research_internal",
+      "name": "极简紧身漆皮竞速泳衣",
+      "series": null,
+      "category": "泳装造型连体衣",
+      "design_features": {
+        "value": "高叉、露背、大码及镂空商品描述。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R25"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R25"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 128,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R25",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R25"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R25"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R25"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P27",
+      "id_namespace": "research_internal",
+      "name": "漆皮蕾服短袖衬衫与下裙套装",
+      "series": "漆皮蕾服",
+      "category": "上衣与裙装",
+      "design_features": {
+        "value": "日系量产型、短袖上衣与下裙分体。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R26"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R26"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 298,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R26",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "不与ETO/露肩裙自动合并为同一SKU。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R26"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R26"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R26"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P28",
+      "id_namespace": "research_internal",
+      "name": "[CW银惑] 银色拉链比基尼套装",
+      "series": "CW银惑",
+      "category": "分体泳装造型",
+      "design_features": {
+        "value": "银色镜面效果与拉链。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R27"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R27"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 98,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R27",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R27"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R27"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R27"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P29",
+      "id_namespace": "research_internal",
+      "name": "[fe.义体手部覆膜] 漆皮手套",
+      "series": "fe.义体手部覆膜",
+      "category": "配饰",
+      "design_features": {
+        "value": "长手套、光面镜面效果及义体式命名。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R19"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R19"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 78,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R19",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R19"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "手指形状、指缝强度、腕围和穿脱；SKU长度/双只配置待核。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R19"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R19"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P30",
+      "id_namespace": "research_internal",
+      "name": "[Fe流光荧彩] 油光连裤袜",
+      "series": "Fe流光荧彩",
+      "category": "配饰",
+      "design_features": {
+        "value": "黑/白油光、连裤结构。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "实际纤维成分未知",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 48,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R28",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R28"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R28"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P31",
+      "id_namespace": "research_internal",
+      "name": "简约无袖漆皮长裙",
+      "series": null,
+      "category": "连衣裙",
+      "design_features": {
+        "value": "无袖、修身长裙，商品名含日常搭配。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R29"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "漆皮标注",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R29"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 198,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R29",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "日常款为商品定位，不代表已证实长时舒适。"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R29"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R29"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R29"
+      ],
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "P32",
+      "id_namespace": "research_internal",
+      "name": "[CW幽夜雅宴] 光亮收腰连衣裙",
+      "series": "CW幽夜雅宴",
+      "category": "连衣裙",
+      "design_features": {
+        "value": "收腰、光泽与吸血鬼/夜宴氛围。",
+        "confidence": "B",
+        "evidence_type": "visual_observation_or_product_title",
+        "source_ids": [
+          "R30",
+          "U04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "declared_material": {
+        "value": "皮衣商业名称",
+        "confidence": "B",
+        "evidence_type": "brand_or_seller_description",
+        "source_ids": [
+          "R30",
+          "U04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "纤维比例、涂层配方和性能未实测"
+      },
+      "actual_material_composition": null,
+      "price_observations": [
+        {
+          "amount": 248,
+          "currency": "CNY",
+          "observed_at": "2026-10-17",
+          "source_id": "R30",
+          "price_type": "third_party_listing_snapshot",
+          "confidence": "B",
+          "note": "非淘宝结算价；套餐/规格、有效期及实时在售待核"
+        }
+      ],
+      "sales_status": {
+        "value": "公开展示/转载商品；当前在售状态未核验",
+        "confidence": "B",
+        "evidence_type": "public_evidence_state",
+        "source_ids": [
+          "R30",
+          "U04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "consumer_feedback": {
+        "verified_purchase_review_count_in_research": 0,
+        "finding": "未取得可归属于该SKU的已购评价样本"
+      },
+      "manufacturing_considerations": {
+        "value": "需以样衣核验版型、接缝、材料与辅料匹配。",
+        "confidence": "C",
+        "evidence_type": "researcher_inference",
+        "source_ids": [
+          "R30",
+          "U04"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      "source_ids": [
+        "R30",
+        "U04"
+      ],
+      "last_updated": "2026-10-17"
+    }
+  ],
+  "brand_differentiation": [
+    {
+      "value": "男性适配细分至瘦长体型，是比笼统大码更具体的产品表达。",
+      "confidence": "C",
+      "evidence_type": "comparative_research_inference",
+      "source_ids": [
+        "O09",
+        "C02"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "适配效果与竞品优劣尚未通过对照试穿验证。"
+    },
+    {
+      "value": "将画师概念转化为实物、搭配组件与传播素材，形成可追溯设计故事。",
+      "confidence": "C",
+      "evidence_type": "researcher_inference",
+      "source_ids": [
+        "O03",
+        "O10",
+        "O11",
+        "O14"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "联名发布不等于商业成功或完整法律权利链已核验。"
+    },
+    {
+      "value": "在日系/制服/可爱造型中使用特殊表面材料，风格范围比单一黑色紧身服更宽。",
+      "confidence": "C",
+      "evidence_type": "visual_synthesis",
+      "source_ids": [
+        "O06",
+        "O13",
+        "O16",
+        "O25",
+        "O26"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "不是独占元素或竞争壁垒的证明。"
+    }
+  ],
+  "public_market_metrics": [
+    {
+      "source_id": "O05",
+      "title": "可以保密发货的原创女装店铺【绯卡霖】",
+      "published_at": "2025-03-22T21:24:37+08:00",
+      "observed_at": "2026-10-17T13:55:27.539891+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 512906,
+      "favorites": 1946,
+      "likes": 9545,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    },
+    {
+      "source_id": "O06",
+      "title": "室内室外穿都很闪闪的镭射体操服【绯卡霖】",
+      "published_at": "2025-04-18T20:28:38+08:00",
+      "observed_at": "2026-10-17T13:55:34.988311+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 62050,
+      "favorites": 2377,
+      "likes": 3561,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    },
+    {
+      "source_id": "O09",
+      "title": "男生款死库水新增\"瘦版\"|更适合瘦瘦高高男孩子穿的版本",
+      "published_at": "2026-05-08T21:52:18+08:00",
+      "observed_at": "2026-10-17T13:54:56.883295+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 21454,
+      "favorites": 410,
+      "likes": 829,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    },
+    {
+      "source_id": "O10",
+      "title": "「NAKA×绯卡霖」男生款兔女郎 | 第一批现货上线！",
+      "published_at": "2026-05-07T18:02:08+08:00",
+      "observed_at": "2026-10-17T13:54:57.054783+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 2369,
+      "favorites": 46,
+      "likes": 181,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    },
+    {
+      "source_id": "O12",
+      "title": "【漆皮蕾服系列】4款新品已上！你想穿哪一款呢？",
+      "published_at": "2026-05-19T19:49:25+08:00",
+      "observed_at": "2026-10-17T13:54:44.032155+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 13205,
+      "favorites": 400,
+      "likes": 256,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    },
+    {
+      "source_id": "O15",
+      "title": "新品预览 | 量产型露肩日系连衣裙套装【漆皮蕾蕾系列】",
+      "published_at": "2026-05-23T20:02:40+08:00",
+      "observed_at": "2026-10-17T13:54:32.079204+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 2819,
+      "favorites": 65,
+      "likes": 145,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    },
+    {
+      "source_id": "O17",
+      "title": "专门为男生做的死库水，速干面料的优点！",
+      "published_at": "2026-05-18T18:03:30+08:00",
+      "observed_at": "2026-10-17T13:54:44.402651+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 303991,
+      "favorites": 6658,
+      "likes": 19024,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    },
+    {
+      "source_id": "O18",
+      "title": "专门为男生做的死库水，漆皮面料的优点！",
+      "published_at": "2026-05-17T20:36:06+08:00",
+      "observed_at": "2026-10-17T13:54:46.972463+00:00",
+      "metric_type": "public_content_interaction",
+      "views": 5329,
+      "favorites": 90,
+      "likes": 214,
+      "sales": null,
+      "limitation": "单页累计快照；曝光周期、流量来源、投放与成交未知，不构成全账号排名"
+    }
+  ],
+  "consumer_feedback": {
+    "verified_purchase_review_count": 0,
+    "wearer_source_accounts_used": 2,
+    "sampling_note": "U01一个账号多帖；U02镜像搭配线索。二者均未核验订单/是否赠品或商业合作，不组成已购评价代表性样本。",
+    "expressed_value_categories": [
+      {
+        "value": "外观喜爱与整体造型协调",
+        "confidence": "B",
+        "evidence_type": "single_wearer_expression",
+        "source_ids": [
+          "U01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": null
+      },
+      {
+        "value": "水色搭配可塑性与社交场景正反馈",
+        "confidence": "B",
+        "evidence_type": "single_wearer_expression",
+        "source_ids": [
+          "U01"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "同一作者个人体验，不作全体客户排序。"
+      }
+    ],
+    "official_need_signals": [
+      {
+        "value": "品牌公开回应保密发货问题",
+        "confidence": "A",
+        "evidence_type": "official_statement",
+        "source_ids": [
+          "O05"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "用户需求由品牌转述，未取得客服原始统计。"
+      },
+      {
+        "value": "品牌持续推出男性款、瘦版和不同材料版本",
+        "confidence": "A",
+        "evidence_type": "official_publications",
+        "source_ids": [
+          "O04",
+          "O09",
+          "O17",
+          "O18"
+        ],
+        "last_checked": "2026-10-17",
+        "status": "active",
+        "limitation": "不证明销量或满意度。"
+      }
+    ],
+    "negative_purchase_findings": null,
+    "non_buyer_discussion": {
+      "value": "部分抖音围观评论质疑适用场景或表达惊讶",
+      "confidence": "B",
+      "evidence_type": "public_comment_index",
+      "source_ids": [
+        "U03"
+      ],
+      "last_checked": "2026-10-17",
+      "status": "active",
+      "limitation": "不作已购差评；避免放大嘲讽评论。"
+    },
+    "excluded_attribution": "U01同账号中未明确指向FEATURIUM的胶衣破损帖，不计入品牌质量投诉。",
+    "five_focus_concerns_are_hypotheses": [
+      "尺码与躯干适配",
+      "触感/遮透/护理与耐久",
+      "场景和展示效果",
+      "现货/交付及套装配置",
+      "隐私与价格预期"
+    ],
+    "concern_confidence": "C，研究建议核验项目，不是五类已证实的高频投诉"
+  },
+  "competitive_environment": [
+    {
+      "brand": "LEOHEX",
+      "relationship": "直接产品替代候选；真实竞争强度待核",
+      "comparison": "光泽泳装/连体衣品类重叠；FAQ按女性比例裁剪，给男性加码建议。",
+      "observed_price": {
+        "amounts": [
+          29.99,
+          36.99,
+          49.99
+        ],
+        "currency": "USD",
+        "observed_at": "2026-10-17",
+        "source_ids": [
+          "C01"
+        ]
+      },
+      "marketing": "自营站、Amazon/AliExpress导购、图像社群与UGC展示。",
+      "difference_hypothesis": "FEATURIUM可进一步证明男性适配及制服/联名系列价值；尚未证明品质或适配领先。",
+      "source_ids": [
+        "C01",
+        "C02",
+        "O09"
+      ],
+      "confidence": "C"
+    },
+    {
+      "brand": "PHARFAITE",
+      "relationship": "风格/摄影需求相似；内容经营参考",
+      "comparison": "SGS、竞泳造型、连体衣与摄影服装；官网明确摄影感服装表达。",
+      "observed_price": {
+        "range": [
+          14300,
+          15400
+        ],
+        "currency": "JPY",
+        "tax": "日本含税标价",
+        "observed_at": "2026-10-17",
+        "source_ids": [
+          "C07"
+        ]
+      },
+      "marketing": "材料与系列分类、模特、摄影会和展示活动。",
+      "difference_hypothesis": "可借鉴材料命名、商品说明和内容场景；不能据此把FEATURIUM直接提升到相同价格或品质层。",
+      "source_ids": [
+        "C06",
+        "C07",
+        "C09"
+      ],
+      "confidence": "C"
+    },
+    {
+      "brand": "REALISE",
+      "relationship": "材料/运动轮廓/自我表达需求重叠；参考品牌",
+      "comparison": "高领高叉泳装、运动线条与自我表达品牌语言。",
+      "observed_price": {
+        "from_amount": 13600,
+        "currency": "JPY",
+        "observed_at": "2026-10-17",
+        "source_ids": [
+          "C05"
+        ]
+      },
+      "marketing": "按轮廓、色彩和穿着场景组织商品，设有社媒渠道。",
+      "difference_hypothesis": "可借鉴基础款的轮廓与配色系统；不能把运动外观当成专业游泳性能。",
+      "source_ids": [
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "confidence": "C"
+    },
+    {
+      "brand": "Fetizen",
+      "relationship": "变装/特殊造型装备需求重叠；部分可互补",
+      "comparison": "公开商品以硅胶连体、面具和造型装备为重。",
+      "observed_price": {
+        "amounts": [
+          238,
+          299
+        ],
+        "currency": null,
+        "display_symbol": "$",
+        "observed_at": "2026-10-17",
+        "source_ids": [
+          "C08"
+        ],
+        "note": "本次页面未明确货币代码；不作汇率换算。"
+      },
+      "marketing": "按装备类型组织产品、整套造型与直销。",
+      "difference_hypothesis": "FEATURIUM的织物/漆皮制服和角色服可与造型装备组合，不能因需求交集视为全品类直接竞争。",
+      "source_ids": [
+        "C08",
+        "U01"
+      ],
+      "confidence": "C"
+    }
+  ],
+  "selection_evaluation_rules": {
+    "status": "C：初步内部决策规则，未由历史销量训练/验证",
+    "noncommercial_dimensions": [
+      {
+        "id": "brand_style_fit",
+        "name": "品牌风格匹配度",
+        "weight": 20,
+        "description": "能否把材料体验、角色化造型或体型适配中的至少一项做出明确价值。",
+        "source_ids": [
+          "O03",
+          "O04",
+          "O13",
+          "O26"
+        ]
+      },
+      {
+        "id": "wearer_fit",
+        "name": "目标消费者适配度",
+        "weight": 20,
+        "description": "肩宽、胸形、躯干长、腰臀差及穿脱方案是否服务明确体型；仅有大码标签不足以验证。",
+        "source_ids": [
+          "O04",
+          "O09",
+          "O10"
+        ]
+      },
+      {
+        "id": "design_language",
+        "name": "典型设计语言匹配度",
+        "weight": 15,
+        "description": "能否在轮廓、领口、分割、配色及材质关系上与已见系列建立联系。",
+        "source_ids": [
+          "O06",
+          "O13",
+          "O16",
+          "O26"
+        ]
+      },
+      {
+        "id": "differentiation",
+        "name": "产品差异化",
+        "weight": 10,
+        "description": "相对自家SKU和可比商品，是否有可解释的结构、适配、材料或合作设计差异。",
+        "source_ids": [
+          "O09",
+          "O11",
+          "C01",
+          "C02"
+        ]
+      },
+      {
+        "id": "scene_fit",
+        "name": "穿着场景匹配度",
+        "weight": 10,
+        "description": "拍摄、KIG搭配、主题活动或其他场景是否清楚，并有穿脱和活动需要的处理。",
+        "source_ids": [
+          "U01",
+          "O23",
+          "O25"
+        ]
+      },
+      {
+        "id": "production_feasibility",
+        "name": "工艺可实现性",
+        "weight": 15,
+        "description": "面料伸长、接缝、镂空承力、拉链和辅料能否通过打样、试穿和护理验证。",
+        "source_ids": [
+          "R16",
+          "R20",
+          "R21"
+        ]
+      },
+      {
+        "id": "assortment_role",
+        "name": "与现有产品体系的关系",
+        "weight": 10,
+        "description": "能否成为基础款、主题主件或有效搭配组件，并避免同用途同料同版的冗余。",
+        "source_ids": [
+          "O10",
+          "O13",
+          "O25",
+          "R19"
+        ]
+      }
+    ],
+    "commercial_dimension": {
+      "id": "commercial_evidence",
+      "name": "商业销售证据",
+      "weight": null,
+      "description": "单独列证据完整度；结合真实净成交、成本、退货、库存和流量验证。",
+      "source_ids": []
+    },
+    "allowed_scores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      null
+    ],
+    "scale": {
+      "0": "明确不匹配",
+      "1": "匹配较弱",
+      "3": "有清楚联系",
+      "5": "与已有方向高度联系且具有具体证据",
+      "null": "证据不足，待补"
+    },
+    "calculation": "仅在七项证据齐全时：sum(weight * score / 5)，总分100。缺失项保留null，报告可得分区间，不补成0。",
+    "provisional_actions": {
+      "75_to_100": "优先打样/小规模用户测试",
+      "60_to_74": "先修正用途或结构",
+      "below_60": "低优先级；明确新客群探索可另立试验"
+    },
+    "sales_interpretation": "上述阈值仅用于设计讨论，不预测销量；商业证据缺失时不能自动建议批量采购。",
+    "required_checks": [
+      "目标体型和造型目的清楚",
+      "材料和结构能打样核验",
+      "与既有款的关系清楚",
+      "具名联名/角色项目来源状态清楚",
+      "商业测试使用最新内部数据"
+    ]
+  },
+  "operation_guidelines": [
+    {
+      "id": "OP01",
+      "proposal": "把材料、体型和场景写成可检查的商品信息",
+      "implementation": "为每款标注商业材料名、实际成分/待补、裸身推荐范围、成衣尺寸、纵向长度、穿脱及配件清单。",
+      "source_ids": [
+        "O09",
+        "O17",
+        "O18",
+        "D04"
+      ],
+      "validation_metrics": "尺码咨询类型、尺寸相关退货、咨询到净成交。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "OP02",
+      "proposal": "建立系列与SKU的统一映射",
+      "implementation": "分开NAKA兔女郎、gliko兔女郎、Gumi皮衣和Gumi乳胶；保存款号、材料版和上新/复售状态。",
+      "source_ids": [
+        "O03",
+        "O10",
+        "R13",
+        "R21"
+      ],
+      "validation_metrics": "搜索到商品的匹配准确度、链接错误率。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "OP03",
+      "proposal": "用同条件素材解释材料差异",
+      "implementation": "同灯光、动作、裁剪和说明结构展示漆皮/速干/湿光版本；记录未经后期增强的近景。",
+      "source_ids": [
+        "O17",
+        "O18",
+        "O26"
+      ],
+      "validation_metrics": "详情停留、有效询单、材料预期差相关退货。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "OP04",
+      "proposal": "把体型适配做成内容主题",
+      "implementation": "使用实际肩宽、躯干长与腰臀差的试穿说明，说明标准版/瘦版差异。",
+      "source_ids": [
+        "O04",
+        "O09"
+      ],
+      "validation_metrics": "有明确购买意图的咨询、分体型净成交和退货。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "OP05",
+      "proposal": "将创意展示与购买说明配套",
+      "implementation": "联名原图/设计解释、实物全身、动态与细节、尺寸和配件对应同一SKU。",
+      "source_ids": [
+        "O03",
+        "O11",
+        "O14"
+      ],
+      "validation_metrics": "商品链接点击、咨询质量、同款匹配与净成交。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "OP06",
+      "proposal": "将返图按证据身份记录",
+      "implementation": "区分自购、赠品、合作模特、品牌转载与围观评论，允许记录未知商业关系。",
+      "source_ids": [
+        "U01",
+        "U02",
+        "U04",
+        "U05"
+      ],
+      "validation_metrics": "去重已购样本、真实问题关闭率；不以点赞代替满意度。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "OP07",
+      "proposal": "做可复核的内容到订单归因",
+      "implementation": "为内容登记日期、平台、SKU、链接/搜索词和同期投放/活动；用对照或分时测试估计增量。",
+      "source_ids": [
+        "O05",
+        "O17"
+      ],
+      "validation_metrics": "去重净成交、退货后贡献、自然/付费/站外流量分开。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    },
+    {
+      "id": "OP08",
+      "proposal": "季节主题采用组件化小批验证",
+      "implementation": "幽灵娘等主题主件与配件分别登记、试拍和试销，再根据净成交与库存决定补货。",
+      "source_ids": [
+        "O25",
+        "O31",
+        "R11"
+      ],
+      "validation_metrics": "配件连带率、尺码售罄/缺货、季节后库存及贡献。",
+      "confidence": "C",
+      "last_updated": "2026-10-17"
+    }
+  ],
+  "unknowns": [
+    "品牌准确创立日、商标/法定经营主体、创始人与公开设计师身份的对应关系。",
+    "Feat到FEATURIUM的准确改名日期及是否存在正式命名公告。",
+    "淘宝固定店铺链接、官方认证关系、完整商品ID及全部当前在售/下架SKU。",
+    "X原站完整时间线、Amazon/AliExpress店铺经营主体及日本线下销售合作现状。",
+    "小红书、快手、微信公众号、知乎、Instagram、YouTube、TikTok的可核验官方账号与完整内容。",
+    "消费者年龄、收入、地域、性别认同、性取向及各体型/使用群体的真实构成比例。",
+    "真实客户的支付意愿、价格敏感度、复购率、流失原因与购买动机排序。",
+    "按SKU和材料版本划分的已购评价、退货原因、质量故障率与售后时效分布。",
+    "主要面料成分、基布/涂层、胶片来源、克重/厚度、弹性回弹及耐久实测。",
+    "各泳装造型产品的耐氯、耐盐水、遮透、抗紫外与专业游泳性能。",
+    "每款最新成交、成交价、净收入、毛利/贡献利润、成本、库存及销售排名。",
+    "自然流量、付费推广、站外传播和电商运营团队对净成交的增量贡献。",
+    "各联名的合同、授权范围、角色使用权、监修与当前有效期。",
+    "Dollit企划实际上市状态、后续名称/材料/定价；镜像中的计划不等于已上市。",
+    "竞争品牌的实际交叉购买率、消费者替代选择、市场份额及可比质量差异。"
+  ],
+  "important_sources": [
+    {
+      "id": "O01",
+      "title": "绯卡霖FEATURIUM_原Feat：微博公开资料",
+      "platform": "新浪/微博",
+      "url": "https://www.sina.cn/media/7397241781",
+      "original_url": "https://www.sina.cn/media/7397241781",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_profile",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "历史名称、官方自述、账号关联地点与加入月份；加入月份不代表创立时间"
+    },
+    {
+      "id": "O02",
+      "title": "【绯卡霖FEATURIUM】新品衣服准备中~",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1rH4y1j7fA/",
+      "original_url": "https://www.bilibili.com/video/BV1rH4y1j7fA/",
+      "published_at": "2024-03-02T22:21:29+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O03",
+      "title": "来尝试一下贴身的连体泳衣吧~【绯卡霖×Gumi11号联名款】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1JvvseSENF/",
+      "original_url": "https://www.bilibili.com/video/BV1JvvseSENF/",
+      "published_at": "2024-07-31T18:24:06+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O04",
+      "title": "【绯卡霖 × なか】制作更适合男生穿的死库水泳衣",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1APXvYkECY/",
+      "original_url": "https://www.bilibili.com/video/BV1APXvYkECY/",
+      "published_at": "2025-03-20T20:09:39+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O05",
+      "title": "可以保密发货的原创女装店铺【绯卡霖】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1LnXWYwErf/",
+      "original_url": "https://www.bilibili.com/video/BV1LnXWYwErf/",
+      "published_at": "2025-03-22T21:24:37+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O06",
+      "title": "室内室外穿都很闪闪的镭射体操服【绯卡霖】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1VR5EzbEty/",
+      "original_url": "https://www.bilibili.com/video/BV1VR5EzbEty/",
+      "published_at": "2025-04-18T20:28:38+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O07",
+      "title": "那些我们合作过的画师，看看你认识谁【绯卡霖】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1CAHizCExj/",
+      "original_url": "https://www.bilibili.com/video/BV1CAHizCExj/",
+      "published_at": "2025-09-11T20:54:17+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O08",
+      "title": "男生款死库水，速干面料增加新颜色了！",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ydJXzWEHR/",
+      "original_url": "https://www.bilibili.com/video/BV1ydJXzWEHR/",
+      "published_at": "2025-09-24T21:55:37+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O09",
+      "title": "男生款死库水新增\"瘦版\"|更适合瘦瘦高高男孩子穿的版本",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1aVdGBtEJC/",
+      "original_url": "https://www.bilibili.com/video/BV1aVdGBtEJC/",
+      "published_at": "2026-05-08T21:52:18+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O10",
+      "title": "「NAKA×绯卡霖」男生款兔女郎 | 第一批现货上线！",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ygdwBSEQH/",
+      "original_url": "https://www.bilibili.com/video/BV1ygdwBSEQH/",
+      "published_at": "2026-05-07T18:02:08+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O11",
+      "title": "「Tamakko×绯卡霖」联名款上线 | 乳胶主题日惊喜插画首发！",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV17rR4BrEpT/",
+      "original_url": "https://www.bilibili.com/video/BV17rR4BrEpT/",
+      "published_at": "2026-05-06T17:46:58+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O12",
+      "title": "【漆皮蕾服系列】4款新品已上！你想穿哪一款呢？",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1ruL66pEnU/",
+      "original_url": "https://www.bilibili.com/video/BV1ruL66pEnU/",
+      "published_at": "2026-05-19T19:49:25+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O13",
+      "title": "新品预览 | 漆皮日系亚文化卫衣套装【漆皮蕾蕾系列】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1MeLb6qEyu/",
+      "original_url": "https://www.bilibili.com/video/BV1MeLb6qEyu/",
+      "published_at": "2026-05-21T19:12:44+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O14",
+      "title": "新品预览 | 漆皮日系ETO联名设计套装【漆皮蕾蕾系列】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV12dG868EeQ/",
+      "original_url": "https://www.bilibili.com/video/BV12dG868EeQ/",
+      "published_at": "2026-05-22T20:39:08+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O15",
+      "title": "新品预览 | 量产型露肩日系连衣裙套装【漆皮蕾蕾系列】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1mtGB6DEuY/",
+      "original_url": "https://www.bilibili.com/video/BV1mtGB6DEuY/",
+      "published_at": "2026-05-23T20:02:40+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O16",
+      "title": "新品预览 | 漆皮黑粉水手服亚文化套装【漆皮蕾蕾系列】",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV13CGD6FEeQ/",
+      "original_url": "https://www.bilibili.com/video/BV13CGD6FEeQ/",
+      "published_at": "2026-05-28T12:30:00+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O17",
+      "title": "专门为男生做的死库水，速干面料的优点！",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV19VLw6KEgf/",
+      "original_url": "https://www.bilibili.com/video/BV19VLw6KEgf/",
+      "published_at": "2026-05-18T18:03:30+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O18",
+      "title": "专门为男生做的死库水，漆皮面料的优点！",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1xCLJ6zEU8/",
+      "original_url": "https://www.bilibili.com/video/BV1xCLJ6zEU8/",
+      "published_at": "2026-05-17T20:36:06+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O19",
+      "title": "男生穿旗袍是长的好还是短的好？",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV18poCB1E5z/",
+      "original_url": "https://www.bilibili.com/video/BV18poCB1E5z/",
+      "published_at": "2026-04-27T22:09:15+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O20",
+      "title": "可以给男朋友买什么女装穿呢？",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1Rao9BJE1F/",
+      "original_url": "https://www.bilibili.com/video/BV1Rao9BJE1F/",
+      "published_at": "2026-04-25T22:34:08+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O21",
+      "title": "喜欢水色系又喜欢漆皮我就这样穿！",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1rioTBcEaJ/",
+      "original_url": "https://www.bilibili.com/video/BV1rioTBcEaJ/",
+      "published_at": "2026-04-23T22:53:46+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O22",
+      "title": "蕾丝网纱和漆皮搭配原来这么好穿",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zbdQBSESP/",
+      "original_url": "https://www.bilibili.com/video/BV1zbdQBSESP/",
+      "published_at": "2026-04-21T22:45:09+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O23",
+      "title": "当有人穿绯卡霖的衣服去萤火虫",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1HLREB4E23/",
+      "original_url": "https://www.bilibili.com/video/BV1HLREB4E23/",
+      "published_at": "2026-05-02T19:12:15+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O24",
+      "title": "看得我完全不敢动 | 很干练的高叉女警连体衣套装",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV11yJv6ZERa/",
+      "original_url": "https://www.bilibili.com/video/BV11yJv6ZERa/",
+      "published_at": "2026-10-17T21:23:21+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O25",
+      "title": "完整的幽灵娘套装居然这么可爱 | 新增发饰、手袖、腿套",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1iQpi6XEcJ/",
+      "original_url": "https://www.bilibili.com/video/BV1iQpi6XEcJ/",
+      "published_at": "2026-10-13T21:37:13+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O26",
+      "title": "不下水也很湿润的泳衣|水色波边绑带",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1atH16TEhv/",
+      "original_url": "https://www.bilibili.com/video/BV1atH16TEhv/",
+      "published_at": "2026-10-07T21:43:50+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O27",
+      "title": "乳胶衣JK水手服的乖巧穿法！",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1FcYF6JErg/",
+      "original_url": "https://www.bilibili.com/video/BV1FcYF6JErg/",
+      "published_at": "2026-09-30T22:24:20+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O28",
+      "title": "男孩子穿这件旗袍不烧心！| 多种面料 男性友好",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1pTpJ6SEiD/",
+      "original_url": "https://www.bilibili.com/video/BV1pTpJ6SEiD/",
+      "published_at": "2026-10-11T16:04:02+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O29",
+      "title": "原来用漆皮做卫衣这么帅！男女都能穿的日系套装",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV11wJy6EEcG/",
+      "original_url": "https://www.bilibili.com/video/BV11wJy6EEcG/",
+      "published_at": "2026-10-15T19:00:59+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O30",
+      "title": "贴身动漫感穿搭 | 专门为男生设计的连体衣",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1XVp166E2x/",
+      "original_url": "https://www.bilibili.com/video/BV1XVp166E2x/",
+      "published_at": "2026-10-14T20:39:50+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O31",
+      "title": "自带水光质感的水润幽灵娘|万圣节推荐",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV1zBaW67EXt/",
+      "original_url": "https://www.bilibili.com/video/BV1zBaW67EXt/",
+      "published_at": "2026-09-29T23:25:05+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "O32",
+      "title": "万圣节我就这样扮鬼脸👻|贴身湿光面料",
+      "platform": "哔哩哔哩",
+      "url": "https://www.bilibili.com/video/BV15daD6SEQM/",
+      "original_url": "https://www.bilibili.com/video/BV15daD6SEQM/",
+      "published_at": "2026-10-02T23:04:07+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "A",
+      "access_mode": "public_html_and_embedded_public_metadata",
+      "supports": "已核对BV号、标题、发布日和上传者UID 1599726687；部分封面已目视查看，未观看完整视频或完整评论"
+    },
+    {
+      "id": "R01",
+      "title": "绯卡霖×NAKA(なか)联名基础款男性向泳衣皮衣校园风",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_6YzqXnjf8tGxYAOw85uwweUot3-qKZqqrSneJb5JjVFB.html",
+      "original_url": "https://tao.hooos.com/goods_6YzqXnjf8tGxYAOw85uwweUot3-qKZqqrSneJb5JjVFB.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "search_index_only",
+      "supports": "148元标价、125元历史促销；促销期2026-05-06至05-20；本地直读404，当前价格不确认"
+    },
+    {
+      "id": "R02",
+      "title": "绯卡霖×NAKA男生款兔女郎漆皮套装联名原创设计兔男郎FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_RB7NQBetZtja9xwVPZhrXGUMt6-NeRBBoczODky520hy.html",
+      "original_url": "https://tao.hooos.com/goods_RB7NQBetZtja9xwVPZhrXGUMt6-NeRBBoczODky520hy.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R03",
+      "title": "绯卡霖[FEM-GUM01]Gumi11号联名款竞速泳衣皮衣撞色明线FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_B92rzDNu6t8yZKa6XqIpMasrte-2RmPPyFMP6d4Dpqu3B.html",
+      "original_url": "https://tao.hooos.com/goods_B92rzDNu6t8yZKa6XqIpMasrte-2RmPPyFMP6d4Dpqu3B.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R04",
+      "title": "绯卡霖男生款高领泳衣漆皮拼接高叉显瘦大码无袖连体FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_Y0ypO0aIptXKqbgPd6CW7YT2t6-8ZkvvmF566ak3ZySO.html",
+      "original_url": "https://tao.hooos.com/goods_Y0ypO0aIptXKqbgPd6CW7YT2t6-8ZkvvmF566ak3ZySO.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R05",
+      "title": "绯卡霖男生款连体泳衣高叉露背大码高领长袖特摄机娘FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_mDrQXDyfktJakdowA2hzqPcot3-jdZqqnCdYV2wDrQcw6.html",
+      "original_url": "https://tao.hooos.com/goods_mDrQXDyfktJakdowA2hzqPcot3-jdZqqnCdYV2wDrQcw6.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R06",
+      "title": "绯卡霖男生款连体泳衣水手服防凸起湿光面料贴身高弹力FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_W47wO4Jcot25Yabp9OUajxtQta-Gn755MIb428852vtZ.html",
+      "original_url": "https://tao.hooos.com/goods_W47wO4Jcot25Yabp9OUajxtQta-Gn755MIb428852vtZ.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R07",
+      "title": "绯卡霖男生款旗袍改良漆皮镜面修身原创设计长款 FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_JkpPbkjSRtqKog3WPBiXOacvta-Mw0WW4FA09aKdYXIW.html",
+      "original_url": "https://tao.hooos.com/goods_JkpPbkjSRtqKog3WPBiXOacvta-Mw0WW4FA09aKdYXIW.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R08",
+      "title": "绯卡霖男生款旗袍肌理感不规则褶皱纹理面料改良光泽感FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_W47wO4zHot25Yabp9OUaaNcQta-JRMPPdFQGQ0NwmYtV.html",
+      "original_url": "https://tao.hooos.com/goods_W47wO4zHot25Yabp9OUaaNcQta-JRMPPdFQGQ0NwmYtV.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R09",
+      "title": "绯卡霖FEATURIUM[fe.驾驶训练服]赛博布鲁马反光体操服学生短裤",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_GVB5WVZS8tYrx37J0RIYvzfQtJ-oMZ778FA3OY9GeBuX.html",
+      "original_url": "https://tao.hooos.com/goods_GVB5WVZS8tYrx37J0RIYvzfQtJ-oMZ778FA3OY9GeBuX.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R10",
+      "title": "绯卡霖水色湿光波边绑带泳衣连体水色日系面料高弹力FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_3gq72gxhAtYvpOA2XbI0xqT9tJ-63XvvVc6GoVOpy4FK.html",
+      "original_url": "https://tao.hooos.com/goods_3gq72gxhAtYvpOA2XbI0xqT9tJ-63XvvVc6GoVOpy4FK.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R11",
+      "title": "绯卡霖湿光面料幽灵娘万圣节cosplay连衣裙贴身高弹力FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_4Jnr39VCgtN5bByVnAIw7nhNtg-jdZqqnCdr6AOxO7HO.html",
+      "original_url": "https://tao.hooos.com/goods_4Jnr39VCgtN5bByVnAIw7nhNtg-jdZqqnCdr6AOxO7HO.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R12",
+      "title": "绯卡霖xTamakko联名高叉漆皮连体衣女仆装二次元Cos舞台FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_gjenkD0u3t2NQXBx6KUo7xFatr-BmWKKNHZ0kwk4Zgup.html",
+      "original_url": "https://tao.hooos.com/goods_gjenkD0u3t2NQXBx6KUo7xFatr-BmWKKNHZ0kwk4Zgup.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R13",
+      "title": "绯卡霖 gliko联名漆皮兔女郎套装高叉镂空设计长袖 FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_5JOqgJ4IxtybgRWp7qS774UMtV-BmWKKNHZAVyaK6aH0.html",
+      "original_url": "https://tao.hooos.com/goods_5JOqgJ4IxtybgRWp7qS774UMtV-BmWKKNHZAVyaK6aH0.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R14",
+      "title": "绯卡霖【漆皮蕾服系列】黑粉亚文化JK制服地偶感水手服FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_dyMB3XJCZt3w4XoJbghjDMUet3-0Rakk7F5daYedDyUw.html",
+      "original_url": "https://tao.hooos.com/goods_dyMB3XJCZt3w4XoJbghjDMUet3-0Rakk7F5daYedDyUw.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R15",
+      "title": "绯卡霖【漆皮蕾服系列】日系卫衣短裙亚文化小众女宽松FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_PdKe0gWh3t68mW035QIvvJiPt6-zzQnnasBw0Wn0O2FK.html",
+      "original_url": "https://tao.hooos.com/goods_PdKe0gWh3t68mW035QIvvJiPt6-zzQnnasBw0Wn0O2FK.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R16",
+      "title": "绯卡霖[CW.都卫学士官]漆皮战术风水手服JK连体衣 FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_7JyWvJkF4t5or9RW6vunnkiMtV-vz2ooBsBK08j4DzFp.html",
+      "original_url": "https://tao.hooos.com/goods_7JyWvJkF4t5or9RW6vunnkiMtV-vz2ooBsBK08j4DzFp.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R17",
+      "title": "绯卡霖FEATURIUM[CW月影模造]赛博漆皮短连衣裙水手领打歌服学院",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_0gnkjgeF7t8D4GOA7NC00Zi2t6-Mw0WW4FV5xoVgNRUR.html",
+      "original_url": "https://tao.hooos.com/goods_0gnkjgeF7t8D4GOA7NC00Zi2t6-Mw0WW4FV5xoVgNRUR.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R18",
+      "title": "绯卡霖[CW.教会祷装]高开叉金属装饰漆皮原创修女服套装FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_MdqWzdxiKtX3pYO8mQCVXxsQtA-ejZ00KFzob37n2euz.html",
+      "original_url": "https://tao.hooos.com/goods_MdqWzdxiKtX3pYO8mQCVXxsQtA-ejZ00KFzob37n2euz.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R19",
+      "title": "绯卡霖FEATURIUM[fe.义体手部覆膜]漆皮手套光面镜面皮手套",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_v3koXbRTZt6XqpP5vAIAPat0te-WkRwwpuQX50YZ2Qi2.html",
+      "original_url": "https://tao.hooos.com/goods_v3koXbRTZt6XqpP5vAIAPat0te-WkRwwpuQX50YZ2Qi2.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R20",
+      "title": "绯卡霖乳胶连衣裙JK学院风手工制作FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_xmpBqM8sktqx28p45ZSQQGCAt9-8ZkvvmF5an5vyV7H6.html",
+      "original_url": "https://tao.hooos.com/goods_xmpBqM8sktqx28p45ZSQQGCAt9-8ZkvvmF5an5vyV7H6.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R21",
+      "title": "绯卡霖×Gumi11号联名乳胶连体泳衣手工制作无缝线紧身FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_kDjXpmWIYtaxdy8kM9UGgAHPtJ-qKZqqrSXr9dbw8JsM.html",
+      "original_url": "https://tao.hooos.com/goods_kDjXpmWIYtaxdy8kM9UGgAHPtJ-qKZqqrSXr9dbw8JsM.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R22",
+      "title": "绯卡霖[CW装着AT棱镜]透明镭射网格长袖外套连帽赛博感Featurium",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_75gvkDKs4t5oyBN0XAunZvfMtV-A7AqqefK9JpZxMvcZ.html",
+      "original_url": "https://tao.hooos.com/goods_75gvkDKs4t5oyBN0XAunZvfMtV-A7AqqefK9JpZxMvcZ.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R23",
+      "title": "[YD初音]绯卡霖×YD联名初音未来cos服透明外套高叉露背FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_xmpBqM2tktqx28p45ZSQQ7cAt9-0Rakk7F57xGJqOASn6.html",
+      "original_url": "https://tao.hooos.com/goods_xmpBqM2tktqx28p45ZSQQ7cAt9-0Rakk7F57xGJqOASn6.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R24",
+      "title": "绯卡霖猫猫镂空幻彩连体泳衣可爱男女cosplay兼用修身FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_B5wKrOxs6t8yB2QnmjCpM4Irte-wzQnnOsMmMYRrnvud.html",
+      "original_url": "https://tao.hooos.com/goods_B5wKrOxs6t8yB2QnmjCpM4Irte-wzQnnOsMmMYRrnvud.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R25",
+      "title": "绯卡霖极简紧身漆皮竞速泳衣连体高叉露背大码镂空FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_pDr7XprFxt6D2oOGb9IeemCptm-NeRBBocz0e606Xatw.html",
+      "original_url": "https://tao.hooos.com/goods_pDr7XprFxt6D2oOGb9IeemCptm-NeRBBocz0e606Xatw.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R26",
+      "title": "绯卡霖漆皮蕾服原创日系量产衬衫短袖上衣下裙套装皮衣FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_RB7NQB3fZtja9xwVPZhr4wCMt6-nMYPPWFjQy529RxtM.html",
+      "original_url": "https://tao.hooos.com/goods_RB7NQB3fZtja9xwVPZhr4wCMt6-nMYPPWFjQy529RxtM.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R27",
+      "title": "绯卡霖[CW银惑]镜面漆皮银色拉链比基尼套装赛博风FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_K3Rk5gki3toB9vxODYsmpmFJtW-gQXnn3spnbrKe8Mso.html",
+      "original_url": "https://tao.hooos.com/goods_K3Rk5gki3toB9vxODYsmpmFJtW-gQXnn3spnbrKe8Mso.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R28",
+      "title": "绯卡霖FEATURIUM[Fe流光荧彩]油光连裤丝袜黑丝白丝性感一线裆",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_qD3qYDOT2t4Q582AJYhgg8hWt0-DokRR8IPO3vOYKkcO.html",
+      "original_url": "https://tao.hooos.com/goods_qD3qYDOT2t4Q582AJYhgg8hWt0-DokRR8IPO3vOYKkcO.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R29",
+      "title": "绯卡霖修身漆皮无袖连衣裙简约基础长裙百搭日常款FEATURIUM",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_PdKe0g9s3t68mW035QIvvASPt6-bWZ332uve4Na8VBsZB.html",
+      "original_url": "https://tao.hooos.com/goods_PdKe0g9s3t68mW035QIvvASPt6-bWZ332uve4Na8VBsZB.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "R30",
+      "title": "绯卡霖[CW幽夜雅宴]皮衣连衣裙光亮优雅收腰吸血鬼Featurium",
+      "platform": "虎窝淘",
+      "url": "https://tao.hooos.com/goods_86Bvx9ZTnt9weZMWR8sgKpUbt8-5Bmqq9UWoQX98jbIZ.html",
+      "original_url": "https://tao.hooos.com/goods_86Bvx9ZTnt9weZMWR8sgKpUbt8-5Bmqq9UWoQX98jbIZ.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "commerce_aggregator",
+      "confidence": "B",
+      "access_mode": "public_html",
+      "supports": "商品标题、标价、转载图片；不验证实时在售、成交、品质或授权关系"
+    },
+    {
+      "id": "M01",
+      "title": "FEATURIUM @FEATURIUM 公开账号镜像",
+      "platform": "TwStalker/X镜像",
+      "url": "https://mobile.twstalker.com/FEATURIUM",
+      "original_url": "https://x.com/FEATURIUM",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "mirrored_official_publication",
+      "confidence": "B",
+      "access_mode": "public_mirror",
+      "supports": "海外品牌表达、联名署名、Amazon/AliExpress导购；相对时间不用于准确时间线"
+    },
+    {
+      "id": "M02",
+      "title": "亜玖@FEATURIUM @FeatAku0 公开账号镜像",
+      "platform": "TwStalker/X镜像",
+      "url": "https://www6.twstalker.com/FeatAku0",
+      "original_url": "https://x.com/FeatAku0",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "mirrored_affiliated_profile",
+      "confidence": "B",
+      "access_mode": "public_mirror",
+      "supports": "账号自称品牌设计师并指向淘宝；未核验创始人、法定主体或真实姓名"
+    },
+    {
+      "id": "M03",
+      "title": "Dollit联名企划：光泽感运动风改良旗袍",
+      "platform": "桃子圈/微博备份",
+      "url": "https://peachring.com/u/7397241781-%E7%BB%AF%E5%8D%A1%E9%9C%96FEATURIUM_%E5%8E%9FFeat/5260872792675506",
+      "original_url": null,
+      "published_at": "2026-01-30T19:41:19+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "mirrored_official_publication",
+      "confidence": "B",
+      "access_mode": "public_mirror",
+      "supports": "只能证明备份中存在企划公告；未确认实际上市",
+      "original_account_url": "https://weibo.com/7397241781",
+      "original_post_url_verified": false
+    },
+    {
+      "id": "M04",
+      "title": "可涂油的哑光漆皮学校泳装说明",
+      "platform": "桃子圈/微博备份",
+      "url": "https://peachring.com/u/7397241781-%E7%BB%AF%E5%8D%A1%E9%9C%96FEATURIUM_%E5%8E%9FFeat/5233266183378141",
+      "original_url": null,
+      "published_at": "2025-11-15T15:22:30+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "mirrored_official_publication",
+      "confidence": "B",
+      "access_mode": "public_mirror",
+      "supports": "特定材料版本的宣传主张；不外推所有PU/PVC或所有护理剂",
+      "original_account_url": "https://weibo.com/7397241781",
+      "original_post_url_verified": false
+    },
+    {
+      "id": "M05",
+      "title": "Gumi联名乳胶泳衣原料补货说明",
+      "platform": "桃子圈/微博备份",
+      "url": "https://peachring.com/u/7397241781-%E7%BB%AF%E5%8D%A1%E9%9C%96FEATURIUM_%E5%8E%9FFeat/5212709081061677",
+      "original_url": null,
+      "published_at": "2025-09-19T21:55:00+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "mirrored_official_publication",
+      "confidence": "B",
+      "access_mode": "public_mirror",
+      "supports": "历史供应说明；预计复售时间不是已完成复售的证据",
+      "original_account_url": "https://weibo.com/7397241781",
+      "original_post_url_verified": false
+    },
+    {
+      "id": "M06",
+      "title": "東京エルベース×FEATURIUM销售合作转载线索",
+      "platform": "Sotwe/X转发镜像",
+      "url": "https://www.sotwe.com/usada2023",
+      "original_url": null,
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "mirrored_third_party_repost",
+      "confidence": "B",
+      "access_mode": "public_mirror",
+      "supports": "转引@LiaizonRubber的11月15日起销售/试穿公告；年份、原帖日与当前合作状态待核",
+      "original_account_url": "https://x.com/LiaizonRubber",
+      "original_post_url_verified": false
+    },
+    {
+      "id": "U01",
+      "title": "K老师-S：绯卡霖穿着返图与水色系搭配感受",
+      "platform": "新浪/微博搜索索引",
+      "url": "https://www.sina.cn/media/7748785976",
+      "original_url": "https://www.sina.cn/media/7748785976",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "public_wearer_feedback",
+      "confidence": "B",
+      "access_mode": "search_index_only",
+      "supports": "2024-12-04、2026-04-14、04-17及09-03等公开穿着表达；付费/赠品/合作及购买真实性均未核验",
+      "post_dates_observed": [
+        "2024-12-04",
+        "2026-04-14",
+        "2026-04-17",
+        "2026-09-03"
+      ]
+    },
+    {
+      "id": "U02",
+      "title": "Kyu @naijiu666：绯卡霖修女服等返图镜像",
+      "platform": "TwStalker/X镜像",
+      "url": "https://w.twstalker.com/naijiu666",
+      "original_url": "https://x.com/naijiu666",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "public_wearer_feedback_mirror",
+      "confidence": "B",
+      "access_mode": "search_index_only",
+      "supports": "服装署名及搭配线索；日期、订单、商业关系待核，不计作独立已购好评"
+    },
+    {
+      "id": "U03",
+      "title": "男生的第一套死库水，新增5XL和普通面料款",
+      "platform": "抖音",
+      "url": "https://www.douyin.com/video/7525807071770496271",
+      "original_url": "https://www.douyin.com/video/7525807071770496271",
+      "published_at": "2025-07-11T20:55:00+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_post_with_public_comments",
+      "confidence": "B",
+      "access_mode": "search_index_only",
+      "supports": "官方上新表达和部分围观评论；未确认评论者购买，页面直读为空"
+    },
+    {
+      "id": "U04",
+      "title": "海豹塔子：品牌模特作品与夜境市集转发",
+      "platform": "新浪/微博搜索索引",
+      "url": "https://www.sina.cn/media/1833068277",
+      "original_url": "https://www.sina.cn/media/1833068277",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "model_or_promotion_repost",
+      "confidence": "B",
+      "access_mode": "search_index_only",
+      "supports": "2023-12女仆装、2024-02/03旗袍、2024-07市集与模特署名；不作为无利益关系消费者证言"
+    },
+    {
+      "id": "U05",
+      "title": "女警制服光亮漆皮版，那这很贴身咯",
+      "platform": "抖音",
+      "url": "https://www.douyin.com/video/7528376524861394228",
+      "original_url": "https://www.douyin.com/video/7528376524861394228",
+      "published_at": "2025-07-18T19:06:00+08:00",
+      "retrieved_at": "2026-10-17",
+      "source_type": "official_publication",
+      "confidence": "B",
+      "access_mode": "search_index_only",
+      "supports": "品牌运营账号、女警连体衣和买家秀vs卖家秀标签；标签不验证实际买家身份"
+    },
+    {
+      "id": "D01",
+      "title": "特物魔屋：NAKA联名基础款学校泳装漆皮版",
+      "platform": "iOPEN Mall",
+      "url": "https://mall.iopenmall.tw/084527/index.php?action=product_detail&prod_no=P8452714576168",
+      "original_url": "https://mall.iopenmall.tw/084527/index.php?action=product_detail&prod_no=P8452714576168",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "third_party_reseller",
+      "confidence": "B",
+      "access_mode": "public_page",
+      "supports": "NT$1070、漆皮名称、颜色与尺码；页面暂无评价，授权与实时库存未知"
+    },
+    {
+      "id": "D02",
+      "title": "特物魔屋：CW醫救天使幻彩护士服",
+      "platform": "露天市集",
+      "url": "https://www.ruten.com.tw/item/22416367141478/",
+      "original_url": "https://www.ruten.com.tw/item/22416367141478/",
+      "published_at": "2024-04-20",
+      "retrieved_at": "2026-10-17",
+      "source_type": "third_party_reseller",
+      "confidence": "B",
+      "access_mode": "search_index_only",
+      "supports": "历史商品名称、粉色、护士/围裙造型；上架日是该经销页日期"
+    },
+    {
+      "id": "D03",
+      "title": "FEATURIUM高光长袖兔女郎套装",
+      "platform": "Sexymaker Costume",
+      "url": "https://sexymakercos.com/products/high-leg-luxury-enamel-bunny",
+      "original_url": "https://sexymakercos.com/products/high-leg-luxury-enamel-bunny",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "third_party_reseller",
+      "confidence": "B",
+      "access_mode": "public_page_and_images",
+      "supports": "JPY16800、海军蓝/香槟金和长袖套装图片；购买按钮与售罄文字并存，不能断言现货"
+    },
+    {
+      "id": "D04",
+      "title": "FEATURIUM蓝色长袖高叉连体衣",
+      "platform": "Sexymaker Costume",
+      "url": "https://sexymakercos.com/products/blue-enamel-high-leg-leotard",
+      "original_url": "https://sexymakercos.com/products/blue-enamel-high-leg-leotard",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "third_party_reseller",
+      "confidence": "B",
+      "access_mode": "public_page_and_images",
+      "supports": "JPY9280、蓝粉拼色、胸背镂空图片；标题7XL与选项最高6XL矛盾，尺码上限待核"
+    },
+    {
+      "id": "D05",
+      "title": "FEATURIUM黑白镂空水手领短裙",
+      "platform": "Sexymaker Costume",
+      "url": "https://sexymakercos.com/products/sexy-cut-out-patent-leather-dress",
+      "original_url": "https://sexymakercos.com/products/sexy-cut-out-patent-leather-dress",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "third_party_reseller",
+      "confidence": "B",
+      "access_mode": "public_page_and_images",
+      "supports": "JPY13800、黑白水手领、圈扣与镂空、背部系带图片；未与中文款号强行对应"
+    },
+    {
+      "id": "C01",
+      "title": "LEOHEX Official Store",
+      "platform": "LEOHEX官网",
+      "url": "https://leohex.com/",
+      "original_url": "https://leohex.com/",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "光泽泳装/连体衣等品类与USD29.99起的样本价；自设推荐语不作为独立口碑"
+    },
+    {
+      "id": "C02",
+      "title": "LEOHEX FAQ：Sizing & Fit",
+      "platform": "LEOHEX官网",
+      "url": "https://leohex.com/pages/faq-help",
+      "original_url": "https://leohex.com/pages/faq-help",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "官方称以亚洲女性比例剪裁，男性建议放大尺码；是品牌说明而非FEATURIUM试穿对比"
+    },
+    {
+      "id": "C03",
+      "title": "REALISE by UEVO公司资料",
+      "platform": "SSG/REALISE官网",
+      "url": "https://swimsuitgxxx.com/pages/info",
+      "original_url": "https://swimsuitgxxx.com/pages/info",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "官方店与REALISE品牌归属"
+    },
+    {
+      "id": "C04",
+      "title": "REALISE Brand Story",
+      "platform": "SSG/REALISE官网",
+      "url": "https://swimsuitgxxx.com/pages/brand-story",
+      "original_url": "https://swimsuitgxxx.com/pages/brand-story",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "品牌自述功能、恋物美学与自我表达；不当作客观领先证据"
+    },
+    {
+      "id": "C05",
+      "title": "REALISE Neo Stream & Neo Racing July 2026",
+      "platform": "SSG/REALISE官网",
+      "url": "https://swimsuitgxxx.com/collections/neo-stream-neo-racing-july-2026",
+      "original_url": "https://swimsuitgxxx.com/collections/neo-stream-neo-racing-july-2026",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "N-036FZ KW/N-037BZ KW样本价JPY13600起；实际运费/税费另计"
+    },
+    {
+      "id": "C06",
+      "title": "PHARFAITE品牌与活动业务介绍",
+      "platform": "StunningArts/PHARFAITE官网",
+      "url": "https://www.stunningarts.co.jp/",
+      "original_url": "https://www.stunningarts.co.jp/",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "服装、模特、摄影会及展示活动；高端为其自我表述"
+    },
+    {
+      "id": "C07",
+      "title": "PHARFAITE PF643：SGS平缝竞泳造型泳装",
+      "platform": "SALON D’ARTS官网",
+      "url": "https://www.salondarts.com/SHOP/PF643.html",
+      "original_url": "https://www.salondarts.com/SHOP/PF643.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "JPY14300–15400含税样本价、SGS命名、尺码和材料分类呈现"
+    },
+    {
+      "id": "C08",
+      "title": "Fetizen商品与品牌介绍",
+      "platform": "Fetizen网站",
+      "url": "https://fetizen.com/",
+      "original_url": "https://fetizen.com/",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_brand_site",
+      "confidence": "B",
+      "access_mode": "public_page",
+      "supports": "硅胶连体衣、面具与造型装备；样本网页$238/$299，货币代码未在本次页面明确核定"
+    },
+    {
+      "id": "C09",
+      "title": "PHARFAITE Overseas购物与品牌说明",
+      "platform": "SALON D’ARTS官网",
+      "url": "https://www.salondarts.com/SHOP/240683/list.html",
+      "original_url": "https://www.salondarts.com/SHOP/240683/list.html",
+      "published_at": null,
+      "retrieved_at": "2026-10-17",
+      "source_type": "competitor_official",
+      "confidence": "A",
+      "access_mode": "public_page",
+      "supports": "摄影感服装定位、海外销售与材料/系列分类；与普通日装区别由其自述和产品支持"
+    }
+  ],
+  "maintenance": {
+    "stable": [
+      "已核实历史名称",
+      "带日期的已发生发布",
+      "代表产品历史存在"
+    ],
+    "regular_refresh": [
+      "当前在售SKU",
+      "价格与材料版",
+      "新品/联名状态",
+      "社媒内容与渠道",
+      "消费者评价趋势"
+    ],
+    "must_use_latest_internal_data": [
+      "成交/净收入",
+      "广告效率",
+      "成本和利润",
+      "库存",
+      "销售排名",
+      "归因/运营增量"
+    ],
+    "recommended_cadence_not_official_rule": {
+      "active_products_and_prices": "每次决策前，平时每月",
+      "channels_and_content": "每季度或重要活动后",
+      "wearer_feedback": "每月新增，按订单/账号去重",
+      "historical_facts": "新证据出现时"
+    },
+    "required_change_fields": [
+      "claim_or_product_id",
+      "previous_value",
+      "new_value",
+      "effective_date",
+      "source_id",
+      "confidence",
+      "reason",
+      "supersedes"
+    ],
+    "conflict_policy": "保留旧记录与有效期，核对SKU/材料版/币种/日期；新证据不因较新就自动覆盖更可靠证据。",
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-10-17",
+        "action": "新建公开研究基线；建立事实/假设/未知、来源台账与更新规则",
+        "sources_added": 87
+      }
+    ]
+  },
+  "ai_background_instruction": "你接下来将为 Featurium 绯卡霖品牌开展相关工作。本资料是该品牌的基础研究背景。请优先参考其中有证据支持的品牌事实和设计特征，但不要将研究假设视为确定事实。任何涉及真实销售、利润、库存、运营效果的判断，都需要结合后续提供的实际经营数据。若新证据与本资料冲突，应进行核实并说明差异。所有建议应服务于品牌定位、真实消费者需求和可持续商业经营。"
+}
