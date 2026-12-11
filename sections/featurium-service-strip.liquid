@@ -1,0 +1,112 @@
+{%- if section.blocks.size > 0 -%}
+  <div class="featurium-services color-{{ section.settings.color_scheme }} gradient">
+    <ul class="featurium-services__list list-unstyled page-width" role="list" aria-label="{{ 'featurium.home.services' | t | escape }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign service_key = 'featurium.home.' | append: block.type
+          assign label = block.settings.service_label
+          if label == blank
+            assign label = service_key | t
+          endif
+        -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.service_link != blank -%}
+            <a class="link link--text focus-inset" href="{{ block.settings.service_link | escape }}">{{ label | escape }}</a>
+          {%- else -%}
+            <span>{{ label | escape }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:featurium.home.sections.services",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featurium.home.sections.services",
+      "blocks": [
+        {
+          "type": "discreet"
+        },
+        {
+          "type": "global_delivery"
+        },
+        {
+          "type": "fit_guide"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "discreet",
+      "name": "t:featurium.home.sections.discreet",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "service_label",
+          "label": "t:featurium.home.settings.service_label.label"
+        },
+        {
+          "type": "url",
+          "id": "service_link",
+          "label": "t:featurium.home.settings.service_link.label"
+        }
+      ]
+    },
+    {
+      "type": "global_delivery",
+      "name": "t:featurium.home.sections.global_delivery",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "service_label",
+          "label": "t:featurium.home.settings.service_label.label"
+        },
+        {
+          "type": "url",
+          "id": "service_link",
+          "label": "t:featurium.home.settings.service_link.label"
+        }
+      ]
+    },
+    {
+      "type": "fit_guide",
+      "name": "t:featurium.home.sections.fit_guide",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "service_label",
+          "label": "t:featurium.home.settings.service_label.label"
+        },
+        {
+          "type": "url",
+          "id": "service_link",
+          "label": "t:featurium.home.settings.service_link.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

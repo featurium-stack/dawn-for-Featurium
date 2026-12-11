@@ -18,16 +18,28 @@
 {%- endstyle -%}
 
 {%- liquid
+  assign blog_heading = section.settings.heading
+  if blog_heading == blank and section.settings.use_journal_heading
+    assign blog_heading = 'featurium.home.journal' | t
+  endif
+
+  assign show_articles = true
+  if section.settings.use_journal_heading
+    if section.settings.blog.articles_count == blank or section.settings.blog.articles_count == 0
+      assign show_articles = request.design_mode
+    endif
+  endif
   assign posts_displayed = section.settings.blog.articles_count
   if section.settings.post_limit <= section.settings.blog.articles_count or section.settings.post_limit <= 4
     assign posts_exceed_limit = true
     assign posts_displayed = section.settings.post_limit
   endif
 -%}
-<div class="blog color-{{ section.settings.color_scheme }} gradient{% if section.settings.heading == blank %} no-heading{% endif %}">
+<div class="blog color-{{ section.settings.color_scheme }} gradient{% if blog_heading == blank %} no-heading{% endif %}">
   <div class="page-width-desktop isolate{% if posts_displayed < 3 %} page-width-tablet{% endif %} section-{{ section.id }}-padding">
-    {%- unless section.settings.heading == blank -%}
+    {%- unless blog_heading == blank -%}
       <div class="title-wrapper-with-link{% if posts_displayed > 2 %} title-wrapper--self-padded-tablet-down{% else %} title-wrapper--self-padded-mobile{% endif %} title-wrapper--no-top-margin">
+        <div>
         <h2
           id="SectionHeading-{{ section.id }}"
           class="blog__title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -35,8 +47,10 @@
             data-cascade
           {% endif %}
         >
-          {{ section.settings.heading }}
+          {{ blog_heading }}
         </h2>
+        {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
+        </div>
 
         {%- if section.settings.blog != blank
           and section.settings.show_view_all
@@ -52,6 +66,7 @@
       </div>
     {%- endunless -%}
 
+    {%- if show_articles -%}
     <slider-component class="slider-mobile-gutter{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
       <ul
         id="Slider-{{ section.id }}"
@@ -169,6 +184,7 @@
         </div>
       {%- endif -%}
     </slider-component>
+    {%- endif -%}
 
     {%- if section.settings.show_view_all and section.settings.post_limit < section.settings.blog.articles_count -%}
       <div
@@ -195,7 +211,10 @@
   "name": "t:sections.featured-blog.name",
   "tag": "section",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -215,7 +234,18 @@
     {
       "type": "header",
       "content": "t:sections.featured-blog.settings.text_header.content"
-    },            
+    },
+    {
+      "type": "checkbox",
+      "id": "use_journal_heading",
+      "label": "t:featurium.home.settings.use_journal_heading.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "english_subtitle",
+      "label": "t:featurium.home.settings.english_subtitle.label"
+    },
     {
       "type": "inline_richtext",
       "id": "heading",
@@ -253,7 +283,7 @@
     {
       "type": "header",
       "content": "t:sections.featured-blog.settings.layout_header.content"
-    },        
+    },
     {
       "type": "range",
       "id": "columns_desktop",
@@ -269,7 +299,7 @@
       "default": true,
       "label": "t:sections.featured-blog.settings.show_view_all.label",
       "info": "t:sections.featured-blog.settings.show_view_all.info"
-    },    
+    },
     {
       "type": "checkbox",
       "id": "show_image",
@@ -294,7 +324,7 @@
       "label": "t:sections.all.colors.label",
       "info": "t:sections.all.colors.has_cards_info",
       "default": "scheme-1"
-    },    
+    },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
@@ -323,6 +353,21 @@
   "presets": [
     {
       "name": "t:sections.featured-blog.presets.name"
+    },
+    {
+      "name": "t:featurium.home.sections.journal",
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "use_journal_heading": true,
+        "blog": "news",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "show_author": false,
+        "show_image": true,
+        "show_date": true,
+        "show_view_all": true
+      }
     }
   ]
 }

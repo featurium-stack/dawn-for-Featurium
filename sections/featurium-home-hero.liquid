@@ -1,0 +1,109 @@
+{%- liquid
+  assign slogan = section.settings.slogan
+  if slogan == blank
+    assign slogan = 'featurium.home.slogan' | t
+  endif
+  assign button_label = section.settings.button_text
+  if button_label == blank
+    assign button_label = 'featurium.home.shop' | t
+  endif
+  assign hero_link = section.settings.hero_link | default: routes.all_products_collection_url
+  assign hero_loading = 'lazy'
+  assign hero_priority = 'auto'
+  if section.index == 1
+    assign hero_loading = 'eager'
+    assign hero_priority = 'high'
+  endif
+-%}
+<div class="featurium-hero{% if section.settings.hero_video != blank %} featurium-hero--video{% endif %}" style="--hero-overlay: {{ section.settings.hero_overlay | divided_by: 100.0 }};">
+  <div class="featurium-hero__media">
+    {%- if section.settings.hero_video != blank -%}
+      {{
+        section.settings.hero_video
+        | video_tag: image_size: '2000x', preload: 'none', controls: true, playsinline: true, loading: hero_loading
+      }}
+    {%- elsif section.settings.hero_image != blank -%}
+      {{
+        section.settings.hero_image
+        | image_url: width: 2560
+        | image_tag: widths: '480, 750, 1100, 1500, 1920, 2560', sizes: '100vw', loading: hero_loading, fetchpriority: hero_priority
+      }}
+    {%- elsif request.design_mode -%}
+      <p class="featurium-hero__placeholder">{{ 'featurium.home.choose_media' | t }}</p>
+    {%- endif -%}
+  </div>
+  <div class="featurium-hero__content page-width">
+    <h2>{{ slogan | escape }}</h2>
+    {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
+    {%- if section.settings.show_hero_button -%}
+      <a class="button button--secondary" href="{{ hero_link | escape }}">{{ button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:featurium.home.sections.hero",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "t:featurium.home.settings.hero_image.label"
+    },
+    {
+      "type": "video",
+      "id": "hero_video",
+      "label": "t:featurium.home.settings.hero_video.label",
+      "info": "t:featurium.home.settings.hero_video.info"
+    },
+    {
+      "type": "range",
+      "id": "hero_overlay",
+      "label": "t:featurium.home.settings.hero_overlay.label",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "text",
+      "id": "slogan",
+      "label": "t:featurium.home.settings.slogan.label"
+    },
+    {
+      "type": "text",
+      "id": "english_subtitle",
+      "label": "t:featurium.home.settings.english_subtitle.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hero_button",
+      "label": "t:featurium.home.settings.show_hero_button.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "t:featurium.home.settings.button_text.label"
+    },
+    {
+      "type": "url",
+      "id": "hero_link",
+      "label": "t:featurium.home.settings.hero_link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featurium.home.sections.hero"
+    }
+  ],
+  "class": "featurium-hero-section"
+}
+{% endschema %}

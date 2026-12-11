@@ -39,6 +39,23 @@
 {%- endstyle -%}
 
 {%- liquid
+  assign section_title = section.settings.title
+  assign home_collection = section.settings.home_collection_style
+  if section_title == blank
+    case home_collection
+      when 'arrivals'
+        assign section_title = 'featurium.home.arrivals' | t
+      when 'spotlight'
+        assign section_title = 'featurium.home.spotlight' | t
+    endcase
+  endif
+
+  assign show_product_grid = true
+  if home_collection == 'arrivals' or home_collection == 'spotlight'
+    if section.settings.collection.products.size == blank or section.settings.collection.products.size == 0
+      assign show_product_grid = request.design_mode
+    endif
+  endif
   assign products_to_display = section.settings.collection.all_products_count
 
   if section.settings.collection.all_products_count > section.settings.products_to_show
@@ -73,17 +90,18 @@
     data-id="{{ section.id }}"
   >
     <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
-      {%- if section.settings.title != blank -%}
+      {%- if section_title != blank -%}
         <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-          {{ section.settings.title }}
+          {{ section_title }}
         </h2>
+        {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
       {%- endif -%}
       {%- if section.settings.description != blank
         or section.settings.show_description
         and section.settings.collection.description != empty
       -%}
         <div class="collection__description {{ section.settings.description_style }} rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-          {%- if section.settings.show_description -%}
+          {%- if section.settings.show_description and section.settings.collection.description != blank -%}
             {{ section.settings.collection.description }}
           {%- else -%}
             {{ section.settings.description -}}
@@ -92,6 +110,20 @@
       {%- endif -%}
     </div>
 
+    {%- if home_collection == 'spotlight' -%}
+      {%- assign spotlight_image = section.settings.spotlight_image | default: section.settings.collection.image -%}
+      {%- if spotlight_image != blank -%}
+        <div class="featurium-spotlight page-width">
+          {{
+            spotlight_image
+            | image_url: width: 2200
+            | image_tag: widths: '480, 750, 1100, 1500, 1800, 2200', sizes: '100vw', loading: 'lazy', class: 'featurium-spotlight__image'
+          }}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if show_product_grid -%}
     <slider-component class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}{% if show_mobile_slider == false %} page-width{% endif %}{% if show_desktop_slider == false and section.settings.full_width == false %} page-width-desktop{% endif %}{% if show_desktop_slider %} slider-component-desktop{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
       <ul
         id="Slider-{{ section.id }}"
@@ -103,7 +135,12 @@
         {% assign skip_card_product_styles = false %}
 
         {%- if section.settings.collection.products.size > 0 -%}
-          {% assign lazy_load = false %}
+          {%- liquid
+            assign lazy_load = false
+            if home_collection == 'arrivals' or home_collection == 'spotlight'
+              assign lazy_load = true
+            endif
+          -%}
           {% paginate section.settings.collection.products by section.settings.products_to_show %}
             {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
               {% if lazy_load == false and forloop.index > max_columns_to_show %}
@@ -197,6 +234,7 @@
         </div>
       {%- endif -%}
     </slider-component>
+    {%- endif -%}
 
     {%- if section.settings.show_view_all and more_in_collection -%}
       <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
@@ -221,13 +259,47 @@
   "tag": "section",
   "class": "section",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
       "type": "collection",
       "id": "collection",
       "label": "t:sections.featured-collection.settings.collection.label"
+    },
+    {
+      "type": "select",
+      "id": "home_collection_style",
+      "label": "t:featurium.home.settings.home_collection_style.label",
+      "options": [
+        {
+          "value": "standard",
+          "label": "t:featurium.home.settings.home_collection_style.standard"
+        },
+        {
+          "value": "arrivals",
+          "label": "t:featurium.home.settings.home_collection_style.arrivals"
+        },
+        {
+          "value": "spotlight",
+          "label": "t:featurium.home.settings.home_collection_style.spotlight"
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "type": "text",
+      "id": "english_subtitle",
+      "label": "t:featurium.home.settings.english_subtitle.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "spotlight_image",
+      "label": "t:featurium.home.settings.spotlight_image.label",
+      "info": "t:featurium.home.settings.spotlight_image.info"
     },
     {
       "type": "range",
@@ -237,11 +309,11 @@
       "step": 1,
       "default": 4,
       "label": "t:sections.featured-collection.settings.products_to_show.label"
-    },     
+    },
     {
       "type": "header",
       "content": "t:sections.featured-collection.settings.header_text.content"
-    },   
+    },
     {
       "type": "inline_richtext",
       "id": "title",
@@ -285,7 +357,7 @@
       "type": "checkbox",
       "id": "show_description",
       "label": "t:sections.featured-collection.settings.show_description.label",
-      "default": false   
+      "default": false
     },
     {
       "type": "select",
@@ -310,7 +382,7 @@
     {
       "type": "header",
       "content": "t:sections.featured-collection.settings.header_collection.content"
-    },    
+    },
     {
       "type": "range",
       "id": "columns_desktop",
@@ -320,7 +392,7 @@
       "default": 4,
       "label": "t:sections.featured-collection.settings.columns_desktop.label"
     },
-        {
+    {
       "type": "checkbox",
       "id": "enable_desktop_slider",
       "label": "t:sections.featured-collection.settings.enable_desktop_slider.label",
@@ -358,7 +430,7 @@
         }
       ],
       "default": "solid"
-    }, 
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
@@ -488,13 +560,13 @@
           "label": "t:sections.featured-collection.settings.columns_mobile.options__2.label"
         }
       ]
-    },    
+    },
     {
       "type": "checkbox",
       "id": "swipe_on_mobile",
       "default": false,
       "label": "t:sections.featured-collection.settings.swipe_on_mobile.label"
-    },          
+    },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
@@ -523,6 +595,39 @@
   "presets": [
     {
       "name": "t:sections.featured-collection.presets.name"
+    },
+    {
+      "name": "t:featurium.home.sections.arrivals",
+      "settings": {
+        "home_collection_style": "arrivals",
+        "title": "",
+        "collection": "new-arrivals",
+        "english_subtitle": "New Arrivals",
+        "products_to_show": 8,
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_description": false,
+        "show_secondary_image": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "heading_size": "h1"
+      }
+    },
+    {
+      "name": "t:featurium.home.sections.spotlight",
+      "settings": {
+        "home_collection_style": "spotlight",
+        "title": "",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_description": false,
+        "show_view_all": true,
+        "view_all_style": "outline",
+        "heading_size": "h1"
+      }
     }
   ]
 }

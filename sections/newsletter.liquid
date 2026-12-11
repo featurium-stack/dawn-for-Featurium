@@ -30,8 +30,13 @@
               style="--animation-order: {{ forloop.index }};"
             {% endif %}
           >
-            {{ block.settings.heading }}
+            {%- if block.settings.heading == blank -%}
+              {{- 'featurium.footer.newsletter' | t -}}
+            {%- else -%}
+              {{- block.settings.heading -}}
+            {%- endif -%}
           </h2>
+          {% render 'featurium-english-subtitle', subtitle: block.settings.english_subtitle %}
         {%- when 'paragraph' -%}
           <div
             class="newsletter__subheading rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -82,7 +87,7 @@
                     type="submit"
                     class="newsletter-form__button field__button"
                     name="commit"
-                    id="Subscribe"
+                    id="Subscribe-{{ section.id }}-{{ block.id }}"
                     aria-label="{{ 'newsletter.button_label' | t }}"
                   >
                     <span class="svg-wrapper">
@@ -126,7 +131,9 @@
   "tag": "section",
   "class": "section",
   "disabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "settings": [
     {
@@ -209,6 +216,11 @@
           ],
           "default": "h1",
           "label": "t:sections.all.heading_size.label"
+        },
+        {
+          "type": "text",
+          "id": "english_subtitle",
+          "label": "t:featurium.home.settings.english_subtitle.label"
         }
       ]
     },

@@ -3531,6 +3531,68 @@
           "section": "跟随区块／原图"
         }
       }
+    },
+    "home": {
+      "sections": {
+        "hero": "首页全屏主视觉",
+        "arrivals": "本周上新",
+        "spotlight": "主推系列专题",
+        "services": "服务承诺条",
+        "journal": "日志最新文章",
+        "discreet": "保密发货",
+        "global_delivery": "全球配送",
+        "fit_guide": "版型指南"
+      },
+      "settings": {
+        "hero_image": {
+          "label": "主视觉图片"
+        },
+        "hero_video": {
+          "label": "主视觉视频",
+          "info": "选了视频时优先显示视频。访客可以自行播放。"
+        },
+        "hero_overlay": {
+          "label": "媒体遮罩浓度"
+        },
+        "slogan": {
+          "label": "一行标语"
+        },
+        "english_subtitle": {
+          "label": "英文小字副标题（选填）"
+        },
+        "show_hero_button": {
+          "label": "显示主视觉按钮"
+        },
+        "button_text": {
+          "label": "按钮文字"
+        },
+        "hero_link": {
+          "label": "按钮链接"
+        },
+        "service_label": {
+          "label": "服务名称"
+        },
+        "service_link": {
+          "label": "服务详情链接"
+        },
+        "home_collection_style": {
+          "label": "系列区块用途",
+          "standard": "常规精选系列",
+          "arrivals": "本周上新",
+          "spotlight": "主推系列专题"
+        },
+        "spotlight_image": {
+          "label": "专题大图",
+          "info": "用于主推系列专题。留空时使用所选商品系列的封面图。"
+        },
+        "use_journal_heading": {
+          "label": "标题留空时显示「日志」"
+        },
+        "footer_home_newsletter": {
+          "label": "在首页页脚显示订阅表单",
+          "info": "首页已有独立订阅区块时可关闭此项。"
+        }
+      }
     }
   }
 }

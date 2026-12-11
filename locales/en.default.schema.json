@@ -3531,6 +3531,68 @@
           "section": "Section settings / original image"
         }
       }
+    },
+    "home": {
+      "sections": {
+        "hero": "Full-screen home hero",
+        "arrivals": "New this week",
+        "spotlight": "Collection spotlight",
+        "services": "Service strip",
+        "journal": "Latest journal posts",
+        "discreet": "Discreet shipping",
+        "global_delivery": "Worldwide shipping",
+        "fit_guide": "Fit guide"
+      },
+      "settings": {
+        "hero_image": {
+          "label": "Hero image"
+        },
+        "hero_video": {
+          "label": "Hero video",
+          "info": "A selected video takes priority over the image. Visitors can play it when they choose."
+        },
+        "hero_overlay": {
+          "label": "Media overlay opacity"
+        },
+        "slogan": {
+          "label": "One-line slogan"
+        },
+        "english_subtitle": {
+          "label": "Small English subtitle (optional)"
+        },
+        "show_hero_button": {
+          "label": "Show hero button"
+        },
+        "button_text": {
+          "label": "Button label"
+        },
+        "hero_link": {
+          "label": "Button link"
+        },
+        "service_label": {
+          "label": "Service label"
+        },
+        "service_link": {
+          "label": "Service page link"
+        },
+        "home_collection_style": {
+          "label": "Collection section purpose",
+          "standard": "Standard featured collection",
+          "arrivals": "New this week",
+          "spotlight": "Collection spotlight"
+        },
+        "spotlight_image": {
+          "label": "Spotlight image",
+          "info": "Used in the collection spotlight. Leave blank to use the selected collection’s image."
+        },
+        "use_journal_heading": {
+          "label": "Show Journal when the heading is blank"
+        },
+        "footer_home_newsletter": {
+          "label": "Show the footer signup on the home page",
+          "info": "Turn this off if the home page has a separate newsletter section."
+        }
+      }
     }
   }
 }

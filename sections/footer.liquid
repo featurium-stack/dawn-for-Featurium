@@ -29,6 +29,11 @@
 
 <footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
   {%- liquid
+    assign show_footer_newsletter = section.settings.newsletter_enable
+    if request.page_type == 'index' and section.settings.footer_home_newsletter == false
+      assign show_footer_newsletter = false
+    endif
+
     assign has_social_icons = true
     if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
       assign has_social_icons = false
@@ -45,12 +50,12 @@
       assign brand_empty = true
     endif
 
-    if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and section.settings.newsletter_enable == false and section.settings.enable_follow_on_shop == false
+    if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and show_footer_newsletter == false and section.settings.enable_follow_on_shop == false
       assign only_empty_brand = true
     endif
   -%}
   {%- if section.blocks.size > 0
-    or section.settings.newsletter_enable
+    or show_footer_newsletter
     or section.settings.show_social
     and has_social_icons == true
     or section.settings.enable_follow_on_shop
@@ -203,7 +208,7 @@
             data-cascade
           {% endif %}
         >
-          {%- if section.settings.newsletter_enable -%}
+          {%- if show_footer_newsletter -%}
             <div class="footer-block__newsletter">
               <h2 class="footer-block__heading inline-richtext">
                 {%- if section.settings.newsletter_heading != blank -%}
@@ -552,6 +557,13 @@
       "id": "newsletter_enable",
       "default": true,
       "label": "t:sections.footer.settings.newsletter_enable.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "footer_home_newsletter",
+      "label": "t:featurium.home.settings.footer_home_newsletter.label",
+      "default": false,
+      "info": "t:featurium.home.settings.footer_home_newsletter.info"
     },
     {
       "type": "inline_richtext",

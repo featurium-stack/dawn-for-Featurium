@@ -1,0 +1,124 @@
+.featurium-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #f5f5f7;
+  background: #101116;
+}
+
+.featurium-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.featurium-hero__media > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featurium-hero::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / var(--hero-overlay)) 50%, rgb(0 0 0 / 0.75));
+  pointer-events: none;
+  content: '';
+}
+
+.featurium-hero__placeholder {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 1.5rem;
+  top: 35%;
+  text-align: center;
+}
+
+.featurium-hero__content {
+  z-index: 2;
+  width: 100%;
+  padding-block: max(9rem, var(--header-height, 9rem)) clamp(4rem, 10svh, 10rem);
+  pointer-events: none;
+}
+
+.featurium-hero--video .featurium-hero__content {
+  padding-bottom: max(6.5rem, 10svh);
+}
+
+.featurium-hero__content h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.6rem, 6vw, 6.2rem);
+  overflow-wrap: anywhere;
+}
+
+.featurium-hero__content .button {
+  --color-button: 16, 17, 22;
+  --color-button-text: 245, 245, 247;
+  margin-top: 1.6rem;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.featurium-english-subtitle {
+  margin: 0.5rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.featurium-spotlight__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.featurium-spotlight {
+  margin-bottom: clamp(1.8rem, 4vw, 4rem);
+}
+
+.featurium-services__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin-top: 0;
+  margin-bottom: 0;
+  border-block: 1px solid rgba(var(--color-foreground), 0.18);
+}
+
+.featurium-services__list > li {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.featurium-services__list > li + li {
+  border-inline-start: 1px solid rgba(var(--color-foreground), 0.18);
+}
+
+.featurium-services__list > li > :is(a, span) {
+  padding: 1.15rem clamp(0.45rem, 1.5vw, 1.6rem);
+}
+
+@media (min-width: 750px) {
+  .featurium-spotlight__image {
+    aspect-ratio: 16 / 7;
+  }
+}
+
+body:has(#MainContent > .featurium-hero-section:first-child)
+  [data-home-overlay-top]:not(:has(:focus-visible, details[open]))
+  :is(.header__heading-link, .header__menu-item, .header__icon, .localization-selector) {
+  --color-foreground: 245, 245, 247;
+  color: rgb(var(--color-foreground));
+}
+
+.featurium-hero--video::after {
+  inset-block-end: 4rem;
+}
