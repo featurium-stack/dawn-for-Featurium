@@ -3616,6 +3616,11 @@
           "complementary": "Complementary products"
         }
       }
+    },
+    "collection": {
+      "show_brand_details": "Show series code, material, and fit",
+      "desktop_columns_info": "The collection grid displays 3 or 4 columns on desktop.",
+      "filters_info": "Enable category, material, fit, color, size, and stock filters in Shopify Search & Discovery."
     }
   }
 }

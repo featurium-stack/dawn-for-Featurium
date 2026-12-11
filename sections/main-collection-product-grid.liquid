@@ -36,6 +36,23 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign desktop_columns = section.settings.columns_desktop | default: 4 | at_least: 3 | at_most: 4
+  assign mobile_columns = section.settings.columns_mobile | plus: 0
+  assign desktop_gaps = desktop_columns | minus: 1 | times: settings.spacing_grid_horizontal
+  assign mobile_gaps = mobile_columns | minus: 1 | times: settings.spacing_grid_horizontal | divided_by: 2
+  assign desktop_inset = desktop_gaps | plus: 100
+  if section.settings.filter_type == 'vertical' and section.settings.enable_filtering
+    assign desktop_inset = desktop_inset | plus: 300
+  endif
+  assign capped_width = settings.page_width | minus: desktop_inset | divided_by: desktop_columns
+  assign tablet_inset = mobile_gaps | plus: 100
+  assign mobile_inset = mobile_gaps | plus: 30
+-%}
+{%- capture card_image_sizes -%}
+  (min-width: {{ settings.page_width }}px) {{ capped_width }}px, (min-width: 990px) calc((100vw - {{ desktop_inset }}px) / {{ desktop_columns }}), (min-width: 750px) calc((100vw - {{ tablet_inset }}px) / {{ mobile_columns }}), calc((100vw - {{ mobile_inset }}px) / {{ mobile_columns }})
+{%- endcapture -%}
+
 <collection-component
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
@@ -150,8 +167,8 @@
                 id="product-grid"
                 data-id="{{ section.id }}"
                 class="
-                  grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
-                  grid--{{ section.settings.columns_desktop }}-col-desktop
+                  grid product-grid featurium-collection-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down
+                  grid--{{ desktop_columns }}-col-desktop
                   {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
                 "
               >
@@ -173,6 +190,8 @@
                       media_aspect_ratio: section.settings.image_ratio,
                       image_shape: section.settings.image_shape,
                       show_secondary_image: section.settings.show_secondary_image,
+                      show_brand_details: section.settings.show_brand_details,
+                      image_sizes: card_image_sizes,
                       show_vendor: section.settings.show_vendor,
                       show_rating: section.settings.show_rating,
                       lazy_load: lazy_load,
@@ -221,7 +240,8 @@
       "max": 6,
       "step": 1,
       "default": 4,
-      "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label"
+      "label": "t:sections.main-collection-product-grid.settings.columns_desktop.label",
+      "info": "t:featurium.collection.desktop_columns_info"
     },
     {
       "type": "select",
@@ -313,8 +333,14 @@
     {
       "type": "checkbox",
       "id": "show_secondary_image",
-      "default": false,
+      "default": true,
       "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand_details",
+      "default": true,
+      "label": "t:featurium.collection.show_brand_details"
     },
     {
       "type": "checkbox",
@@ -358,7 +384,7 @@
       "id": "enable_filtering",
       "default": true,
       "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
-      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+      "info": "t:featurium.collection.filters_info"
     },
     {
       "type": "select",
@@ -409,6 +435,17 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    }
+  ],
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "presets": [
+    {
+      "name": "t:sections.main-collection-product-grid.name"
     }
   ]
 }

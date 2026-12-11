@@ -3616,6 +3616,11 @@
           "complementary": "搭配商品"
         }
       }
+    },
+    "collection": {
+      "show_brand_details": "显示款号、材料和版型",
+      "desktop_columns_info": "商品列表在电脑上显示 3 或 4 列。",
+      "filters_info": "请在 Shopify Search & Discovery 的筛选条件中启用品类、材料、版型、颜色、尺码及库存相关筛选。"
     }
   }
 }

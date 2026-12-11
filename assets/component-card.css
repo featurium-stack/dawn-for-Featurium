@@ -593,3 +593,55 @@
     clip-path: polygon(var(--shape--blob-5));
   }
 }
+
+.featurium-card-code {
+  margin: 0 0 0.45rem;
+  font-family: var(--featurium-label-font, var(--font-body-family));
+  font-size: 1.1rem;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+
+.featurium-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.card-wrapper .featurium-card-badge {
+  max-width: 100%;
+  margin-top: 0;
+  border: 1px solid rgba(var(--color-foreground), 0.24);
+  padding: 0.15rem 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.featurium-collection-grid .card__heading {
+  overflow-wrap: anywhere;
+}
+
+@media (hover: none) {
+  .featurium-collection-grid .card-wrapper:hover .media.media--hover-effect > img:first-child {
+    opacity: 1;
+    transform: none;
+  }
+
+  .featurium-collection-grid .card-wrapper:hover .media.media--hover-effect > img + img {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featurium-collection-grid .card-wrapper .media.media--hover-effect > img {
+    transition: none;
+  }
+
+  .featurium-collection-grid .card-wrapper:hover .media.media--hover-effect > img {
+    transform: none;
+  }
+}
