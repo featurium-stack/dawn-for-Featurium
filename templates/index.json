@@ -1,59 +1,89 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "home_hero": {
       "type": "featurium-home-hero",
-      "settings": {}
+      "settings": {
+        "hero_overlay": 35,
+        "slogan": "",
+        "english_subtitle": "",
+        "show_hero_button": true,
+        "button_text": "",
+        "hero_link": ""
+      }
     },
     "weekly_arrivals": {
       "type": "featurium-home-arrivals",
       "settings": {
-        "title": "",
         "english_subtitle": "New Arrivals",
         "products_to_show": 8,
-        "enable_desktop_slider": true,
-        "swipe_on_mobile": true,
+        "title": "",
+        "heading_size": "h1",
         "columns_desktop": 4,
-        "columns_mobile": "2",
+        "enable_desktop_slider": true,
+        "full_width": false,
         "show_view_all": true,
         "view_all_style": "outline",
-        "heading_size": "h1"
+        "color_scheme": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "series_spotlight": {
       "type": "featurium-home-spotlight",
       "settings": {
-        "title": "",
+        "english_subtitle": "",
         "products_to_show": 4,
+        "title": "",
+        "heading_size": "h1",
+        "description": "",
+        "description_style": "body",
         "columns_desktop": 4,
-        "columns_mobile": "2",
+        "full_width": false,
         "show_view_all": true,
         "view_all_style": "outline",
-        "heading_size": "h1"
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "latest_journal": {
       "type": "featurium-home-news",
       "settings": {
+        "english_subtitle": "",
         "heading_size": "h1",
         "columns_desktop": 3,
-        "show_author": false,
+        "show_view_all": true,
         "show_image": true,
         "show_date": true,
-        "show_view_all": true
+        "show_author": false,
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "home_newsletter": {
       "type": "newsletter",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "full_width": true
-      },
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
             "heading": "",
-            "heading_size": "h1"
+            "heading_size": "h1",
+            "english_subtitle": ""
           }
         },
         "form": {
@@ -64,7 +94,13 @@
       "block_order": [
         "heading",
         "form"
-      ]
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
