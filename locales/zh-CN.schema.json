@@ -3483,6 +3483,54 @@
       "x_url": {
         "label": "X链接"
       }
+    },
+    "style": {
+      "colors": {
+        "featurium_palette_enabled": {
+          "label": "应用 FEATURIUM 品牌配色",
+          "info": "开启后，四种品牌色会统一应用到店面；关闭后使用各区块原有配色。"
+        },
+        "featurium_background": {
+          "label": "背景色"
+        },
+        "featurium_foreground": {
+          "label": "主色（文字和主按钮）"
+        },
+        "featurium_accent_primary": {
+          "label": "强调色 1（内容链接）"
+        },
+        "featurium_accent_secondary": {
+          "label": "强调色 2（键盘焦点）"
+        }
+      },
+      "typography": {
+        "featurium_system_fonts": {
+          "label": "使用本机中文字体",
+          "info": "开启后使用本机的苹方、思源黑体、Noto Sans SC 或微软雅黑，无需下载中文网页字体。关闭后使用下方的 Dawn 字体选择。"
+        },
+        "featurium_latin_font": {
+          "label": "价格、款号和英文小字字体",
+          "mono": "等宽",
+          "geometric": "几何无衬线"
+        },
+        "featurium_body_line_height": {
+          "label": "正文行高"
+        }
+      },
+      "buttons": {
+        "featurium_button_tracking": {
+          "label": "按钮字距"
+        }
+      },
+      "cards": {
+        "featurium_product_ratio": {
+          "label": "商品图片比例",
+          "info": "商品卡片和商品详情主图共用此比例。选择跟随区块可恢复卡片各自的比例与详情原图比例。",
+          "portrait": "竖图 4:5",
+          "square": "方图 1:1",
+          "section": "跟随区块／原图"
+        }
+      }
     }
   }
 }

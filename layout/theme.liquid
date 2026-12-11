@@ -11,7 +11,7 @@
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
     {%- endif -%}
 
-    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+    {%- unless settings.featurium_system_fonts or settings.type_header_font.system? and settings.type_body_font.system? -%}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
     {%- endunless -%}
 
@@ -65,34 +65,50 @@
 
     {{ content_for_header }}
 
-    {%- liquid
-      assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
-      assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
-      assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
-    %}
-
     {% style %}
-      {{ settings.type_body_font | font_face: font_display: 'swap' }}
-      {{ body_font_bold | font_face: font_display: 'swap' }}
-      {{ body_font_italic | font_face: font_display: 'swap' }}
-      {{ body_font_bold_italic | font_face: font_display: 'swap' }}
-      {{ settings.type_header_font | font_face: font_display: 'swap' }}
+      {%- unless settings.featurium_system_fonts -%}
+        {%- liquid
+          assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+          assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+          assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+        -%}
+        {{ settings.type_body_font | font_face: font_display: 'swap' }}
+        {{ body_font_bold | font_face: font_display: 'swap' }}
+        {{ body_font_italic | font_face: font_display: 'swap' }}
+        {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+        {{ settings.type_header_font | font_face: font_display: 'swap' }}
+      {%- endunless %}
 
       {% for scheme in settings.color_schemes -%}
         {% assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id %}
+        {%- liquid
+          assign background_color = scheme.settings.background
+          assign background_gradient = scheme.settings.background_gradient
+          assign foreground_color = scheme.settings.text
+          assign shadow_color = scheme.settings.shadow
+          assign button_color = scheme.settings.button
+          assign button_label_color = scheme.settings.button_label
+          assign outline_color = scheme.settings.secondary_button_label
+          assign link_color = outline_color
+          if settings.featurium_palette_enabled
+            assign background_color = settings.featurium_background | default: '#101116'
+            assign background_gradient = nil
+            assign foreground_color = settings.featurium_foreground | default: '#F5F5F7'
+            assign shadow_color = background_color
+            assign button_color = foreground_color
+            assign button_label_color = background_color
+            assign outline_color = foreground_color
+            assign link_color = settings.featurium_accent_primary | default: '#8DDBF2'
+          endif
+        -%}
         {% if forloop.index == 1 -%}
           :root,
         {%- endif %}
         .color-{{ scheme.id }} {
-          --color-background: {{ scheme.settings.background.red }},{{ scheme.settings.background.green }},{{ scheme.settings.background.blue }};
-        {% if scheme.settings.background_gradient != empty %}
-          --gradient-background: {{ scheme.settings.background_gradient }};
-        {% else %}
-          --gradient-background: {{ scheme.settings.background }};
-        {% endif %}
+          --color-background: {{ background_color | color_extract: 'red' }}, {{ background_color | color_extract: 'green' }}, {{ background_color | color_extract: 'blue' }};
+          --gradient-background: {{ background_gradient | default: background_color }};
 
         {% liquid
-          assign background_color = scheme.settings.background
           assign background_color_brightness = background_color | color_brightness
           if background_color_brightness <= 26
             assign background_color_contrast = background_color | color_lighten: 50
@@ -103,18 +119,18 @@
           endif
         %}
 
-        --color-foreground: {{ scheme.settings.text.red }},{{ scheme.settings.text.green }},{{ scheme.settings.text.blue }};
+        --color-foreground: {{ foreground_color | color_extract: 'red' }}, {{ foreground_color | color_extract: 'green' }}, {{ foreground_color | color_extract: 'blue' }};
         --color-background-contrast: {{ background_color_contrast.red }},{{ background_color_contrast.green }},{{ background_color_contrast.blue }};
-        --color-shadow: {{ scheme.settings.shadow.red }},{{ scheme.settings.shadow.green }},{{ scheme.settings.shadow.blue }};
-        --color-button: {{ scheme.settings.button.red }},{{ scheme.settings.button.green }},{{ scheme.settings.button.blue }};
-        --color-button-text: {{ scheme.settings.button_label.red }},{{ scheme.settings.button_label.green }},{{ scheme.settings.button_label.blue }};
-        --color-secondary-button: {{ scheme.settings.background.red }},{{ scheme.settings.background.green }},{{ scheme.settings.background.blue }};
-        --color-secondary-button-text: {{ scheme.settings.secondary_button_label.red }},{{ scheme.settings.secondary_button_label.green }},{{ scheme.settings.secondary_button_label.blue }};
-        --color-link: {{ scheme.settings.secondary_button_label.red }},{{ scheme.settings.secondary_button_label.green }},{{ scheme.settings.secondary_button_label.blue }};
-        --color-badge-foreground: {{ scheme.settings.text.red }},{{ scheme.settings.text.green }},{{ scheme.settings.text.blue }};
-        --color-badge-background: {{ scheme.settings.background.red }},{{ scheme.settings.background.green }},{{ scheme.settings.background.blue }};
-        --color-badge-border: {{ scheme.settings.text.red }},{{ scheme.settings.text.green }},{{ scheme.settings.text.blue }};
-        --payment-terms-background-color: rgb({{ scheme.settings.background.rgb }});
+        --color-shadow: {{ shadow_color | color_extract: 'red' }}, {{ shadow_color | color_extract: 'green' }}, {{ shadow_color | color_extract: 'blue' }};
+        --color-button: {{ button_color | color_extract: 'red' }}, {{ button_color | color_extract: 'green' }}, {{ button_color | color_extract: 'blue' }};
+        --color-button-text: {{ button_label_color | color_extract: 'red' }}, {{ button_label_color | color_extract: 'green' }}, {{ button_label_color | color_extract: 'blue' }};
+        --color-secondary-button: {{ background_color | color_extract: 'red' }}, {{ background_color | color_extract: 'green' }}, {{ background_color | color_extract: 'blue' }};
+        --color-secondary-button-text: {{ outline_color | color_extract: 'red' }}, {{ outline_color | color_extract: 'green' }}, {{ outline_color | color_extract: 'blue' }};
+        --color-link: {{ link_color | color_extract: 'red' }}, {{ link_color | color_extract: 'green' }}, {{ link_color | color_extract: 'blue' }};
+        --color-badge-foreground: {{ foreground_color | color_extract: 'red' }}, {{ foreground_color | color_extract: 'green' }}, {{ foreground_color | color_extract: 'blue' }};
+        --color-badge-background: {{ background_color | color_extract: 'red' }}, {{ background_color | color_extract: 'green' }}, {{ background_color | color_extract: 'blue' }};
+        --color-badge-border: {{ foreground_color | color_extract: 'red' }}, {{ foreground_color | color_extract: 'green' }}, {{ foreground_color | color_extract: 'blue' }};
+        --payment-terms-background-color: rgb(var(--color-background));
       }
       {% endfor %}
 
@@ -124,14 +140,31 @@
       }
 
       :root {
-        --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
-        --font-body-style: {{ settings.type_body_font.style }};
-        --font-body-weight: {{ settings.type_body_font.weight }};
-        --font-body-weight-bold: {{ settings.type_body_font.weight | plus: 300 | at_most: 1000 }};
+        --featurium-system-family: "PingFang SC", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+        --featurium-label-font: {% if settings.featurium_latin_font == 'geometric' %}Futura, "Century Gothic", "Avenir Next"{% else %}ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono"{% endif %}, var(--featurium-system-family);
+        --featurium-body-leading: {{ settings.featurium_body_line_height | default: 175 | divided_by: 100.0 }};
+        --featurium-button-tracking: {{ settings.featurium_button_tracking | default: 1.2 }}px;
+        {%- if settings.featurium_palette_enabled %}
+          --featurium-focus-color: {{ settings.featurium_accent_secondary | default: '#E9A8C7' }};
+        {%- endif %}
+        {%- if settings.featurium_system_fonts %}
+          --font-body-family: var(--featurium-system-family);
+          --font-body-style: normal;
+          --font-body-weight: 400;
+          --font-body-weight-bold: 700;
+          --font-heading-family: var(--featurium-system-family);
+          --font-heading-style: normal;
+          --font-heading-weight: 600;
+        {% else %}
+          --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+          --font-body-style: {{ settings.type_body_font.style }};
+          --font-body-weight: {{ settings.type_body_font.weight }};
+          --font-body-weight-bold: {{ settings.type_body_font.weight | plus: 300 | at_most: 1000 }};
 
-        --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
-        --font-heading-style: {{ settings.type_header_font.style }};
-        --font-heading-weight: {{ settings.type_header_font.weight }};
+          --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+          --font-heading-style: {{ settings.type_header_font.style }};
+          --font-heading-weight: {{ settings.type_header_font.weight }};
+        {% endif %}
 
         --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
         --font-heading-scale: {{ settings.heading_scale | times: 1.0 | divided_by: settings.body_scale }};
@@ -265,7 +298,7 @@
         margin: 0;
         font-size: 1.5rem;
         letter-spacing: 0.06rem;
-        line-height: calc(1 + 0.8 / var(--font-body-scale));
+        line-height: var(--featurium-body-leading);
         font-family: var(--font-body-family);
         font-style: var(--font-body-style);
         font-weight: var(--font-body-weight);
@@ -289,12 +322,12 @@
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
-    {%- unless settings.type_body_font.system? -%}
+    {%- unless settings.featurium_system_fonts or settings.type_body_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
     {%- endunless -%}
-    {%- unless settings.type_header_font.system? -%}
+    {%- unless settings.featurium_system_fonts or settings.type_header_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
       <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
       {% comment %}theme-check-enable AssetPreload{% endcomment %}
@@ -321,7 +354,7 @@
     </script>
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if settings.featurium_palette_enabled %} featurium-palette{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

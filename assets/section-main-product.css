@@ -1492,3 +1492,24 @@ a.product__text {
     border: none;
   }
 }
+
+/* Fixed photo frames retain their ratio when the viewport height limits the gallery. */
+.product-media-container--fixed-photo.constrain-height {
+  width: min(100%, calc(var(--constrained-height) * var(--aspect-ratio)));
+}
+
+.product-media-container--fixed-photo .product__modal-opener {
+  width: 100%;
+  height: auto;
+}
+
+.product-media-container.product-media-container--fixed-photo .product__media {
+  aspect-ratio: var(--aspect-ratio);
+  height: auto;
+  padding-top: 0;
+  position: relative;
+}
+
+.product-media-container--fixed-photo.media-fit-contain .product__media > img {
+  object-fit: contain;
+}

@@ -30,19 +30,22 @@
   {{ 'quick-order-list.css' | asset_url | stylesheet_tag }}
   {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
 {%- endunless -%}
-{%- if card_product and card_product != empty -%}
-  {%- liquid
-    assign ratio = 1
-    if card_product.featured_media and media_aspect_ratio == 'portrait'
-      assign ratio = 0.8
-    elsif card_product.featured_media and media_aspect_ratio == 'adapt'
-      assign ratio = card_product.featured_media.aspect_ratio
-    endif
-    if ratio == 0 or ratio == null
+{%- liquid
+  assign image_ratio = settings.featurium_product_ratio
+  if image_ratio == blank or image_ratio == 'section'
+    assign image_ratio = media_aspect_ratio
+  endif
+  assign ratio = 1
+  if image_ratio == 'portrait'
+    assign ratio = 0.8
+  elsif image_ratio == 'adapt' and card_product.featured_media
+    assign ratio = card_product.featured_media.aspect_ratio | default: 1
+    if ratio == 0
       assign ratio = 1
     endif
-  -%}
-
+  endif
+-%}
+{%- if card_product and card_product != empty -%}
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
     <div class="card-wrapper product-card-wrapper underline-links-hover">
       <div
@@ -574,13 +577,7 @@
     </div>
   </product-component>
 {%- else -%}
-  {%- liquid
-    assign ratio = 1
-    assign placeholder = true
-    if media_aspect_ratio == 'portrait'
-      assign ratio = 0.8
-    endif
-  -%}
+  {%- assign placeholder = true -%}
   <div class="card-wrapper product-card-wrapper underline-links-hover">
     <div
       class="

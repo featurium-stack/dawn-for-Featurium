@@ -256,10 +256,30 @@ body:has(.section-header .drawer-menu) .announcement-bar-section .page-width {
 .text-body {
   font-size: 1.5rem;
   letter-spacing: 0.06rem;
-  line-height: calc(1 + 0.8 / var(--font-body-scale));
+  line-height: var(--featurium-body-leading, calc(1 + 0.8 / var(--font-body-scale)));
   font-family: var(--font-body-family);
   font-style: var(--font-body-style);
   font-weight: var(--font-body-weight);
+}
+
+body:lang(zh),
+.text-body:lang(zh) {
+  letter-spacing: normal;
+}
+
+:lang(zh):is(em, i, cite, dfn, var, address) {
+  font-style: normal;
+}
+
+.price,
+.product__sku,
+.caption-with-letter-spacing:lang(en) {
+  font-family: var(--featurium-label-font, var(--font-body-family));
+}
+
+body.featurium-palette :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--featurium-focus-color);
+  outline-offset: 3px;
 }
 
 h1,
@@ -1314,9 +1334,11 @@ button.shopify-payment-button__button--unbranded {
 .button,
 .button-label,
 .shopify-challenge__button,
-.customer button {
+.customer button,
+.shopify-payment-button__button--unbranded {
   font-size: 1.5rem;
-  letter-spacing: 0.1rem;
+  letter-spacing: var(--featurium-button-tracking, 0.1rem);
+  overflow-wrap: anywhere;
   line-height: calc(1 + 0.2 / var(--font-body-scale));
 }
 
