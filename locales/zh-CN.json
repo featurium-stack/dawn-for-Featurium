@@ -620,6 +620,15 @@
       "empty_tag": "此标签下暂无已发布文章。",
       "related_products": "相关商品",
       "no_related_products": "在这篇博客文章的相关商品元字段中选择商品。"
+    },
+    "checkout": {
+      "not_found_description": "可以返回商品列表，或搜索你想找的商品。",
+      "password_title": "即将上线",
+      "password_intro": "留下邮箱，接收开站消息。",
+      "shipping_reached": "购物车金额已达到包邮门槛。",
+      "shipping_remaining": "再购 {{ amount }} 达到包邮门槛。",
+      "shipping_progress": "包邮进度",
+      "shipping_estimate": "按当前地区和折后小计估算，运费以结账为准。"
     }
   }
 }

@@ -1,0 +1,154 @@
+.featurium-utility,
+.featurium-password .banner__box {
+  overflow-wrap: anywhere;
+}
+
+.featurium-utility--404 {
+  padding-block: clamp(4rem, 12vw, 11rem);
+}
+
+.featurium-utility__title,
+.featurium-password .email-signup-banner__heading {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 1.16;
+}
+
+.featurium-utility__label {
+  margin: 0 0 1rem;
+  font-family: var(--featurium-label-font, var(--font-body-family));
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+}
+
+.featurium-utility__description {
+  max-width: 40rem;
+  margin: 1.2rem auto 0;
+}
+
+.featurium-utility__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.template-search--empty {
+  min-height: min(28rem, 55svh);
+}
+
+.featurium-password .banner__box {
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+.featurium-password .newsletter__subheading {
+  max-width: 40rem;
+}
+
+body.password {
+  line-height: var(--featurium-body-leading, 1.75);
+}
+
+body.password:lang(zh) {
+  letter-spacing: normal;
+}
+
+cart-drawer .drawer__inner {
+  max-width: 100%;
+  width: min(100%, 40rem);
+  height: 100%;
+  height: 100dvh;
+}
+
+cart-drawer.is-empty .drawer__inner-empty {
+  overflow-y: auto;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+cart-drawer .drawer__header {
+  padding-inline-end: 4.4rem;
+}
+
+cart-drawer .drawer__heading,
+cart-drawer .cart-item__name,
+cart-drawer .product-option {
+  overflow-wrap: anywhere;
+}
+
+cart-drawer .drawer__footer {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.featurium-cart-notices {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: 0.8rem 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.cart-drawer__empty-content .featurium-cart-notices {
+  margin-top: 0.8rem;
+}
+
+.featurium-cart-notices p {
+  margin: 0;
+}
+
+.featurium-free-shipping {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(var(--color-foreground), 0.2);
+  font-size: 1.3rem;
+}
+
+.featurium-free-shipping progress {
+  display: block;
+  width: 100%;
+  height: 0.55rem;
+  margin-block: 0.55rem;
+  appearance: none;
+  background: rgba(var(--color-foreground), 0.15);
+  color: rgb(var(--color-link));
+  accent-color: rgb(var(--color-link));
+}
+
+.featurium-free-shipping progress::-webkit-progress-bar {
+  background: rgba(var(--color-foreground), 0.15);
+}
+
+.featurium-free-shipping progress::-webkit-progress-value {
+  background: rgb(var(--color-link));
+}
+
+.featurium-free-shipping progress::-moz-progress-bar {
+  background: rgb(var(--color-link));
+}
+
+.featurium-cart-discreet {
+  font-size: 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  cart-drawer.drawer,
+  cart-drawer .drawer__inner {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  cart-drawer .drawer__inner {
+    padding-inline: 1rem;
+  }
+
+  cart-drawer .cart-item {
+    grid-template-columns: minmax(0, 3fr) repeat(2, minmax(0, 2fr)) minmax(0, 3fr);
+    column-gap: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .featurium-password :is(.password-link, .password-header h1, .password-modal__content-heading) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

@@ -3631,6 +3631,26 @@
         "products_heading": "Related products heading",
         "related_products_info": "Uses the current blog post’s custom.related_products product list metafield."
       }
+    },
+    "checkout": {
+      "settings": {
+        "free_shipping_country": {
+          "label": "Free shipping destination",
+          "info": "Enter a two-letter country or region code, such as CN or JP."
+        },
+        "free_shipping_currency": {
+          "label": "Free shipping currency",
+          "info": "Enter a three-letter currency code, such as CNY or JPY."
+        },
+        "free_shipping_minimum": {
+          "label": "Free shipping threshold",
+          "info": "Enter the order amount in the selected currency that matches your shipping rate. Set to 0 to hide the progress."
+        },
+        "discreet_shipping_note": {
+          "label": "Discreet shipping note",
+          "info": "Leave blank to use the default discreet shipping message."
+        }
+      }
     }
   }
 }

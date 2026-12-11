@@ -620,6 +620,15 @@
       "empty_tag": "No published articles have this tag.",
       "related_products": "Related products",
       "no_related_products": "Choose products in this blog post’s related products metafield."
+    },
+    "checkout": {
+      "not_found_description": "Browse the product list or search for what you’re looking for.",
+      "password_title": "Opening soon",
+      "password_intro": "Leave your email for launch updates.",
+      "shipping_reached": "Your cart has reached the free shipping threshold.",
+      "shipping_remaining": "Add {{ amount }} to reach the free shipping threshold.",
+      "shipping_progress": "Progress toward free shipping",
+      "shipping_estimate": "Estimated from your selected region and discounted subtotal. Shipping is confirmed at checkout."
     }
   }
 }

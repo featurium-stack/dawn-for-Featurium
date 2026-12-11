@@ -618,11 +618,11 @@ details > * {
   --duration-medium: 300ms;
   --duration-long: 500ms;
   --duration-extra-long: 600ms;
+  --animation-slide-in: slideIn var(--duration-extra-long) var(--ease-out-slow) forwards;
+  --animation-fade-in: fadeIn var(--duration-extra-long) var(--ease-out-slow);
   --duration-extra-longer: 750ms;
   --duration-extended: 3s;
   --ease-out-slow: cubic-bezier(0, 0, 0.3, 1);
-  --animation-slide-in: slideIn var(--duration-extra-long) var(--ease-out-slow) forwards;
-  --animation-fade-in: fadeIn var(--duration-extra-long) var(--ease-out-slow);
 }
 
 .underlined-link,
@@ -3335,57 +3335,14 @@ details-disclosure > details {
     }
   }
 
-  .scroll-trigger.animate--fade-in,
-  .scroll-trigger.animate--slide-in {
-    opacity: 0.01;
+  .scroll-trigger--visible:not(.scroll-trigger--design-mode, .scroll-trigger--cancel) {
+    animation: featuriumFadeIn 880ms ease-out both;
+    animation-delay: min(calc(var(--animation-order, 0) * 45ms), 180ms);
   }
 
-  .scroll-trigger.animate--slide-in {
-    transform: translateY(2rem);
-  }
-
-  .scroll-trigger:not(.scroll-trigger--offscreen).animate--fade-in {
-    opacity: 1;
-    animation: var(--animation-fade-in);
-  }
-
-  .scroll-trigger:not(.scroll-trigger--offscreen).animate--slide-in {
-    animation: var(--animation-slide-in);
-    animation-delay: calc(var(--animation-order) * 75ms);
-  }
-
-  .scroll-trigger.scroll-trigger--design-mode.animate--fade-in,
-  .scroll-trigger.scroll-trigger--design-mode.animate--slide-in,
-  .scroll-trigger.scroll-trigger--design-mode .slider,
-  .scroll-trigger:not(.scroll-trigger--offscreen).scroll-trigger--cancel {
-    opacity: 1;
-    animation: none;
-    transition: none;
-    transform: none;
-  }
-
-  .scroll-trigger.scroll-trigger--design-mode.animate--slide-in {
-    transform: translateY(0);
-  }
-
-  @keyframes slideIn {
-    from {
-      transform: translateY(2rem);
-      opacity: 0.01;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0.01;
-    }
-    to {
-      opacity: 1;
-    }
+  @keyframes featuriumFadeIn {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
   }
 }
 

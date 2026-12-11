@@ -3,7 +3,9 @@ class CartDrawer extends HTMLElement {
     super();
 
     this.addEventListener('keyup', (evt) => evt.code === 'Escape' && this.close());
-    this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
+    this.addEventListener('click', (event) => {
+      if (event.target.id === 'CartDrawer-Overlay') this.close();
+    });
     this.setHeaderCartIconAccessibility();
   }
 
@@ -30,24 +32,9 @@ class CartDrawer extends HTMLElement {
     if (triggeredBy) this.setActiveElement(triggeredBy);
     const cartDrawerNote = this.querySelector('[id^="Details-"] summary');
     if (cartDrawerNote && !cartDrawerNote.hasAttribute('role')) this.setSummaryAccessibility(cartDrawerNote);
-    // here the animation doesn't seem to always get triggered. A timeout seem to help
-    setTimeout(() => {
-      this.classList.add('animate', 'active');
-    });
-
-    this.addEventListener(
-      'transitionend',
-      () => {
-        const containerToTrapFocusOn = this.classList.contains('is-empty')
-          ? this.querySelector('.drawer__inner-empty')
-          : document.getElementById('CartDrawer');
-        const focusElement = this.querySelector('.drawer__inner') || this.querySelector('.drawer__close');
-        trapFocus(containerToTrapFocusOn, focusElement);
-      },
-      { once: true },
-    );
-
+    this.classList.add('animate', 'active');
     document.body.classList.add('overflow-hidden');
+    requestAnimationFrame(() => this.focusDrawer());
 
     // cart-drawer-items is a CartItems subclass that extends createViewEventElement.
     // Its `view-event-trigger="manual"` skips auto-dispatch on connect; we fire
@@ -55,9 +42,19 @@ class CartDrawer extends HTMLElement {
     this.querySelector('cart-drawer-items')?.dispatchViewEvent();
   }
 
+  focusDrawer() {
+    if (!this.classList.contains('active')) return;
+    const container = this.querySelector('.drawer__inner');
+    const closeButton = this.classList.contains('is-empty')
+      ? container?.querySelector('.drawer__inner-empty .drawer__close')
+      : container?.querySelector('.drawer__header .drawer__close');
+    if (container && closeButton) trapFocus(container, closeButton);
+  }
+
   close() {
     this.classList.remove('active');
-    removeTrapFocus(this.activeElement);
+    const returnTarget = this.activeElement?.isConnected ? this.activeElement : document.querySelector('#cart-icon-bubble');
+    removeTrapFocus(returnTarget);
     document.body.classList.remove('overflow-hidden');
   }
 
@@ -77,8 +74,7 @@ class CartDrawer extends HTMLElement {
   }
 
   renderContents(parsedState) {
-    this.querySelector('.drawer__inner').classList.contains('is-empty') &&
-      this.querySelector('.drawer__inner').classList.remove('is-empty');
+    const wasOpen = this.classList.contains('active');
     this.productId = parsedState.id;
     this.getSectionsToRender().forEach((section) => {
       const sectionElement = section.selector
@@ -89,10 +85,12 @@ class CartDrawer extends HTMLElement {
       sectionElement.innerHTML = this.getSectionInnerHTML(parsedState.sections[section.id], section.selector);
     });
 
-    setTimeout(() => {
-      this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
+    this.classList.toggle('is-empty', Boolean(this.querySelector('.drawer__inner-empty')));
+    if (wasOpen) {
+      requestAnimationFrame(() => this.focusDrawer());
+    } else {
       this.open();
-    });
+    }
   }
 
   getSectionInnerHTML(html, selector = '.shopify-section') {

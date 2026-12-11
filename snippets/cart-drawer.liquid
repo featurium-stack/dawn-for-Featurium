@@ -48,6 +48,8 @@
                 {{ 'general.continue_shopping' | t }}
               </a>
 
+              {% render 'featurium-cart-notices' %}
+
               {%- if shop.customer_accounts_enabled and customer == null -%}
                 <p class="cart__login-title h3">{{ 'sections.cart.login.title' | t }}</p>
                 <p class="cart__login-paragraph">
@@ -91,6 +93,7 @@
         >
           <div id="CartDrawer-CartItems" class="drawer__contents js-contents">
             {%- if cart != empty -%}
+              {% render 'featurium-cart-notices' %}
               <div class="drawer__cart-items-wrapper">
                 <table class="cart-items" role="table">
                   <thead role="rowgroup">

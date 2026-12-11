@@ -3631,6 +3631,26 @@
         "products_heading": "相关商品标题",
         "related_products_info": "从当前文章的 custom.related_products 商品列表元字段读取。"
       }
+    },
+    "checkout": {
+      "settings": {
+        "free_shipping_country": {
+          "label": "包邮适用国家或地区",
+          "info": "输入两位地区代码，例如 CN 或 JP。"
+        },
+        "free_shipping_currency": {
+          "label": "包邮适用币种",
+          "info": "输入三位币种代码，例如 CNY 或 JPY。"
+        },
+        "free_shipping_minimum": {
+          "label": "包邮门槛金额",
+          "info": "填写该币种中与实际运费规则一致的订单金额。设为 0 时隐藏。"
+        },
+        "discreet_shipping_note": {
+          "label": "保密发货说明",
+          "info": "留空时显示默认保密发货提示。"
+        }
+      }
     }
   }
 }

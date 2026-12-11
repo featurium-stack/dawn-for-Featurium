@@ -1514,7 +1514,7 @@
             "label": "t:settings_schema.cart.settings.cart_type.notification.label"
           }
         ],
-        "default": "notification",
+        "default": "drawer",
         "label": "t:settings_schema.cart.settings.cart_type.label"
       },
       {
@@ -1544,6 +1544,31 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      },
+      {
+        "type": "text",
+        "id": "featurium_free_shipping_country",
+        "label": "t:featurium.checkout.settings.free_shipping_country.label",
+        "info": "t:featurium.checkout.settings.free_shipping_country.info"
+      },
+      {
+        "type": "text",
+        "id": "featurium_free_shipping_currency",
+        "label": "t:featurium.checkout.settings.free_shipping_currency.label",
+        "info": "t:featurium.checkout.settings.free_shipping_currency.info"
+      },
+      {
+        "type": "number",
+        "id": "featurium_free_shipping_minimum",
+        "label": "t:featurium.checkout.settings.free_shipping_minimum.label",
+        "info": "t:featurium.checkout.settings.free_shipping_minimum.info",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "featurium_discreet_shipping_note",
+        "label": "t:featurium.checkout.settings.discreet_shipping_note.label",
+        "info": "t:featurium.checkout.settings.discreet_shipping_note.info"
       }
     ]
   },

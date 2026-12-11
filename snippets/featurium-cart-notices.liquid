@@ -1,0 +1,40 @@
+{%- if cart.requires_shipping or cart == empty -%}
+  {%- liquid
+    assign country = settings.featurium_free_shipping_country | strip | upcase
+    assign currency = settings.featurium_free_shipping_currency | strip | upcase
+    assign minimum = settings.featurium_free_shipping_minimum | default: 0 | times: 100 | round
+    assign matching_market = false
+    if minimum > 0 and country == localization.country.iso_code and currency == cart.currency.iso_code
+      assign matching_market = true
+      assign progress = cart.total_price | default: 0 | at_least: 0 | at_most: minimum
+      assign remaining = minimum | minus: progress | money_with_currency
+    endif
+    assign service_page = pages['service-guide']
+  -%}
+  <div class="featurium-cart-notices">
+    {%- if matching_market -%}
+      <div class="featurium-free-shipping" role="status">
+        <p>
+          {%- if progress >= minimum -%}
+            {{ 'featurium.checkout.shipping_reached' | t }}
+          {%- else -%}
+            {{ 'featurium.checkout.shipping_remaining' | t: amount: remaining }}
+          {%- endif -%}
+        </p>
+        <progress value="{{ progress }}" max="{{ minimum }}" aria-label="{{ 'featurium.checkout.shipping_progress' | t | escape }}"></progress>
+        <small>{{ 'featurium.checkout.shipping_estimate' | t }}</small>
+      </div>
+    {%- endif -%}
+    <p class="featurium-cart-discreet">
+      {%- assign note = settings.featurium_discreet_shipping_note -%}
+      {%- if note == blank -%}
+        {%- assign note = 'featurium.product.discreet' | t -%}
+      {%- endif -%}
+      {%- if service_page.template_suffix == 'service-guide' -%}
+        <a class="link underlined-link" href="{{ service_page.url | escape }}#discreet-shipping">{{ note | escape }}</a>
+      {%- else -%}
+        {{ note | escape }}
+      {%- endif -%}
+    </p>
+  </div>
+{%- endif -%}
