@@ -1,0 +1,76 @@
+{%- liquid
+  assign fields = product.metafields.custom
+  assign collaborator = fields.collaborator.value
+  assign artist_name = collaborator.name.value
+  assign artist_image = collaborator.image.value
+  assign artist_bio = collaborator.bio
+  assign collaboration_url = collaborator.collaboration_page.value.url | default: collaborator.collaboration_url.value
+  if fields.collaborator.type == 'single_line_text_field'
+    assign artist_name = collaborator
+  endif
+  assign collaboration_url = collaboration_url | default: fields.collaboration_page.value.url | default: fields.collaboration_url.value
+-%}
+
+{%- if fields.model_info.value != blank or artist_name != blank or artist_image != blank or artist_bio.value != blank -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width featurium-product-editorial">
+      {%- if fields.model_info.value != blank -%}
+        <div class="featurium-product-editorial__panel">
+          <h2 class="h3">{{ 'featurium.product.model' | t }}</h2>
+          <div class="rte">{{ fields.model_info | metafield_tag }}</div>
+        </div>
+      {%- endif -%}
+      {%- if artist_name != blank or artist_image != blank or artist_bio.value != blank -%}
+        <div class="featurium-product-editorial__panel">
+          <h2 class="h3">{{ 'featurium.product.collaborator' | t }}</h2>
+          <div class="featurium-collaborator">
+            {%- if artist_image != blank and artist_image.media_type == 'image' -%}
+              {{
+                artist_image
+                | image_url: width: 320
+                | image_tag: widths: '90, 160, 240, 320', sizes: '(min-width: 750px) 10rem, 7rem', loading: 'lazy', class: 'featurium-collaborator__image'
+              }}
+            {%- endif -%}
+            <div>
+              {%- if artist_name != blank -%}
+                <h3 class="h4">{{ artist_name | escape }}</h3>
+              {%- endif -%}
+              {%- if artist_bio.value != blank -%}
+                <div class="rte">{{ artist_bio | metafield_tag }}</div>
+              {%- endif -%}
+              {%- if collaboration_url != blank -%}
+                <a class="link underlined-link" href="{{ collaboration_url | escape }}">{{ 'featurium.product.view_collaboration' | t }}</a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:featurium.product.sections.editorial",
+  "tag": "section",
+  "class": "section featurium-optional-product-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featurium.product.sections.editorial"
+    }
+  ]
+}
+{% endschema %}

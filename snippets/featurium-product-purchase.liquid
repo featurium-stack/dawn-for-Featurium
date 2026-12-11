@@ -1,0 +1,39 @@
+{%- liquid
+  assign fields = product.metafields.custom
+  assign variant_fields = product.selected_or_first_available_variant.metafields.custom
+  assign code = variant_fields.series_code.value | default: fields.series_code.value
+  assign material = variant_fields.material_type.value | default: fields.material_type.value
+  assign fit = variant_fields.fit_type.value | default: fields.fit_type.value
+  assign lead_time = variant_fields.lead_time.value | default: fields.lead_time.value
+-%}
+{%- case block.type -%}
+  {%- when 'featurium_series_code' -%}
+    <p id="FeaturiumSeries-{{ section.id }}" class="featurium-series-code{% if code == blank %} hidden{% endif %}" {{ block.shopify_attributes }}>
+      {%- if code != blank -%}
+        <span class="visually-hidden">{{ 'featurium.product.series_code' | t }}</span>
+        {{ code | escape }}
+      {%- endif -%}
+    </p>
+  {%- when 'featurium_badges' -%}
+    <div id="FeaturiumBadges-{{ section.id }}" class="featurium-product-badges{% if material == blank and fit == blank %} hidden{% endif %}" {{ block.shopify_attributes }}>
+      {%- if material != blank -%}
+        <span class="featurium-product-badge">
+          <span class="visually-hidden">{{ 'featurium.product.material' | t }}</span>
+          {{ material | escape }}
+        </span>
+      {%- endif -%}
+      {%- if fit != blank -%}
+        <span class="featurium-product-badge">
+          <span class="visually-hidden">{{ 'featurium.product.fit' | t }}</span>
+          {{ fit | escape }}
+        </span>
+      {%- endif -%}
+    </div>
+  {%- when 'featurium_lead_time' -%}
+    <p id="FeaturiumLeadTime-{{ section.id }}" role="status" class="featurium-product-note{% if lead_time == blank %} hidden{% endif %}" {{ block.shopify_attributes }}>
+      {%- if lead_time != blank -%}
+        <span>{{ 'featurium.product.lead_time' | t }}</span>
+        <span>{{ lead_time | escape }}</span>
+      {%- endif -%}
+    </p>
+{%- endcase -%}

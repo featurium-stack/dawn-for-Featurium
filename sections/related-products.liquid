@@ -18,19 +18,30 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+  .section-{{ section.id }}-padding.featurium-pairings:not(.product-recommendations--loaded) {
+    min-height: 1px;
+    padding-block: 0;
+  }
 {%- endstyle -%}
 
+{%- liquid
+  assign heading = section.settings.heading
+  if section.settings.recommendation_intent == 'complementary' and heading == blank
+    assign heading = 'featurium.product.pairings' | t
+  endif
+-%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <product-recommendations
-    class="related-products page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
-    data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}"
+    class="related-products{% if section.settings.recommendation_intent == 'complementary' %} featurium-pairings{% endif %} page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}&amp;intent={{ section.settings.recommendation_intent | default: 'related' }}"
     data-section-id="{{ section.id }}"
     data-product-id="{{ product.id }}"
   >
     {% if recommendations.performed and recommendations.products_count > 0 %}
       <h2 class="related-products__heading inline-richtext {{ section.settings.heading_size }}">
-        {{ section.settings.heading }}
+        {{ heading }}
       </h2>
+      {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
       <ul
         class="grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down"
         role="list"
@@ -68,6 +79,27 @@
     {
       "type": "paragraph",
       "content": "t:sections.related-products.settings.paragraph__1.content"
+    },
+    {
+      "type": "select",
+      "id": "recommendation_intent",
+      "label": "t:featurium.product.settings.recommendation_intent.label",
+      "options": [
+        {
+          "value": "related",
+          "label": "t:featurium.product.settings.recommendation_intent.related"
+        },
+        {
+          "value": "complementary",
+          "label": "t:featurium.product.settings.recommendation_intent.complementary"
+        }
+      ],
+      "default": "related"
+    },
+    {
+      "type": "text",
+      "id": "english_subtitle",
+      "label": "t:featurium.home.settings.english_subtitle.label"
     },
     {
       "type": "inline_richtext",
@@ -135,7 +167,7 @@
           "value": "2",
           "label": "t:sections.related-products.settings.columns_mobile.options__2.label"
         }
-      ]    
+      ]
     },
     {
       "type": "color_scheme",

@@ -10,6 +10,7 @@
   {% endif %}
 >
   {{ 'section-main-product.css' | asset_url | stylesheet_tag }}
+  {{ 'featurium-product.css' | asset_url | stylesheet_tag }}
   {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
@@ -40,6 +41,7 @@
   {%- endstyle -%}
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'featurium-size-guide.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
@@ -96,6 +98,21 @@
                     {{ block.shopify_attributes }}
                   >
                     {{- block.settings.text -}}
+                  </p>
+                {%- when 'featurium_series_code', 'featurium_badges', 'featurium_lead_time' -%}
+                  {% render 'featurium-product-purchase', product: product, block: block %}
+                {%- when 'featurium_size_guide' -%}
+                  {% render 'featurium-size-guide', product: product, block: block %}
+                {%- when 'featurium_discreet' -%}
+                  {%- assign service_page = pages['service-guide'] -%}
+                  <p class="featurium-product-note quick-add-hidden" {{ block.shopify_attributes }}>
+                    {%- if service_page.template_suffix == 'service-guide' -%}
+                      <a class="link link--text" href="{{ service_page.url | escape }}#discreet-shipping">
+                        {{- 'featurium.product.discreet' | t -}}
+                      </a>
+                    {%- else -%}
+                      {{- 'featurium.product.discreet' | t -}}
+                    {%- endif -%}
                   </p>
                 {%- when 'title' -%}
                   <div class="product__title" {{ block.shopify_attributes }}>
@@ -494,7 +511,7 @@
                     product: product,
                     product_form_id: product_form_id,
                     section_id: section.id,
-                    show_pickup_availability: true
+                    show_pickup_availability: block.settings.show_pickup_availability
                   -%}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
@@ -944,6 +961,12 @@
           "default": true,
           "label": "t:sections.main-product.blocks.buy_buttons.settings.show_physical_stores.label",
           "info": "t:sections.main-product.blocks.buy_buttons.settings.show_physical_stores.info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_pickup_availability",
+          "default": true,
+          "label": "t:featurium.product.settings.pickup"
         }
       ]
     },
@@ -2148,6 +2171,39 @@
           "info": "t:sections.main-product.blocks.icon_with_text.settings.heading.info"
         }
       ]
+    },
+    {
+      "type": "featurium_series_code",
+      "name": "t:featurium.product.blocks.series_code",
+      "limit": 1
+    },
+    {
+      "type": "featurium_badges",
+      "name": "t:featurium.product.blocks.badges",
+      "limit": 1
+    },
+    {
+      "type": "featurium_size_guide",
+      "name": "t:featurium.product.blocks.size_guide",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "page",
+          "id": "guide_page",
+          "label": "t:featurium.product.settings.guide_page",
+          "info": "t:featurium.product.settings.guide_page_info"
+        }
+      ]
+    },
+    {
+      "type": "featurium_lead_time",
+      "name": "t:featurium.product.blocks.lead_time",
+      "limit": 1
+    },
+    {
+      "type": "featurium_discreet",
+      "name": "t:featurium.product.blocks.discreet",
+      "limit": 1
     }
   ],
   "settings": [

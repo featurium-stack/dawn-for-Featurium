@@ -1,0 +1,41 @@
+{%- liquid
+  assign size_guide = product.metafields.custom.size_guide
+  assign guide_page = block.settings.guide_page
+  if size_guide.type == 'page_reference' and size_guide.value != blank
+    assign guide_page = size_guide.value
+  endif
+  assign service_page = pages['service-guide']
+  assign service_guide_available = false
+  if service_page.template_suffix == 'service-guide'
+    assign service_guide_available = true
+  endif
+  assign custom_guide = false
+  if size_guide.value != blank and size_guide.type != 'page_reference'
+    assign custom_guide = true
+  endif
+-%}
+{%- if custom_guide or guide_page.content != blank or service_guide_available -%}
+  <featurium-size-guide class="featurium-size-guide quick-add-hidden" {{ block.shopify_attributes }}>
+    <button type="button" class="link underlined-link" aria-haspopup="dialog" aria-controls="SizeGuide-{{ section.id }}">
+      {{- 'featurium.product.size_guide' | t -}}
+    </button>
+    <dialog id="SizeGuide-{{ section.id }}" class="featurium-size-dialog color-{{ section.settings.color_scheme }} gradient" aria-labelledby="SizeGuideTitle-{{ section.id }}">
+      <button type="button" class="featurium-size-dialog__close button button--tertiary" aria-label="{{ 'accessibility.close' | t | escape }}" data-guide-close autofocus>
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
+      <h2 id="SizeGuideTitle-{{ section.id }}">{{ 'featurium.product.size_guide' | t }}</h2>
+      {%- if custom_guide or guide_page.content != blank -%}
+        <div class="rte featurium-size-dialog__body">
+          {%- if custom_guide -%}
+            {{ size_guide | metafield_tag }}
+          {%- else -%}
+            {{ guide_page.content }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if service_guide_available -%}
+        <a class="link underlined-link" href="{{ service_page.url | escape }}#fit-guide">{{ 'featurium.product.view_fit_guide' | t }}</a>
+      {%- endif -%}
+    </dialog>
+  </featurium-size-guide>
+{%- endif -%}

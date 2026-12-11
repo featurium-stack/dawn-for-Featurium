@@ -186,13 +186,6 @@ if (!customElements.get('product-info')) {
           this.updateURL(productUrl, variant?.id);
           this.updateVariantInputs(variant?.id);
 
-          if (!variant) {
-            this.setUnavailable();
-            return;
-          }
-
-          this.updateMedia(html, variant?.featured_media?.id);
-
           const updateSourceFromDestination = (id, shouldHide = (source) => false) => {
             const source = html.getElementById(`${id}-${this.sectionId}`);
             const destination = this.querySelector(`#${id}-${this.dataset.section}`);
@@ -201,6 +194,17 @@ if (!customElements.get('product-info')) {
               destination.classList.toggle('hidden', shouldHide(source));
             }
           };
+
+          for (const id of ['FeaturiumSeries', 'FeaturiumBadges', 'FeaturiumLeadTime']) {
+            updateSourceFromDestination(id, ({ classList }) => classList.contains('hidden'));
+          }
+
+          if (!variant) {
+            this.setUnavailable();
+            return;
+          }
+
+          this.updateMedia(html, variant?.featured_media?.id);
 
           updateSourceFromDestination('price');
           updateSourceFromDestination('Sku', ({ classList }) => classList.contains('hidden'));

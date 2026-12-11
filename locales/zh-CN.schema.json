@@ -3590,6 +3590,32 @@
         "measurements": "量体方法",
         "size_charts": "尺码表"
       }
+    },
+    "product": {
+      "blocks": {
+        "series_code": "款号标签",
+        "badges": "材料与版型徽标",
+        "size_guide": "尺码指南弹层",
+        "lead_time": "发货状态",
+        "discreet": "保密发货提示"
+      },
+      "sections": {
+        "details": "商品详情折叠栏",
+        "editorial": "模特与联名画师",
+        "series": "同系列商品",
+        "reviews": "商品评价区"
+      },
+      "settings": {
+        "guide_page": "通用尺码指南页面",
+        "guide_page_info": "未填写商品尺码指南元字段时，优先读取此页面的正文。",
+        "pickup": "显示门店自提信息",
+        "products_to_show": "商品显示数量",
+        "recommendation_intent": {
+          "label": "推荐类型",
+          "related": "相关商品",
+          "complementary": "搭配商品"
+        }
+      }
     }
   }
 }

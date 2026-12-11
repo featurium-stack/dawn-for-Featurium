@@ -3590,6 +3590,32 @@
         "measurements": "How to measure",
         "size_charts": "Size charts"
       }
+    },
+    "product": {
+      "blocks": {
+        "series_code": "Series code label",
+        "badges": "Material and fit badges",
+        "size_guide": "Size guide dialog",
+        "lead_time": "Dispatch status",
+        "discreet": "Discreet shipping note"
+      },
+      "sections": {
+        "details": "Product detail accordions",
+        "editorial": "Model and collaborating artist",
+        "series": "Products in the same series",
+        "reviews": "Product reviews"
+      },
+      "settings": {
+        "guide_page": "General size guide page",
+        "guide_page_info": "The dialog uses this page’s content when the product size guide metafield is empty.",
+        "pickup": "Show store pickup information",
+        "products_to_show": "Number of products to show",
+        "recommendation_intent": {
+          "label": "Recommendation type",
+          "related": "Related products",
+          "complementary": "Complementary products"
+        }
+      }
     }
   }
 }

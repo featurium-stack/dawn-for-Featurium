@@ -584,6 +584,28 @@
       "measurements": "量体方法",
       "size_charts": "尺码表",
       "add_content": "可在主题编辑器中添加正文。"
+    },
+    "product": {
+      "series_code": "款号",
+      "material": "材料版本",
+      "fit": "版型",
+      "lead_time": "发货状态",
+      "discreet": "支持保密发货",
+      "size_guide": "尺码指南",
+      "view_fit_guide": "查看通用版型指南",
+      "details": "详情",
+      "included": "套装包含",
+      "care": "成分与护理",
+      "composition": "成分",
+      "care_instructions": "护理方式",
+      "delivery": "配送与退换",
+      "model": "模特信息",
+      "collaborator": "联名画师",
+      "view_collaboration": "查看联名系列",
+      "pairings": "搭配推荐",
+      "same_series": "同系列商品",
+      "reviews": "评价",
+      "reviews_placeholder": "在此添加你的商品评价应用区块。"
     }
   }
 }

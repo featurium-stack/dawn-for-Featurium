@@ -1,0 +1,13 @@
+{%- if content != blank -%}
+  <div class="featurium-product-accordion accordion">
+    <details id="Details-{{ section.id }}-{{ item }}">
+      <summary>
+        <h2 class="h4 accordion__title">{{ title | escape }}</h2>
+        {{ 'icon-caret.svg' | inline_asset_content }}
+      </summary>
+      <div id="ProductDetails-{{ section.id }}-{{ item }}" class="accordion__content rte">
+        {{ content }}
+      </div>
+    </details>
+  </div>
+{%- endif -%}

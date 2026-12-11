@@ -1,0 +1,135 @@
+.product__info-container,
+.featurium-product-details,
+.featurium-product-editorial,
+.featurium-product-related,
+.featurium-size-dialog {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.featurium-series-code {
+  display: table;
+  max-width: 100%;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(var(--color-foreground), 0.24);
+  font-family: var(--featurium-label-font, var(--font-body-family));
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+}
+
+.featurium-product-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.featurium-product-badge {
+  max-width: 100%;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(var(--color-foreground), 0.24);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.featurium-product-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.8rem;
+  font-size: 1.35rem;
+}
+
+.featurium-size-guide {
+  display: block;
+}
+
+.featurium-size-guide > button {
+  padding: 0.5rem 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.featurium-size-dialog {
+  width: min(64rem, calc(100% - 3rem));
+  max-height: min(80vh, 80dvh);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(var(--color-foreground), 0.3);
+  color: rgb(var(--color-foreground));
+}
+
+.featurium-size-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.featurium-size-dialog__close {
+  float: inline-end;
+  min-width: 4rem;
+  padding: 0.7rem;
+  margin: 0 0 0.7rem 0.7rem;
+}
+
+.featurium-size-dialog__close .icon {
+  width: 1.5rem;
+}
+
+.featurium-size-dialog__body {
+  clear: both;
+  overflow-x: auto;
+}
+
+.featurium-size-dialog__body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.featurium-product-details {
+  max-width: 92rem;
+}
+
+.featurium-product-accordion summary {
+  padding-inline-end: 2.4rem;
+}
+
+.featurium-product-accordion .accordion__title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.featurium-product-editorial {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 29rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.featurium-product-editorial__panel {
+  min-width: 0;
+  border-top: 1px solid rgba(var(--color-foreground), 0.18);
+}
+
+.featurium-collaborator {
+  display: flex;
+  align-items: start;
+  gap: 1.4rem;
+}
+
+.featurium-collaborator > div {
+  min-width: 0;
+}
+
+.featurium-collaborator h3 {
+  margin-top: 0;
+}
+
+.featurium-collaborator__image {
+  width: clamp(6rem, 14vw, 10rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.featurium-product-related {
+  padding-block: 1rem;
+}
+
+.featurium-optional-product-section:not(:has(> div)) {
+  display: none;
+}

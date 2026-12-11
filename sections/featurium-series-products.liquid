@@ -1,0 +1,72 @@
+{%- assign series = product.metafields.custom.series_collection.value -%}
+{%- if series != blank -%}
+  {%- assign card_count = 0 -%}
+  {%- assign scan_limit = section.settings.products_to_show | plus: 1 -%}
+  {%- capture cards -%}
+    {%- for item in series.products limit: scan_limit -%}
+      {%- if item.id == product.id -%}{%- continue -%}{%- endif -%}
+      <li class="grid__item">
+        {%- liquid
+          assign skip_styles = false
+          if card_count > 0
+            assign skip_styles = true
+          endif
+          render 'card-product', card_product: item, media_aspect_ratio: 'portrait', lazy_load: true, skip_styles: skip_styles, product_view_context: 'recommendation'
+          assign card_count = card_count | plus: 1
+        -%}
+      </li>
+      {%- if card_count >= section.settings.products_to_show -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if card_count > 0 -%}
+    {{ 'component-card.css' | asset_url | stylesheet_tag }}
+    {{ 'component-price.css' | asset_url | stylesheet_tag }}
+    <div class="color-{{ section.settings.color_scheme }} gradient">
+      <div class="page-width featurium-product-related">
+        <h2 class="h2">{{ 'featurium.product.same_series' | t }}</h2>
+        {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
+        <ul class="grid product-grid grid--4-col-desktop grid--2-col-tablet-down" role="list">{{ cards }}</ul>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:featurium.product.sections.series",
+  "tag": "section",
+  "class": "section featurium-optional-product-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "english_subtitle",
+      "label": "t:featurium.home.settings.english_subtitle.label"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:featurium.product.settings.products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featurium.product.sections.series"
+    }
+  ]
+}
+{% endschema %}

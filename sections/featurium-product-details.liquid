@@ -1,0 +1,79 @@
+{%- liquid
+  assign fields = product.metafields.custom
+  assign service_page = pages['service-guide']
+  assign details_title = 'featurium.product.details' | t
+  assign included_title = 'featurium.product.included' | t
+  assign care_title = 'featurium.product.care' | t
+  assign delivery_title = 'featurium.product.delivery' | t
+-%}
+{%- capture included -%}
+  {%- if fields.included_items.value != blank -%}
+    {{ fields.included_items | metafield_tag }}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture materials -%}
+  {%- if fields.composition.value != blank -%}
+    <h3 class="h5">{{ 'featurium.product.composition' | t }}</h3>
+    {{ fields.composition | metafield_tag }}
+  {%- endif -%}
+  {%- if fields.care.value != blank -%}
+    <h3 class="h5">{{ 'featurium.product.care_instructions' | t }}</h3>
+    {{ fields.care | metafield_tag }}
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture delivery -%}
+  {%- if fields.shipping_returns.value != blank -%}
+    {{ fields.shipping_returns | metafield_tag }}
+  {%- endif -%}
+  {%- if service_page.template_suffix == 'service-guide' or shop.shipping_policy.url != blank or shop.refund_policy.url != blank -%}
+    <ul>
+      {%- if service_page.template_suffix == 'service-guide' -%}
+        <li><a href="{{ service_page.url | escape }}#worldwide-shipping">{{ 'featurium.services.worldwide-shipping' | t }}</a></li>
+      {%- endif -%}
+      {%- if shop.shipping_policy.url != blank -%}
+        <li><a href="{{ shop.shipping_policy.url | escape }}">{{ shop.shipping_policy.title | escape }}</a></li>
+      {%- endif -%}
+      {%- if shop.refund_policy.url != blank -%}
+        <li><a href="{{ shop.refund_policy.url | escape }}">{{ shop.refund_policy.title | escape }}</a></li>
+      {%- endif -%}
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture accordions -%}
+  {% render 'featurium-product-accordion', title: details_title, item: 'details', content: product.description %}
+  {% render 'featurium-product-accordion', title: included_title, item: 'included', content: included %}
+  {% render 'featurium-product-accordion', title: care_title, item: 'materials', content: materials %}
+  {% render 'featurium-product-accordion', title: delivery_title, item: 'delivery', content: delivery %}
+{%- endcapture -%}
+{%- if accordions != blank -%}
+  {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width featurium-product-details">{{ accordions }}</div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:featurium.product.sections.details",
+  "tag": "section",
+  "class": "section featurium-optional-product-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featurium.product.sections.details"
+    }
+  ]
+}
+{% endschema %}

@@ -584,6 +584,28 @@
       "measurements": "How to measure",
       "size_charts": "Size charts",
       "add_content": "Add this text in the theme editor."
+    },
+    "product": {
+      "series_code": "Series code",
+      "material": "Material version",
+      "fit": "Fit",
+      "lead_time": "Dispatch status",
+      "discreet": "Discreet shipping available",
+      "size_guide": "Size guide",
+      "view_fit_guide": "View the general fit guide",
+      "details": "Details",
+      "included": "What’s included",
+      "care": "Composition and care",
+      "composition": "Composition",
+      "care_instructions": "Care instructions",
+      "delivery": "Shipping and returns",
+      "model": "Model information",
+      "collaborator": "Artist collaboration",
+      "view_collaboration": "View the collaboration",
+      "pairings": "Complete the look",
+      "same_series": "More from this series",
+      "reviews": "Reviews",
+      "reviews_placeholder": "Add your product reviews app block here."
     }
   }
 }

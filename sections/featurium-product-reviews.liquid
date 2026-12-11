@@ -1,0 +1,49 @@
+{%- if section.blocks.size > 0 or request.design_mode -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width featurium-product-related">
+      <h2 class="h2">{{ 'featurium.product.reviews' | t }}</h2>
+      {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
+      {%- for block in section.blocks -%}
+        {% render block %}
+      {%- else -%}
+        <p>{{ 'featurium.product.reviews_placeholder' | t }}</p>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:featurium.product.sections.reviews",
+  "tag": "section",
+  "class": "section featurium-optional-product-section",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "english_subtitle",
+      "label": "t:featurium.home.settings.english_subtitle.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featurium.product.sections.reviews"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}
