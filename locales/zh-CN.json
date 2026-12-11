@@ -538,7 +538,7 @@
       "catalog": "全部商品",
       "mens": "男生款",
       "collaborations": "联名",
-      "journal": "日志",
+      "journal": "最新消息",
       "about": "关于",
       "categories": "品类",
       "materials": "材料",
@@ -565,11 +565,25 @@
       "choose_media": "请选择一张主视觉图片或一段视频。",
       "arrivals": "本周上新",
       "spotlight": "当前主推系列",
-      "journal": "日志",
+      "journal": "最新消息",
       "services": "服务承诺",
-      "discreet": "保密发货",
-      "global_delivery": "全球配送",
-      "fit_guide": "版型指南"
+      "spotlight_products": "主推商品",
+      "no_products": "店铺有符合来源规则的已发布商品后，此处会自动显示。",
+      "no_articles": "发布博客文章后，此处会自动显示最新消息。"
+    },
+    "services": {
+      "discreet-shipping": "保密发货",
+      "worldwide-shipping": "全球配送",
+      "fit-guide": "版型指南",
+      "packaging": "外包装",
+      "parcel_label": "面单信息",
+      "destinations": "配送范围",
+      "fees_and_times": "运费与时效",
+      "tracking": "订单追踪",
+      "fit_options": "版型选择",
+      "measurements": "量体方法",
+      "size_charts": "尺码表",
+      "add_content": "可在主题编辑器中添加正文。"
     }
   }
 }

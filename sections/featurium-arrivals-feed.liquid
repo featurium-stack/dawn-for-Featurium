@@ -1,0 +1,18 @@
+{%- if collection != blank and collection.sort_by == 'created-descending' -%}
+  <ul data-arrivals-results>
+    {%- for product in collection.products limit: 25 -%}
+      <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="grid__item slider__slide">
+        {% render 'card-product',
+          card_product: product,
+          media_aspect_ratio: 'portrait',
+          image_shape: 'default',
+          lazy_load: true,
+          skip_styles: true,
+          section_id: section.id,
+          quick_add: 'none',
+          product_view_context: 'collection'
+        %}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

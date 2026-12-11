@@ -3537,11 +3537,7 @@
         "hero": "Full-screen home hero",
         "arrivals": "New this week",
         "spotlight": "Collection spotlight",
-        "services": "Service strip",
-        "journal": "Latest journal posts",
-        "discreet": "Discreet shipping",
-        "global_delivery": "Worldwide shipping",
-        "fit_guide": "Fit guide"
+        "journal": "Latest news"
       },
       "settings": {
         "hero_image": {
@@ -3569,29 +3565,30 @@
         "hero_link": {
           "label": "Button link"
         },
-        "service_label": {
-          "label": "Service label"
-        },
-        "service_link": {
-          "label": "Service page link"
-        },
-        "home_collection_style": {
-          "label": "Collection section purpose",
-          "standard": "Standard featured collection",
-          "arrivals": "New this week",
-          "spotlight": "Collection spotlight"
-        },
         "spotlight_image": {
           "label": "Spotlight image",
           "info": "Used in the collection spotlight. Leave blank to use the selected collection’s image."
-        },
-        "use_journal_heading": {
-          "label": "Show Journal when the heading is blank"
         },
         "footer_home_newsletter": {
           "label": "Show the footer signup on the home page",
           "info": "Turn this off if the home page has a separate newsletter section."
         }
+      }
+    },
+    "services": {
+      "page": {
+        "section": "Service guide",
+        "discreet-shipping": "Discreet shipping",
+        "worldwide-shipping": "Worldwide shipping",
+        "fit-guide": "Fit guide",
+        "packaging": "Packaging",
+        "parcel_label": "Shipping label details",
+        "destinations": "Shipping destinations",
+        "fees_and_times": "Rates and delivery times",
+        "tracking": "Order tracking",
+        "fit_options": "Fit options",
+        "measurements": "How to measure",
+        "size_charts": "Size charts"
       }
     }
   }

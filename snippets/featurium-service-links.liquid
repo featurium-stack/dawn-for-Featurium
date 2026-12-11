@@ -1,0 +1,11 @@
+{%- assign service_ids = 'discreet-shipping,worldwide-shipping,fit-guide' | split: ',' -%}
+<nav class="featurium-service-links" aria-label="{{ 'featurium.home.services' | t | escape }}">
+  <ul class="list-unstyled" role="list">
+    {%- for service_id in service_ids -%}
+      {%- assign label_key = 'featurium.services.' | append: service_id -%}
+      <li>
+        <a class="link link--text" href="{{ service_url | escape }}#{{ service_id }}">{{ label_key | t }}</a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

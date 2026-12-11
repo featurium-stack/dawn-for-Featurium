@@ -15,7 +15,7 @@
     assign hero_priority = 'high'
   endif
 -%}
-<div class="featurium-hero{% if section.settings.hero_video != blank %} featurium-hero--video{% endif %}" style="--hero-overlay: {{ section.settings.hero_overlay | divided_by: 100.0 }};">
+<div class="featurium-hero{% if section.settings.hero_video != blank %} featurium-hero--video{% elsif section.settings.hero_image == blank %} featurium-hero--no-media{% endif %}" style="--hero-overlay: {{ section.settings.hero_overlay | divided_by: 100.0 }};">
   <div class="featurium-hero__media">
     {%- if section.settings.hero_video != blank -%}
       {{

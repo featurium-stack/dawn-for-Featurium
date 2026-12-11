@@ -5,69 +5,36 @@
       "settings": {}
     },
     "weekly_arrivals": {
-      "type": "featured-collection",
+      "type": "featurium-home-arrivals",
       "settings": {
-        "home_collection_style": "arrivals",
         "title": "",
-        "collection": "new-arrivals",
         "english_subtitle": "New Arrivals",
         "products_to_show": 8,
         "enable_desktop_slider": true,
         "swipe_on_mobile": true,
         "columns_desktop": 4,
         "columns_mobile": "2",
-        "show_description": false,
-        "show_secondary_image": false,
         "show_view_all": true,
         "view_all_style": "outline",
         "heading_size": "h1"
       }
     },
     "series_spotlight": {
-      "type": "featured-collection",
+      "type": "featurium-home-spotlight",
       "settings": {
-        "home_collection_style": "spotlight",
         "title": "",
         "products_to_show": 4,
         "columns_desktop": 4,
         "columns_mobile": "2",
-        "show_description": false,
         "show_view_all": true,
         "view_all_style": "outline",
         "heading_size": "h1"
       }
     },
-    "service_strip": {
-      "type": "featurium-service-strip",
-      "settings": {},
-      "blocks": {
-        "discreet": {
-          "type": "discreet",
-          "settings": {}
-        },
-        "global_delivery": {
-          "type": "global_delivery",
-          "settings": {}
-        },
-        "fit_guide": {
-          "type": "fit_guide",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "discreet",
-        "global_delivery",
-        "fit_guide"
-      ]
-    },
     "latest_journal": {
-      "type": "featured-blog",
+      "type": "featurium-home-news",
       "settings": {
-        "heading": "",
         "heading_size": "h1",
-        "use_journal_heading": true,
-        "blog": "news",
-        "post_limit": 3,
         "columns_desktop": 3,
         "show_author": false,
         "show_image": true,
@@ -104,7 +71,6 @@
     "home_hero",
     "weekly_arrivals",
     "series_spotlight",
-    "service_strip",
     "latest_journal",
     "home_newsletter"
   ]

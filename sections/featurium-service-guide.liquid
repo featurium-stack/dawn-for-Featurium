@@ -1,0 +1,155 @@
+<div class="page-width featurium-service-guide">
+  <h1>{{ page.title | escape }}</h1>
+  {%- if page.content != blank -%}
+    <div class="rte">{{ page.content }}</div>
+  {%- endif -%}
+
+  {% render 'featurium-service-links', service_url: '' %}
+
+  <section class="featurium-service-guide__chapter" id="discreet-shipping" aria-labelledby="discreet-shipping-title" tabindex="-1">
+    <h2 id="discreet-shipping-title">{{ 'featurium.services.discreet-shipping' | t }}</h2>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.packaging' | t }}</h3>
+      {%- if section.settings.packaging != blank -%}
+        <div class="rte">{{ section.settings.packaging }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.parcel_label' | t }}</h3>
+      {%- if section.settings.parcel_label != blank -%}
+        <div class="rte">{{ section.settings.parcel_label }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="featurium-service-guide__chapter" id="worldwide-shipping" aria-labelledby="worldwide-shipping-title" tabindex="-1">
+    <h2 id="worldwide-shipping-title">{{ 'featurium.services.worldwide-shipping' | t }}</h2>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.destinations' | t }}</h3>
+      {%- if section.settings.destinations != blank -%}
+        <div class="rte">{{ section.settings.destinations }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.fees_and_times' | t }}</h3>
+      {%- if section.settings.fees_and_times != blank -%}
+        <div class="rte">{{ section.settings.fees_and_times }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.tracking' | t }}</h3>
+      {%- if section.settings.tracking != blank -%}
+        <div class="rte">{{ section.settings.tracking }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+
+  <section class="featurium-service-guide__chapter" id="fit-guide" aria-labelledby="fit-guide-title" tabindex="-1">
+    <h2 id="fit-guide-title">{{ 'featurium.services.fit-guide' | t }}</h2>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.fit_options' | t }}</h3>
+      {%- if section.settings.fit_options != blank -%}
+        <div class="rte">{{ section.settings.fit_options }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.measurements' | t }}</h3>
+      {%- if section.settings.measurements != blank -%}
+        <div class="rte">{{ section.settings.measurements }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+    <div class="featurium-service-guide__topic">
+      <h3>{{ 'featurium.services.size_charts' | t }}</h3>
+      {%- if section.settings.size_charts != blank -%}
+        <div class="rte">{{ section.settings.size_charts }}</div>
+      {%- elsif request.design_mode -%}
+        <p>{{ 'featurium.services.add_content' | t }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "t:featurium.services.page.section",
+  "tag": "section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:featurium.services.page.discreet-shipping"
+    },
+    {
+      "type": "richtext",
+      "id": "packaging",
+      "label": "t:featurium.services.page.packaging"
+    },
+    {
+      "type": "richtext",
+      "id": "parcel_label",
+      "label": "t:featurium.services.page.parcel_label"
+    },
+    {
+      "type": "header",
+      "content": "t:featurium.services.page.worldwide-shipping"
+    },
+    {
+      "type": "richtext",
+      "id": "destinations",
+      "label": "t:featurium.services.page.destinations"
+    },
+    {
+      "type": "richtext",
+      "id": "fees_and_times",
+      "label": "t:featurium.services.page.fees_and_times"
+    },
+    {
+      "type": "richtext",
+      "id": "tracking",
+      "label": "t:featurium.services.page.tracking"
+    },
+    {
+      "type": "header",
+      "content": "t:featurium.services.page.fit-guide"
+    },
+    {
+      "type": "richtext",
+      "id": "fit_options",
+      "label": "t:featurium.services.page.fit_options"
+    },
+    {
+      "type": "richtext",
+      "id": "measurements",
+      "label": "t:featurium.services.page.measurements"
+    },
+    {
+      "type": "richtext",
+      "id": "size_charts",
+      "label": "t:featurium.services.page.size_charts"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:featurium.services.page.section"
+    }
+  ]
+}
+{% endschema %}

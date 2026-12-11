@@ -1,0 +1,301 @@
+{%- liquid
+  assign quick_add = section.settings.quick_add | default: 'none'
+  assign card_image_ratio = section.settings.image_ratio
+  assign card_image_shape = section.settings.image_shape
+  assign card_secondary_image = section.settings.show_secondary_image
+  assign card_show_vendor = section.settings.show_vendor
+  assign card_show_rating = section.settings.show_rating
+  if home_collection == 'arrivals'
+    assign quick_add = 'none'
+    assign card_image_ratio = 'portrait'
+    assign card_image_shape = 'default'
+    assign card_secondary_image = false
+    assign card_show_vendor = false
+    assign card_show_rating = false
+  endif
+-%}
+{%- liquid
+  assign selected_collection = section.settings.collection
+  assign section_title = section.settings.title
+  assign fallback_spotlight = false
+  if home_collection == 'arrivals'
+    assign selected_collection = collections['new-arrivals']
+    if selected_collection.all_products_count == blank or selected_collection.all_products_count == 0
+      assign selected_collection = collections.all
+    endif
+    if section_title == blank
+      assign section_title = 'featurium.home.arrivals' | t
+    endif
+  elsif home_collection == 'spotlight'
+    assign selected_collection = collections.featured
+    if selected_collection.all_products_count == blank or selected_collection.all_products_count == 0
+      assign published_collections = collections | sort: 'published_at' | reverse
+      assign selected_collection = nil
+      for candidate in published_collections
+        if candidate.handle != 'all' and candidate.handle != 'new-arrivals' and candidate.handle != 'frontpage' and candidate.all_products_count > 0
+          assign selected_collection = candidate
+          break
+        endif
+      endfor
+    endif
+    if selected_collection == blank
+      assign selected_collection = collections.all
+      assign fallback_spotlight = true
+    endif
+    if section_title == blank
+      if fallback_spotlight
+        assign section_title = 'featurium.home.spotlight_products' | t
+      else
+        assign section_title = 'featurium.home.spotlight' | t
+      endif
+    endif
+  endif
+
+  assign products_to_display = selected_collection.all_products_count | default: 0 | at_most: section.settings.products_to_show
+  assign collection_url = selected_collection.url
+  assign collection_title = selected_collection.title
+  if home_collection == 'arrivals'
+    assign collection_url = collection_url | default: routes.all_products_collection_url | append: '?sort_by=created-descending'
+    assign collection_title = 'featurium.home.arrivals' | t
+  endif
+
+  assign products = selected_collection.products
+  if home_collection == 'arrivals'
+    assign products = products | sort: 'created_at' | reverse
+  endif
+
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign columns_desktop_int = section.settings.columns_desktop | plus: 0
+  assign show_mobile_slider = false
+  if section.settings.swipe_on_mobile and products_to_display > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+
+  assign max_columns_to_show = columns_mobile_int
+  if columns_desktop_int > columns_mobile_int
+    assign max_columns_to_show = columns_desktop_int
+  endif
+
+  assign show_desktop_slider = false
+  if section.settings.enable_desktop_slider and products_to_display > section.settings.columns_desktop
+    assign show_desktop_slider = true
+  endif
+-%}
+
+{%- if home_collection == 'standard' or home_collection == blank or products_to_display > 0 or request.design_mode -%}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+
+{% if card_image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- unless quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+{%- if quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="color-{{ section.settings.color_scheme }} isolate gradient">
+  <div
+    class="collection{% if quick_add == 'bulk' %} collection-quick-add-bulk{% endif %} section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% endif %}"
+    id="collection-{{ section.id }}"
+    data-id="{{ section.id }}"
+  >
+    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
+      {%- if section_title != blank -%}
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          {{ section_title }}
+        </h2>
+        {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
+      {%- endif -%}
+      {%- assign description = section.settings.description -%}
+      {%- if section.settings.show_description and selected_collection.description != blank -%}
+        {%- assign description = selected_collection.description -%}
+      {%- elsif home_collection == 'spotlight' -%}
+        {%- assign description = description | default: selected_collection.description -%}
+      {%- endif -%}
+      {%- if description != blank -%}
+        <div class="collection__description {{ section.settings.description_style }} rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          {{ description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if home_collection == 'spotlight' -%}
+      {%- assign spotlight_image = section.settings.spotlight_image | default: selected_collection.image -%}
+      {%- if spotlight_image != blank -%}
+        <div class="featurium-spotlight page-width">
+          {{
+            spotlight_image
+            | image_url: width: 2200
+            | image_tag: widths: '480, 750, 1100, 1500, 1800, 2200', sizes: '100vw', loading: 'lazy', class: 'featurium-spotlight__image'
+          }}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if products_to_display > 0 or home_collection == 'standard' or home_collection == blank -%}
+    <slider-component class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}{% if show_mobile_slider == false %} page-width{% endif %}{% if show_desktop_slider == false and section.settings.full_width == false %} page-width-desktop{% endif %}{% if show_desktop_slider %} slider-component-desktop{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      <ul
+        id="Slider-{{ section.id }}"
+        {% if home_collection == 'arrivals' and selected_collection.all_products_count > 50 %}
+          data-arrivals-feed="{{ collection_url | append: '&section_id=featurium-arrivals-feed' | escape }}"
+          data-arrivals-limit="{{ section.settings.products_to_show }}"
+          data-arrivals-section="{{ section.id }}"
+        {% endif %}
+        data-id="{{ section.id }}"
+        class="grid product-grid contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %} grid--{{ section.settings.columns_desktop }}-col-desktop{% if selected_collection == blank %} grid--2-col-tablet-down{% else %} grid--{{ section.settings.columns_mobile }}-col-tablet-down{% endif %}{% if show_mobile_slider or show_desktop_slider %} slider{% if show_desktop_slider %} slider--desktop{% endif %}{% if show_mobile_slider %} slider--tablet grid--peek{% endif %}{% endif %}"
+        role="list"
+        aria-label="{{ 'general.slider.name' | t }}"
+      >
+        {% assign skip_card_product_styles = false %}
+
+        {%- if products_to_display > 0 -%}
+          {%- liquid
+            assign lazy_load = false
+            if home_collection == 'arrivals' or home_collection == 'spotlight'
+              assign lazy_load = true
+            endif
+          -%}
+          {%- for product in products limit: section.settings.products_to_show -%}
+              {% if lazy_load == false and forloop.index > max_columns_to_show %}
+                {% assign lazy_load = true %}
+              {% endif %}
+              <li
+                id="Slide-{{ section.id }}-{{ forloop.index }}"
+                class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: {{ forloop.index }};"
+                {% endif %}
+              >
+                {% render 'card-product',
+                  card_product: product,
+                  media_aspect_ratio: card_image_ratio,
+                  image_shape: card_image_shape,
+                  lazy_load: lazy_load,
+                  show_secondary_image: card_secondary_image,
+                  show_vendor: card_show_vendor,
+                  show_rating: card_show_rating,
+                  skip_styles: skip_card_product_styles,
+                  section_id: section.id,
+                  quick_add: quick_add,
+                  product_view_context: 'collection'
+                %}
+              </li>
+              {%- assign skip_card_product_styles = true -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..section.settings.columns_desktop) -%}
+            <li
+              class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {% if settings.animations_reveal_on_scroll %}
+                data-cascade
+                style="--animation-order: {{ forloop.index }};"
+              {% endif %}
+            >
+              {% liquid
+                assign ridx = forloop.rindex
+                case ridx
+                  when 5
+                    assign ridx = 1
+                  when 6
+                    assign ridx = 2
+                endcase
+              %}
+              {%- assign placeholder_image = 'product-apparel-' | append: ridx -%}
+              {% render 'card-product',
+                show_vendor: card_show_vendor,
+                media_aspect_ratio: card_image_ratio,
+                image_shape: card_image_shape,
+                lazy_load: false,
+                placeholder_image: placeholder_image
+              %}
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      {%- if show_mobile_slider or show_desktop_slider -%}
+        <div class="slider-buttons">
+          <button
+            type="button"
+            class="slider-button slider-button--prev"
+            name="previous"
+            aria-label="{{ 'general.slider.previous_slide' | t }}"
+            aria-controls="Slider-{{ section.id }}"
+          >
+            <span class="svg-wrapper">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </button>
+          <div class="slider-counter caption">
+            <span class="slider-counter--current">1</span>
+            <span aria-hidden="true"> / </span>
+            <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+            <span class="slider-counter--total">{{ products_to_display }}</span>
+          </div>
+          <button
+            type="button"
+            class="slider-button slider-button--next"
+            name="next"
+            aria-label="{{ 'general.slider.next_slide' | t }}"
+            aria-controls="Slider-{{ section.id }}"
+          >
+            <span class="svg-wrapper">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </button>
+        </div>
+      {%- endif -%}
+    </slider-component>
+    {%- elsif request.design_mode -%}
+      <p class="page-width">{{ 'featurium.home.no_products' | t }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.show_view_all and selected_collection.all_products_count > products_to_display -%}
+      <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <a
+          href="{{ collection_url | escape }}"
+          class="{% if section.settings.view_all_style == 'link' %}link underlined-link{% elsif section.settings.view_all_style == 'solid' %}button{% else %}button button--secondary{% endif %}"
+          aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: collection_title | escape }}"
+        >
+          {{ 'sections.featured_collection.view_all' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+    {% if card_image_shape == 'arch' %}
+      {{ 'mask-arch.svg' | inline_asset_content }}
+    {%- endif -%}
+  </div>
+</div>
+
+{%- endif -%}
+

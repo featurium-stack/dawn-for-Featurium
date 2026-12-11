@@ -538,7 +538,7 @@
       "catalog": "All products",
       "mens": "Men’s fit",
       "collaborations": "Collaborations",
-      "journal": "Journal",
+      "journal": "Latest news",
       "about": "About",
       "categories": "Categories",
       "materials": "Materials",
@@ -565,11 +565,25 @@
       "choose_media": "Select a hero image or video.",
       "arrivals": "New this week",
       "spotlight": "Featured collection",
-      "journal": "Journal",
+      "journal": "Latest news",
       "services": "Customer services",
-      "discreet": "Discreet shipping",
-      "global_delivery": "Worldwide shipping",
-      "fit_guide": "Fit guide"
+      "spotlight_products": "Featured products",
+      "no_products": "Published products will appear here automatically when available.",
+      "no_articles": "The latest published blog posts will appear here automatically."
+    },
+    "services": {
+      "discreet-shipping": "Discreet shipping",
+      "worldwide-shipping": "Worldwide shipping",
+      "fit-guide": "Fit guide",
+      "packaging": "Packaging",
+      "parcel_label": "Shipping label details",
+      "destinations": "Shipping destinations",
+      "fees_and_times": "Rates and delivery times",
+      "tracking": "Order tracking",
+      "fit_options": "Fit options",
+      "measurements": "How to measure",
+      "size_charts": "Size charts",
+      "add_content": "Add this text in the theme editor."
     }
   }
 }
