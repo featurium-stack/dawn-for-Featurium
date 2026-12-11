@@ -3480,9 +3480,6 @@
       "douyin_url": {
         "label": "抖音链接"
       },
-      "xiaohongshu_url": {
-        "label": "小红书链接"
-      },
       "bilibili_url": {
         "label": "哔哩哔哩链接"
       },

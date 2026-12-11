@@ -30,6 +30,9 @@
 <footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
   {%- liquid
     assign service_article = section.settings.service_article
+    if service_article == blank
+      assign service_article = articles['新闻/服务承诺-保密发货-全球配送-版型指南']
+    endif
     assign service_page = pages['service-guide']
     unless service_page.template_suffix == 'service-guide'
       assign service_page = nil
@@ -45,7 +48,7 @@
     endif
 
     assign support_links = 'size_fit,care,discreet_shipping,shipping,returns,faq,contact,channels' | split: ','
-    assign featurium_social_platforms = 'bilibili,weibo,x,douyin,xiaohongshu' | split: ','
+    assign featurium_social_platforms = 'bilibili,weibo,x,douyin' | split: ','
     assign has_featurium_social = false
     for platform in featurium_social_platforms
       assign setting_id = platform | append: '_url'
@@ -318,7 +321,7 @@
                         {%- assign label = 'featurium.footer.' | append: platform -%}
                         <li class="list-social__item">
                           <a href="{{ url | escape }}" class="link list-social__link">
-                            {%- if platform == 'douyin' or platform == 'xiaohongshu' -%}
+                            {%- if platform == 'douyin' -%}
                               {{ label | t }}
                             {%- else -%}
                               {%- assign icon = 'icon-' | append: platform | append: '.svg' -%}
@@ -636,11 +639,6 @@
       "type": "url",
       "id": "douyin_url",
       "label": "t:featurium.footer.douyin_url.label"
-    },
-    {
-      "type": "url",
-      "id": "xiaohongshu_url",
-      "label": "t:featurium.footer.xiaohongshu_url.label"
     },
     {
       "type": "checkbox",
