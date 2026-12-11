@@ -10,6 +10,8 @@
   @param {boolean} [show_author] - Whether to show the article author. Defaults to `false`.
   @param {boolean} [show_excerpt] - Whether to show an article excerpt and comment metadata. Defaults to `false`.
   @param {boolean} [show_badge] - Whether to show the blog badge. Defaults to `false`.
+  @param {string} [image_sizes] - Responsive widths for the article image. Uses Dawn's default widths when omitted.
+  @param {boolean} [full_title] - Whether to show the full title. Defaults to `false`.
   @param {boolean} [lazy_load] - Whether to lazy-load the article image. Defaults to `true`.
   @param {object} [section] - The current section context, supplied implicitly when rendered from a section and used for adaptive media height.
 
@@ -20,6 +22,10 @@
 {%- if article and article != empty -%}
   {%- liquid
     assign ratio = 1
+    assign card_title = article.title
+    unless full_title
+      assign card_title = card_title | truncate: 50
+    endunless
     if media_aspect_ratio != null
       assign ratio = media_aspect_ratio
     endif
@@ -61,7 +67,7 @@
                   {{ article.image.src | image_url }} {{ article.image.src.width }}w
                 "
                 src="{{ article.image.src | image_url: width: 533 }}"
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                sizes="{% if image_sizes != blank %}{{ image_sizes | strip | escape }}{% else %}(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2){% endif %}"
                 alt="{{ article.image.src.alt | escape }}"
                 class="motion-reduce"
                 {% unless lazy_load == false %}
@@ -78,7 +84,7 @@
           <div class="card__information">
             <h3 class="card__heading{% if show_excerpt %} h2{% endif %}">
               <a href="{{ article.url }}" class="full-unstyled-link">
-                {{ article.title | truncate: 50 | escape }}
+                {{ card_title | escape }}
               </a>
             </h3>
             <div class="article-card__info caption-with-letter-spacing h5">
@@ -117,7 +123,7 @@
         <div class="card__information">
           <h3 class="card__heading{% if show_excerpt %} h2{% endif %}">
             <a href="{{ article.url }}" class="full-unstyled-link">
-              {{ article.title | truncate: 50 | escape }}
+              {{ card_title | escape }}
             </a>
           </h3>
           <div class="article-card__info caption-with-letter-spacing h5">

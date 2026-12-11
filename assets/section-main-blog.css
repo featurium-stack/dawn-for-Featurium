@@ -59,3 +59,124 @@
     padding-bottom: 82.5rem;
   }
 }
+
+.featurium-blog-filters {
+  margin-block: 1.5rem clamp(2rem, 4vw, 4rem);
+  border-block: 1px solid rgba(var(--color-foreground), 0.17);
+}
+
+.featurium-blog-filters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem clamp(0.9rem, 2.5vw, 2.8rem);
+  margin: 0;
+}
+
+.featurium-blog-filters li {
+  min-width: 0;
+}
+
+.featurium-blog-filters :is(a, span) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding-block: 0.55rem;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.featurium-blog-filters a {
+  text-decoration: none;
+}
+
+.featurium-blog-filters a:hover,
+.featurium-blog-filters [aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.featurium-blog-filters [aria-disabled='true'] {
+  opacity: 0.6;
+}
+
+.blog-articles--magazine {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(2rem, 4vw, 4.5rem);
+}
+
+.featurium-blog-lead,
+.featurium-blog-empty {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.featurium-blog-lead__link {
+  display: block;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.17);
+}
+
+.featurium-blog-lead__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.featurium-blog-lead__media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featurium-blog-lead__text {
+  max-width: 77rem;
+  padding-block: clamp(1.4rem, 3vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.featurium-blog-lead__text h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 4.8rem);
+}
+
+.featurium-blog-lead__link:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.featurium-blog-lead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+  margin: 0.8rem 0 0;
+  font-size: 1.3rem;
+}
+
+.featurium-blog-lead__excerpt {
+  margin: 1rem 0 0;
+}
+
+.blog-articles--magazine .blog-articles__article,
+.blog-articles--magazine .card__information {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.blog-articles--magazine .card__heading {
+  font-size: clamp(1.8rem, 2vw, 2.5rem);
+}
+
+@media screen and (min-width: 750px) {
+  .blog-articles--magazine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featurium-blog-lead__media {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .blog-articles--magazine {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

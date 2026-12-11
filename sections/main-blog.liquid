@@ -16,14 +16,41 @@
   }
 {%- endstyle -%}
 
+{%- assign magazine_layout = false -%}
+{%- if section.settings.layout == 'magazine' -%}
+  {%- assign magazine_layout = true -%}
+{%- endif -%}
+{%- capture magazine_image_sizes -%}
+  (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 140 | divided_by: 3 }}px, (min-width: 990px) calc((100vw - 140px) / 3), (min-width: 750px) calc((100vw - 120px) / 2), calc(100vw - 30px)
+{%- endcapture -%}
+
 {%- paginate blog.articles by 6 -%}
   <div class="main-blog page-width section-{{ section.id }}-padding">
     <h1 class="title--primary{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
       {{ blog.title | escape }}
     </h1>
+    {% render 'featurium-english-subtitle', subtitle: section.settings.english_subtitle %}
 
-    <div class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}">
+    {%- if section.settings.show_tag_filters -%}
+      {% render 'featurium-blog-filters', blog: blog, active_tags: current_tags %}
+    {%- endif -%}
+
+    <div class="blog-articles{% if magazine_layout %} blog-articles--magazine{% elsif section.settings.layout == 'collage' %} blog-articles--collage{% endif %}">
       {%- for article in blog.articles -%}
+        {%- if magazine_layout and paginate.current_page == 1 and forloop.first -%}
+          {% render 'featurium-blog-lead', article: article, show_image: section.settings.show_image, show_date: section.settings.show_date, show_author: section.settings.show_author %}
+          {%- continue -%}
+        {%- endif -%}
+        {%- liquid
+          assign image_height = section.settings.image_height
+          assign ratio = article.image.aspect_ratio
+          assign image_sizes = nil
+          if magazine_layout
+            assign image_height = 'adapt'
+            assign ratio = 1.6
+            assign image_sizes = magazine_image_sizes
+          endif
+        -%}
         <div
           class="blog-articles__article article{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {% if settings.animations_reveal_on_scroll %}
@@ -33,14 +60,24 @@
         >
           {%- render 'article-card',
             article: article,
-            media_height: section.settings.image_height,
-            media_aspect_ratio: article.image.aspect_ratio,
+            media_height: image_height,
+            media_aspect_ratio: ratio,
+            image_sizes: image_sizes,
+            full_title: magazine_layout,
             show_image: section.settings.show_image,
             show_date: section.settings.show_date,
             show_author: section.settings.show_author,
             show_excerpt: true
           -%}
         </div>
+      {%- else -%}
+        <p class="featurium-blog-empty">
+          {%- if current_tags != blank -%}
+            {{ 'featurium.blog.empty_tag' | t }}
+          {%- else -%}
+            {{ 'featurium.blog.empty' | t }}
+          {%- endif -%}
+        </p>
       {%- endfor -%}
     </div>
 
@@ -61,6 +98,10 @@
       "id": "layout",
       "options": [
         {
+          "value": "magazine",
+          "label": "t:featurium.blog.settings.magazine"
+        },
+        {
           "value": "grid",
           "label": "t:sections.main-blog.settings.layout.options__1.label"
         },
@@ -69,8 +110,19 @@
           "label": "t:sections.main-blog.settings.layout.options__2.label"
         }
       ],
-      "default": "collage",
+      "default": "magazine",
       "label": "t:sections.main-blog.settings.layout.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tag_filters",
+      "default": true,
+      "label": "t:featurium.blog.settings.show_tag_filters"
+    },
+    {
+      "type": "text",
+      "id": "english_subtitle",
+      "label": "t:featurium.home.settings.english_subtitle.label"
     },
     {
       "type": "checkbox",
@@ -100,7 +152,8 @@
         }
       ],
       "default": "medium",
-      "label": "t:sections.main-blog.settings.image_height.label"
+      "label": "t:sections.main-blog.settings.image_height.label",
+      "visible_if": "{{ section.settings.layout != 'magazine' }}"
     },
     {
       "type": "checkbox",
@@ -137,6 +190,17 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    }
+  ],
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "blog"
+    ]
+  },
+  "presets": [
+    {
+      "name": "t:sections.main-blog.name"
     }
   ]
 }

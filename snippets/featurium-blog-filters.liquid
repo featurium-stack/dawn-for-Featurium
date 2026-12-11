@@ -1,0 +1,38 @@
+{%- liquid
+  assign filter_handles = 'news,collab,styling,material' | split: ','
+  assign active_handle = nil
+  if active_tags.size == 1
+    assign active_handle = active_tags.first | handleize
+  endif
+-%}
+<nav class="featurium-blog-filters" aria-label="{{ 'featurium.blog.filter_label' | t | escape }}">
+  <ul class="list-unstyled" role="list">
+    <li>
+      <a href="{{ blog.url | escape }}"{% if active_tags == blank %} aria-current="page"{% endif %}>
+        {{- 'featurium.blog.all' | t -}}
+      </a>
+    </li>
+    {%- for handle in filter_handles -%}
+      {%- liquid
+        assign label_key = 'featurium.blog.tags.' | append: handle
+        assign tag_exists = false
+        for tag in blog.all_tags
+          assign tag_handle = tag | handleize
+          if tag_handle == handle
+            assign tag_exists = true
+            break
+          endif
+        endfor
+      -%}
+      <li>
+        {%- if tag_exists or active_handle == handle -%}
+          <a href="{{ blog.url | append: '/tagged/' | append: handle | escape }}"{% if active_handle == handle %} aria-current="page"{% endif %}>
+            {{- label_key | t -}}
+          </a>
+        {%- else -%}
+          <span aria-disabled="true">{{ label_key | t }}</span>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

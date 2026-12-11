@@ -606,6 +606,20 @@
       "same_series": "More from this series",
       "reviews": "Reviews",
       "reviews_placeholder": "Add your product reviews app block here."
+    },
+    "blog": {
+      "all": "All",
+      "filter_label": "Filter posts by tag",
+      "tags": {
+        "news": "News",
+        "collab": "Collab",
+        "styling": "Styling",
+        "material": "Material"
+      },
+      "empty": "No articles have been published yet.",
+      "empty_tag": "No published articles have this tag.",
+      "related_products": "Related products",
+      "no_related_products": "Choose products in this blog post’s related products metafield."
     }
   }
 }

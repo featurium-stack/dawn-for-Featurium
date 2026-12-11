@@ -1,0 +1,35 @@
+{%- assign related_products = article.metafields.custom.related_products.value -%}
+{%- capture cards -%}
+  {%- assign skip_card_styles = false -%}
+  {%- for related_product in related_products limit: block.settings.products_to_show -%}
+    {%- if related_product == blank -%}{%- continue -%}{%- endif -%}
+    <li class="grid__item">
+      {% render 'card-product',
+        card_product: related_product,
+        media_aspect_ratio: 'portrait',
+        show_brand_details: true,
+        lazy_load: true,
+        skip_styles: skip_card_styles,
+        section_id: section.id,
+        product_view_context: 'recommendation'
+      %}
+    </li>
+    {%- assign skip_card_styles = true -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if cards != blank or request.design_mode -%}
+  {%- assign default_heading = 'featurium.blog.related_products' | t -%}
+  {% if cards != blank %}
+    {{ 'component-card.css' | asset_url | stylesheet_tag }}
+    {{ 'component-price.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+  <section class="article-template__products page-width" {{ block.shopify_attributes }}>
+    <h2>{{ block.settings.heading | default: default_heading }}</h2>
+    {% render 'featurium-english-subtitle', subtitle: block.settings.english_subtitle %}
+    {%- if cards != blank -%}
+      <ul class="grid product-grid grid--2-col-tablet-down grid--4-col-desktop" role="list">{{ cards }}</ul>
+    {%- else -%}
+      <p>{{ 'featurium.blog.no_related_products' | t }}</p>
+    {%- endif -%}
+  </section>
+{%- endif -%}

@@ -10,7 +10,7 @@
       {%- when 'featured_image' -%}
         {%- if article.image -%}
           <div
-            class="article-template__hero-container{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+            class="article-template__hero-container{% if block.settings.image_height == 'wide' %} article-template__hero-container--wide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
             {{ block.shopify_attributes }}
           >
             <div
@@ -29,7 +29,7 @@
                   {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
                   {{ article.image | image_url }} {{ article.image.width }}w
                 "
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 10rem), 100vw"
+                sizes="{% if block.settings.image_height == 'wide' %}(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 80 }}px, calc(100vw - 8vw){% else %}(min-width: 1300px) 1300px, 100vw{% endif %}"
                 src="{{ article.image | image_url: width: 1100 }}"
                 loading="eager"
                 fetchpriority="high"
@@ -43,14 +43,13 @@
 
       {%- when 'title' -%}
         <header
-          class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          class="article-template__reading-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
           {{ block.shopify_attributes }}
         >
-          <h1
-            class="article-template__title"
-          >
+          <h1 class="article-template__title">
             {{ article.title | escape }}
           </h1>
+          {% render 'featurium-english-subtitle', subtitle: article.metafields.custom.english_subtitle.value %}
           {%- if block.settings.blog_show_date -%}
             <span class="circle-divider caption-with-letter-spacing">
               {{- article.published_at | time_tag: format: 'date' -}}
@@ -65,15 +64,17 @@
 
       {%- when 'content' -%}
         <div
-          class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          class="article-template__content article-template__reading-width rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {{ block.shopify_attributes }}
         >
           {{ article.content }}
         </div>
 
+      {%- when 'related_products' -%}
+        {% render 'featurium-article-products', article: article, block: block %}
       {%- when 'share' -%}
         <div
-          class="article-template__social-sharing page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          class="article-template__social-sharing article-template__reading-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {{ block.shopify_attributes }}
         >
           {% assign share_url = request.origin | append: article.url %}
@@ -311,6 +312,10 @@
           "id": "image_height",
           "options": [
             {
+              "value": "wide",
+              "label": "t:featurium.blog.settings.wide_cover"
+            },
+            {
               "value": "adapt",
               "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__1.label"
             },
@@ -327,7 +332,7 @@
               "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__4.label"
             }
           ],
-          "default": "adapt",
+          "default": "wide",
           "label": "t:sections.main-article.blocks.featured_image.settings.image_height.label"
         }
       ]
@@ -366,6 +371,36 @@
           "id": "share_label",
           "label": "t:sections.main-article.blocks.share.settings.text.label",
           "default": "t:sections.main-article.blocks.share.settings.text.default"
+        }
+      ]
+    },
+    {
+      "type": "related_products",
+      "name": "t:featurium.blog.settings.related_products",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "t:featurium.blog.settings.products_heading"
+        },
+        {
+          "type": "text",
+          "id": "english_subtitle",
+          "label": "t:featurium.home.settings.english_subtitle.label"
+        },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "min": 1,
+          "max": 8,
+          "step": 1,
+          "default": 4,
+          "label": "t:featurium.product.settings.products_to_show"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:featurium.blog.settings.related_products_info"
         }
       ]
     }

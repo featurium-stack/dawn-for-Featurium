@@ -606,6 +606,20 @@
       "same_series": "同系列商品",
       "reviews": "评价",
       "reviews_placeholder": "在此添加你的商品评价应用区块。"
+    },
+    "blog": {
+      "all": "全部",
+      "filter_label": "按博客标签筛选",
+      "tags": {
+        "news": "新闻",
+        "collab": "联名",
+        "styling": "穿搭",
+        "material": "材料"
+      },
+      "empty": "暂未发布文章。",
+      "empty_tag": "此标签下暂无已发布文章。",
+      "related_products": "相关商品",
+      "no_related_products": "在这篇博客文章的相关商品元字段中选择商品。"
     }
   }
 }

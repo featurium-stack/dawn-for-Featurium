@@ -3621,6 +3621,16 @@
       "show_brand_details": "Show series code, material, and fit",
       "desktop_columns_info": "The collection grid displays 3 or 4 columns on desktop.",
       "filters_info": "Enable category, material, fit, color, size, and stock filters in Shopify Search & Discovery."
+    },
+    "blog": {
+      "settings": {
+        "magazine": "Magazine (lead story)",
+        "show_tag_filters": "Show blog tag filters",
+        "wide_cover": "Wide cover image",
+        "related_products": "Related products after the article",
+        "products_heading": "Related products heading",
+        "related_products_info": "Uses the current blog post’s custom.related_products product list metafield."
+      }
     }
   }
 }

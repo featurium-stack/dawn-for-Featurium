@@ -3621,6 +3621,16 @@
       "show_brand_details": "显示款号、材料和版型",
       "desktop_columns_info": "商品列表在电脑上显示 3 或 4 列。",
       "filters_info": "请在 Shopify Search & Discovery 的筛选条件中启用品类、材料、版型、颜色、尺码及库存相关筛选。"
+    },
+    "blog": {
+      "settings": {
+        "magazine": "杂志式（首篇大图）",
+        "show_tag_filters": "显示博客标签筛选",
+        "wide_cover": "宽幅题图",
+        "related_products": "文末相关商品",
+        "products_heading": "相关商品标题",
+        "related_products_info": "从当前文章的 custom.related_products 商品列表元字段读取。"
+      }
     }
   }
 }
