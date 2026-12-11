@@ -3474,6 +3474,12 @@
       "channels_url": {
         "label": "官方渠道链接"
       },
+      "service_article": {
+        "label": "服务承诺博客文章"
+      },
+      "douyin_url": {
+        "label": "抖音链接"
+      },
       "bilibili_url": {
         "label": "哔哩哔哩链接"
       },

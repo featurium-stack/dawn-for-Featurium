@@ -3474,6 +3474,12 @@
       "channels_url": {
         "label": "Official channels link"
       },
+      "service_article": {
+        "label": "Service commitments article"
+      },
+      "douyin_url": {
+        "label": "Douyin link"
+      },
       "bilibili_url": {
         "label": "Bilibili link"
       },
