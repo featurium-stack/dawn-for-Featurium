@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "general": {
     "password_page": {
@@ -530,6 +539,81 @@
       "send_on_label": "送信日 (任意)",
       "expanded": "ギフトカードカードの受取人フォームを展開しました",
       "collapsed": "ギフトカードカードの受取人フォームを折りたたみました"
+    }
+  },
+  "featurium": {
+    "navigation": {
+      "new": "新品",
+      "catalog": "すべての商品",
+      "mens": "メンズモデル",
+      "collaborations": "コラボ",
+      "journal": "最新ニュース",
+      "about": "について",
+      "categories": "カテゴリー",
+      "materials": "材料",
+      "series": "シリーズ",
+      "view_all": "すべての商品を見る"
+    },
+    "footer": {
+      "size_fit": "サイズ＆フィットガイド",
+      "care": "素材とお手入れ",
+      "discreet_shipping": "プライバシー発送",
+      "shipping": "配送説明",
+      "returns": "返品・交換ポリシー",
+      "faq": "よくあるご質問",
+      "contact": "お問い合わせ",
+      "channels": "公式チャネル",
+      "bilibili": "ビリビリ",
+      "weibo": "Weibo",
+      "newsletter": "メール購読"
+    },
+    "home": {
+      "slogan": "サイバーパンク風美学衣装",
+      "shop": "すべての商品を見る",
+      "choose_media": "メインビジュアルとなる画像または動画を1つ選択してください。",
+      "arrivals": "今週の新着",
+      "spotlight": "現在の注力シリーズ",
+      "journal": "最新ニュース",
+      "services": "サービスへの取り組み",
+      "spotlight_products": "おすすめ商品",
+      "no_products": "ストアにソースルールに準拠した公開商品がある場合、ここに自動的に表示されます。",
+      "no_articles": "ブログ記事を公開すると、ここに最新情報が自動的に表示されます。"
+    },
+    "services": {
+      "discreet-shipping": "プライバシー発送",
+      "worldwide-shipping": "世界配送",
+      "fit-guide": "型番ガイド",
+      "packaging": "外装",
+      "parcel_label": "配送ラベル情報",
+      "destinations": "配送エリア",
+      "fees_and_times": "送料と配送日数",
+      "tracking": "注文追跡",
+      "fit_options": "型番選択",
+      "measurements": "採寸方法",
+      "size_charts": "サイズ表",
+      "add_content": "テーマエディターで本文を追加できます。"
+    },
+    "product": {
+      "series_code": "品番",
+      "material": "材料バージョン",
+      "fit": "型番",
+      "lead_time": "発送状況",
+      "discreet": "プライバシー発送に対応",
+      "size_guide": "サイズガイド",
+      "view_fit_guide": "汎用版型ガイドを見る",
+      "details": "詳細",
+      "included": "セット内容",
+      "care": "成分とケア",
+      "composition": "成分",
+      "care_instructions": "お手入れ方法",
+      "delivery": "配送と返品・交換",
+      "model": "モデル情報",
+      "collaborator": "コラボイラストレーター",
+      "view_collaboration": "コラボレーションシリーズを見る",
+      "pairings": "コーディネートおすすめ",
+      "same_series": "同シリーズ商品",
+      "reviews": "評価",
+      "reviews_placeholder": "ここに商品のレビューアプリのブロックを追加してください。"
     }
   }
 }
