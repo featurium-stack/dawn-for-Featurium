@@ -614,6 +614,29 @@
       "same_series": "同シリーズ商品",
       "reviews": "評価",
       "reviews_placeholder": "ここに商品のレビューアプリのブロックを追加してください。"
+    },
+    "blog": {
+      "all": "すべて",
+      "filter_label": "ブログタグで絞り込む",
+      "tags": {
+        "news": "ニュース",
+        "collab": "コラボ",
+        "styling": "コーディネート",
+        "material": "材料"
+      },
+      "empty": "まだ記事は公開されていません。",
+      "empty_tag": "このタグにはまだ公開済みの記事はありません。",
+      "related_products": "関連商品",
+      "no_related_products": "このブログ記事の関連商品メタフィールドから商品を選択してください。"
+    },
+    "checkout": {
+      "not_found_description": "商品一覧に戻るか、お探しの商品を検索してください。",
+      "password_title": "まもなく公開",
+      "password_intro": "メールアドレスをご登録いただき、サイト開設のお知らせを受け取ってください。",
+      "shipping_reached": "カートの金額が送料無料の条件に達しました。",
+      "shipping_remaining": "追加で{{ amount }}購入すると送料無料になります。",
+      "shipping_progress": "送料無料の進捗状況",
+      "shipping_estimate": "現在の地域および割引後の小計に基づいた概算です。送料は決済時に確定します。"
     }
   }
 }
