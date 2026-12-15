@@ -29,12 +29,14 @@
 
 <footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
   {%- liquid
-    assign service_page = pages['service-guide']
-    if service_page.template_suffix == 'service-guide'
-      assign support_links = 'care,returns,faq,contact,channels' | split: ','
-    else
-      assign service_page = nil
+    assign service_article = section.settings.service_article
+    if service_article == blank
+      assign service_article = articles['新闻/服务承诺-保密发货-全球配送-版型指南']
     endif
+    assign service_page = pages['service-guide']
+    unless service_page.template_suffix == 'service-guide'
+      assign service_page = nil
+    endunless
     assign show_footer_newsletter = section.settings.newsletter_enable
     if request.page_type == 'index' and section.settings.footer_home_newsletter == false
       assign show_footer_newsletter = false
@@ -46,17 +48,22 @@
     endif
 
     assign support_links = 'size_fit,care,discreet_shipping,shipping,returns,faq,contact,channels' | split: ','
+    assign featurium_social_platforms = 'bilibili,weibo,x,douyin' | split: ','
     assign has_featurium_social = false
-    if section.settings.bilibili_url != blank or section.settings.weibo_url != blank or section.settings.x_url != blank
-      assign has_featurium_social = true
-      assign has_social_icons = true
-    endif
+    for platform in featurium_social_platforms
+      assign setting_id = platform | append: '_url'
+      if section.settings[setting_id] != blank
+        assign has_featurium_social = true
+        assign has_social_icons = true
+        break
+      endif
+    endfor
 
     if settings.brand_image == blank and settings.brand_headline == blank and settings.brand_description == blank
       assign brand_empty = true
     endif
 
-    if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and show_footer_newsletter == false and section.settings.enable_follow_on_shop == false and service_page == blank
+    if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and show_footer_newsletter == false and section.settings.enable_follow_on_shop == false and service_article == blank and service_page == blank
       assign only_empty_brand = true
     endif
   -%}
@@ -65,6 +72,7 @@
     or section.settings.show_social
     and has_social_icons == true
     or section.settings.enable_follow_on_shop
+    or service_article != blank
     or service_page != blank
   -%}
     {%- unless only_empty_brand -%}
@@ -296,37 +304,42 @@
             </div>
           {%- endif -%}
 
-          {%- if service_page != blank or section.settings.show_social and has_social_icons -%}
+          {%- if service_article != blank or service_page != blank or section.settings.show_social and has_social_icons -%}
             <div class="featurium-footer-links">
-              {%- if service_page != blank -%}
+              {%- if service_article != blank -%}
+                <a class="link link--text" href="{{ service_article.url | escape }}">{{ 'featurium.home.services' | t }}</a>
+              {%- elsif service_page != blank -%}
                 {% render 'featurium-service-links', service_url: service_page.url %}
               {%- endif -%}
-            {%- if section.settings.show_social and has_social_icons -%}
-              {%- if has_featurium_social -%}
-                <ul class="list-unstyled list-social footer__list-social" role="list">
-                  {%- assign platforms = 'bilibili,weibo,x' | split: ',' -%}
-                  {%- for platform in platforms -%}
-                    {%- assign setting_id = platform | append: '_url' -%}
-                    {%- assign url = section.settings[setting_id] -%}
-                    {%- if url != blank -%}
-                      {%- assign label = 'featurium.footer.' | append: platform -%}
-                      {%- assign icon = 'icon-' | append: platform | append: '.svg' -%}
-                      {%- if platform == 'x' -%}
-                        {%- assign icon = 'icon-twitter.svg' -%}
+              {%- if section.settings.show_social and has_social_icons -%}
+                {%- if has_featurium_social -%}
+                  <ul class="list-unstyled list-social footer__list-social" role="list">
+                    {%- for platform in featurium_social_platforms -%}
+                      {%- assign setting_id = platform | append: '_url' -%}
+                      {%- assign url = section.settings[setting_id] -%}
+                      {%- if url != blank -%}
+                        {%- assign label = 'featurium.footer.' | append: platform -%}
+                        <li class="list-social__item">
+                          <a href="{{ url | escape }}" class="link list-social__link">
+                            {%- if platform == 'douyin' -%}
+                              {{ label | t }}
+                            {%- else -%}
+                              {%- assign icon = 'icon-' | append: platform | append: '.svg' -%}
+                              {%- if platform == 'x' -%}
+                                {%- assign icon = 'icon-twitter.svg' -%}
+                              {%- endif -%}
+                              <span class="svg-wrapper" aria-hidden="true">{{ icon | inline_asset_content }}</span>
+                              <span class="visually-hidden">{{ label | t }}</span>
+                            {%- endif -%}
+                          </a>
+                        </li>
                       {%- endif -%}
-                      <li class="list-social__item">
-                        <a href="{{ url | escape }}" class="link list-social__link">
-                          <span class="svg-wrapper" aria-hidden="true">{{ icon | inline_asset_content }}</span>
-                          <span class="visually-hidden">{{ label | t }}</span>
-                        </a>
-                      </li>
-                    {%- endif -%}
-                  {%- endfor -%}
-                </ul>
-              {%- else -%}
-                {%- render 'social-icons', class: 'footer__list-social' -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- else -%}
+                  {%- render 'social-icons', class: 'footer__list-social' -%}
+                {%- endif -%}
               {%- endif -%}
-            {%- endif -%}
             </div>
           {%- endif -%}
         </div>
@@ -596,6 +609,11 @@
       "info": "t:sections.footer.settings.enable_follow_on_shop.info"
     },
     {
+      "type": "article",
+      "id": "service_article",
+      "label": "t:featurium.footer.service_article.label"
+    },
+    {
       "type": "checkbox",
       "id": "show_social",
       "default": true,
@@ -616,6 +634,11 @@
       "type": "url",
       "id": "x_url",
       "label": "t:featurium.footer.x_url.label"
+    },
+    {
+      "type": "url",
+      "id": "douyin_url",
+      "label": "t:featurium.footer.douyin_url.label"
     },
     {
       "type": "checkbox",
