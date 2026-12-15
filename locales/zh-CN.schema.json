@@ -3540,6 +3540,9 @@
         "journal": "最新消息"
       },
       "settings": {
+        "show_default_welcome": {
+          "label": "文字留空时显示当前语言的欢迎语"
+        },
         "hero_image": {
           "label": "主视觉图片"
         },

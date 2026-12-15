@@ -560,6 +560,8 @@
       "newsletter": "邮件订阅"
     },
     "home": {
+      "welcome": "欢迎来到 FEATURIUM 绯卡霖",
+      "collections": "全部系列",
       "slogan": "赛博风美学服装",
       "shop": "选购全部商品",
       "choose_media": "请选择一张主视觉图片或一段视频。",
@@ -586,6 +588,7 @@
       "add_content": "可在主题编辑器中添加正文。"
     },
     "product": {
+      "gallery_image": "{{ title }}，第 {{ position }} 张图片",
       "series_code": "款号",
       "material": "材料版本",
       "fit": "版型",

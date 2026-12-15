@@ -40,6 +40,11 @@
   elsif section.settings.media_size == 'small'
     assign media_width = 0.45
   endif
+
+  assign first_media_lazy = false
+  if section.index > 1
+    assign first_media_lazy = true
+  endif
 -%}
 
 <media-gallery
@@ -71,6 +76,7 @@
           {%- assign media_position = 1 -%}
           {% render 'product-thumbnail',
             media: featured_media,
+            product_title: product.title,
             media_count: media_count,
             position: media_position,
             desktop_layout: section.settings.gallery_layout,
@@ -81,7 +87,7 @@
             media_width: media_width,
             media_fit: section.settings.media_fit,
             constrain_to_viewport: section.settings.constrain_to_viewport,
-            lazy_load: false
+            lazy_load: first_media_lazy
           %}
         </li>
       {%- endif -%}
@@ -102,13 +108,14 @@
           >
             {%- liquid
               assign media_position = media_position | default: 0 | plus: 1
-              assign lazy_load = false
+              assign lazy_load = first_media_lazy
               if media_position > 1
                 assign lazy_load = true
               endif
             -%}
             {% render 'product-thumbnail',
               media: media,
+              product_title: product.title,
               media_count: media_count,
               position: media_position,
               desktop_layout: section.settings.gallery_layout,
@@ -245,7 +252,7 @@
                   sizes: sizes,
                   widths: '54, 74, 104, 162, 208, 324, 416',
                   id: thumbnail_id,
-                  alt: featured_media.alt
+                  alt: ''
                 | escape
               }}
             </button>
@@ -307,7 +314,7 @@
                     sizes: sizes,
                     widths: '54, 74, 104, 162, 208, 324, 416',
                     id: thumbnail_id,
-                    alt: media.alt
+                    alt: ''
                   | escape
                 }}
               </button>

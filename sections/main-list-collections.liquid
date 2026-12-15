@@ -3,7 +3,11 @@
 
 <div class="page-width">
   <h1 class="title title--primary inline-richtext{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ section.settings.title }}
+    {%- if section.settings.title == blank -%}
+      {{ 'featurium.home.collections' | t }}
+    {%- else -%}
+      {{ section.settings.title }}
+    {%- endif -%}
   </h1>
   {%- liquid
     case section.settings.sort
@@ -55,8 +59,7 @@
     {
       "type": "inline_richtext",
       "id": "title",
-      "label": "t:sections.main-list-collections.settings.title.label",
-      "default": "t:sections.main-list-collections.settings.title.default"
+      "label": "t:sections.main-list-collections.settings.title.label"
     },
     {
       "type": "select",

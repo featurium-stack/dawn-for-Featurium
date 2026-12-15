@@ -3,6 +3,7 @@
 
   @param {media} media - The product media to render.
   @param {number} media_count - The number of media items in the gallery.
+  @param {string} product_title - The localized product title used when image alt text is missing.
   @param {number} position - The media's one-based position, used in accessible labels.
   @param {string} desktop_layout - The desktop gallery layout: `stacked`, `columns`, `thumbnail`, or `thumbnail_slider`.
   @param {string} mobile_layout - The mobile thumbnail layout: `columns`, `show`, or `hide`.
@@ -16,14 +17,24 @@
   @param {object} [section] - The current product section context, supplied implicitly when rendered from that section and used for its image zoom setting.
 
   @example
-  {% render 'product-thumbnail', media: media, media_count: product.media.size, position: forloop.index, desktop_layout: 'stacked', mobile_layout: 'hide', loop: false, modal_id: section.id, xr_button: true, media_width: 0.55, media_fit: 'contain', constrain_to_viewport: true %}
+  {% render 'product-thumbnail', media: media, product_title: product.title, media_count: product.media.size, position: forloop.index, desktop_layout: 'stacked', mobile_layout: 'hide', loop: false, modal_id: section.id, xr_button: true, media_width: 0.55, media_fit: 'contain', constrain_to_viewport: true %}
 {%- enddoc -%}
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 
 {%- liquid
-  unless lazy_load == false
-    assign lazy = 'lazy'
-  endunless
+  assign image_loading = 'lazy'
+  assign image_priority = 'auto'
+  if lazy_load == false
+    assign image_loading = 'eager'
+    if section.index == 1 and media.media_type == 'image'
+      assign image_priority = 'high'
+    endif
+  endif
+
+  assign media_alt = media.alt | strip | default: media.preview_image.alt
+  if media_alt == blank and media.media_type == 'image'
+    assign media_alt = 'featurium.product.gallery_image' | t: title: product_title, position: media.position
+  endif
 
   assign desktop_columns = 1
   if desktop_layout == 'columns' and media_count > 1
@@ -87,7 +98,9 @@
         | image_url: width: 1946
         | image_tag:
           class: image_class,
-          loading: lazy,
+          loading: image_loading,
+          fetchpriority: image_priority,
+          alt: media_alt,
           sizes: sizes,
           widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
       }}
@@ -128,7 +141,8 @@
         media.preview_image
         | image_url: width: 1946
         | image_tag:
-          loading: lazy,
+          loading: image_loading,
+          alt: '',
           sizes: sizes,
           widths: '246, 493, 600, 713, 823, 990, 1100, 1206, 1346, 1426, 1646, 1946'
       }}

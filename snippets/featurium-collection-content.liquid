@@ -152,11 +152,12 @@
     {%- if home_collection == 'spotlight' -%}
       {%- assign spotlight_image = section.settings.spotlight_image | default: selected_collection.image -%}
       {%- if spotlight_image != blank -%}
+        {%- assign spotlight_alt = spotlight_image.alt | strip | default: selected_collection.title -%}
         <div class="featurium-spotlight page-width">
           {{
             spotlight_image
             | image_url: width: 2200
-            | image_tag: widths: '480, 750, 1100, 1500, 1800, 2200', sizes: '100vw', loading: 'lazy', class: 'featurium-spotlight__image'
+            | image_tag: widths: '480, 750, 1100, 1500, 1800, 2200', sizes: '100vw', loading: 'lazy', alt: spotlight_alt, class: 'featurium-spotlight__image'
           }}
         </div>
       {%- endif -%}

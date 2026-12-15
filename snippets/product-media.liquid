@@ -1,15 +1,20 @@
 {%- doc -%}
   Renders an image, video, external video, or 3D model in a product media modal.
 
+  @param {string} product_title - The localized product title used when image alt text is missing.
   @param {media} media - The product media to render.
   @param {boolean} [loop] - Whether videos should loop. Defaults to false.
   @param {boolean} [variant_image] - Whether the media is associated with a product variant. Defaults to false.
 
   @example
-  {% render 'product-media', media: media, loop: section.settings.enable_video_looping, variant_image: true %}
+  {% render 'product-media', media: media, product_title: product.title, loop: section.settings.enable_video_looping, variant_image: true %}
 {%- enddoc -%}
 
 {%- if media.media_type == 'image' -%}
+  {%- assign media_alt = media.alt | strip | default: media.preview_image.alt -%}
+  {%- if media_alt == blank -%}
+    {%- assign media_alt = 'featurium.product.gallery_image' | t: title: product_title, position: media.position -%}
+  {%- endif -%}
   <img
     class="global-media-settings global-media-settings--no-shadow{% if variant_image %} product__media-item--variant{% endif %}"
     srcset="
@@ -25,7 +30,7 @@
     "
     sizes="(min-width: 750px) calc(100vw - 22rem), 1100px"
     src="{{ media.preview_image | image_url: width: 1445 }}"
-    alt="{{ media.alt | escape }}"
+    alt="{{ media_alt | escape }}"
     loading="lazy"
     width="1100"
     height="{{ 1100 | divided_by: media.preview_image.aspect_ratio | ceil }}"
@@ -46,10 +51,15 @@
     >
   {%- endif -%}
 
-  <button id="Deferred-Poster-Modal-{{ media.id }}" class="deferred-media__poster" type="button">
+  <button
+    id="Deferred-Poster-Modal-{{ media.id }}"
+    class="deferred-media__poster"
+    type="button"
+    aria-label="{% if media.media_type == 'model' %}{{ 'products.product.media.play_model' | t }}{% else %}{{ 'products.product.media.play_video' | t }}{% endif %}"
+  >
     <span class="deferred-media__poster-button motion-reduce">
       {%- if media.media_type == 'model' -%}
-        <span class="svg-wrapper">{{ 'icon-3d-model' | inline_asset_content }}</span>
+        <span class="svg-wrapper">{{ 'icon-3d-model.svg' | inline_asset_content }}</span>
       {%- else -%}
         <span class="svg-wrapper">{{ 'icon-play.svg' | inline_asset_content }}</span>
       {%- endif -%}
@@ -67,7 +77,7 @@
       loading="lazy"
       width="576"
       height="{{ 576 | divided_by: media.preview_image.aspect_ratio }}"
-      alt="{{ media.preview_image.alt | escape }}"
+      alt=""
     >
   </button>
   <template>
@@ -102,7 +112,7 @@
       aria-label="{{ 'products.product.xr_button_label' | t }}"
       data-shopify-xr
       data-shopify-model3d-id="{{ media.id }}"
-      data-shopify-title="title"
+      data-shopify-title="{{ product_title | escape }}"
       data-shopify-xr-hidden
     >
       <span class="svg-wrapper">{{ 'icon-3d-model' | inline_asset_content }}</span>

@@ -25,7 +25,12 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / 0.55), rgb(0 0 0 / var(--hero-overlay)) 50%, rgb(0 0 0 / 0.75));
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.6),
+    rgb(0 0 0 / max(0.6, var(--hero-overlay))) 50%,
+    rgb(0 0 0 / 0.75)
+  );
   pointer-events: none;
   content: '';
 }
@@ -57,6 +62,7 @@
 }
 
 .featurium-hero__content .button {
+  --featurium-focus-color: #f5f5f7;
   --color-button: 16, 17, 22;
   --color-button-text: 245, 245, 247;
   margin-top: 1.6rem;
@@ -96,6 +102,11 @@ body:has(#MainContent > .featurium-hero-section:first-child)
 
 .featurium-hero--video::after {
   inset-block-end: 4rem;
+}
+
+.featurium-hero video:focus-visible {
+  outline: 2px solid #f5f5f7;
+  outline-offset: -3px;
 }
 
 .featurium-hero--no-media {

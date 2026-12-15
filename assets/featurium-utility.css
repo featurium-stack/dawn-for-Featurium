@@ -107,6 +107,7 @@ cart-drawer .drawer__footer {
   height: 0.55rem;
   margin-block: 0.55rem;
   appearance: none;
+  box-shadow: 0 0 0 1px rgba(var(--color-foreground), 0.7);
   background: rgba(var(--color-foreground), 0.15);
   color: rgb(var(--color-link));
   accent-color: rgb(var(--color-link));

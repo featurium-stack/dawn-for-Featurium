@@ -8,6 +8,7 @@
     assign button_label = 'featurium.home.shop' | t
   endif
   assign hero_link = section.settings.hero_link | default: routes.all_products_collection_url
+  assign video_label = section.settings.hero_video.alt | strip | default: slogan
   assign hero_loading = 'lazy'
   assign hero_priority = 'auto'
   if section.index == 1
@@ -20,7 +21,7 @@
     {%- if section.settings.hero_video != blank -%}
       {{
         section.settings.hero_video
-        | video_tag: image_size: '2000x', preload: 'none', controls: true, playsinline: true, loading: hero_loading
+        | video_tag: image_size: '2000x', preload: 'none', controls: true, playsinline: true, loading: hero_loading, aria-label: video_label
       }}
     {%- elsif section.settings.hero_image != blank -%}
       {{
@@ -66,11 +67,11 @@
       "type": "range",
       "id": "hero_overlay",
       "label": "t:featurium.home.settings.hero_overlay.label",
-      "min": 0,
+      "min": 60,
       "max": 80,
       "step": 5,
       "unit": "%",
-      "default": 35
+      "default": 60
     },
     {
       "type": "text",

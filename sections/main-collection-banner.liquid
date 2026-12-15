@@ -15,6 +15,7 @@
       {%- capture banner_sizes -%}
         (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 750px) calc(100vw - 100px), calc(100vw - 30px)
       {%- endcapture -%}
+      {%- assign banner_alt = collection.image.alt | strip | default: collection.title -%}
       <div class="collection-hero__banner">
         {{
           collection.image
@@ -22,6 +23,7 @@
           | image_tag:
             widths: '480, 750, 1100, 1500, 1920, 2560',
             sizes: banner_sizes,
+            alt: banner_alt,
             loading: banner_loading,
             fetchpriority: banner_priority,
             class: 'collection-hero__image'
